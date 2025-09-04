@@ -34,14 +34,14 @@ export default function BreathingExercisePage() {
         <div className="relative flex items-center justify-center w-64 h-64">
           <div
             className={cn(
-              'absolute inset-0 bg-primary/20 rounded-full transition-transform duration-[3000ms] ease-in-out',
+              'absolute inset-0 bg-primary/20 rounded-full transition-transform ease-in-out',
               currentPhase.scale
             )}
             style={{ transitionDuration: `${currentPhase.duration}ms`}}
           />
            <div
             className={cn(
-              'absolute inset-8 bg-primary/40 rounded-full transition-transform duration-[3000ms] ease-in-out',
+              'absolute inset-8 bg-primary/40 rounded-full transition-transform ease-in-out',
                currentPhase.scale
             )}
              style={{ transitionDuration: `${currentPhase.duration}ms`}}
