@@ -10,14 +10,23 @@ import { cn } from '@/lib/utils';
 const icons = ['🧠', '🧘', '☀️', '🌙', '❤️', '😊', '👍', '🎉'];
 const cardValues = [...icons, ...icons];
 
-type Card = {
+type CardType = {
   value: string;
   isFlipped: boolean;
   isMatched: boolean;
 };
 
+const shuffleArray = (array: any[]) => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
 export default function GamesPage() {
-  const [cards, setCards] = useState<Card[]>([]);
+  const [cards, setCards] = useState<CardType[]>([]);
   const [flippedIndices, setFlippedIndices] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [gameOver, setGameOver] = useState(false);
@@ -27,8 +36,7 @@ export default function GamesPage() {
   }, []);
 
   const startNewGame = () => {
-    const shuffledCards = cardValues
-      .sort(() => Math.random() - 0.5)
+    const shuffledCards = shuffleArray(cardValues)
       .map((value) => ({ value, isFlipped: false, isMatched: false }));
     setCards(shuffledCards);
     setFlippedIndices([]);
@@ -37,7 +45,15 @@ export default function GamesPage() {
   };
 
   useEffect(() => {
+    if (cards.length > 0 && cards.every(c => c.isMatched)) {
+        const timer = setTimeout(() => setGameOver(true), 500);
+        return () => clearTimeout(timer);
+    }
+  }, [cards]);
+
+  useEffect(() => {
     if (flippedIndices.length === 2) {
+      setMoves(moves + 1);
       const [firstIndex, secondIndex] = flippedIndices;
       const firstCard = cards[firstIndex];
       const secondCard = cards[secondIndex];
@@ -51,23 +67,20 @@ export default function GamesPage() {
         setFlippedIndices([]);
       } else {
         // No match
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           const newCards = [...cards];
           newCards[firstIndex].isFlipped = false;
           newCards[secondIndex].isFlipped = false;
           setCards(newCards);
           setFlippedIndices([]);
         }, 1000);
+        return () => clearTimeout(timer);
       }
-      setMoves(moves + 1);
-    }
-     if (cards.length > 0 && cards.every(c => c.isMatched)) {
-      setGameOver(true);
     }
   }, [flippedIndices, cards, moves]);
 
   const handleCardClick = (index: number) => {
-    if (flippedIndices.length === 2 || cards[index].isFlipped) {
+    if (gameOver || flippedIndices.length === 2 || cards[index].isFlipped || cards[index].isMatched) {
       return;
     }
 
@@ -77,6 +90,9 @@ export default function GamesPage() {
     setFlippedIndices([...flippedIndices, index]);
   };
 
+  // Add these styles to a global css file if you want to have flip animations
+  // But for now, simple hide/show is fine.
+  
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto text-center">
@@ -101,20 +117,21 @@ export default function GamesPage() {
             ) : (
                 <div className="grid grid-cols-4 gap-4">
                 {cards.map((card, index) => (
-                    <div
-                    key={index}
-                    onClick={() => handleCardClick(index)}
-                    className={cn(
-                        'aspect-square rounded-lg flex items-center justify-center text-4xl cursor-pointer transition-transform duration-300',
-                        'transform-style-3d',
-                        card.isFlipped ? 'bg-primary/20 text-foreground rotate-y-180' : 'bg-primary/80',
-                        card.isMatched && 'bg-green-500/50 text-foreground'
-                    )}
+                    <button
+                        key={index}
+                        onClick={() => handleCardClick(index)}
+                        disabled={card.isFlipped || card.isMatched}
+                        className={cn(
+                            'aspect-square rounded-lg flex items-center justify-center text-4xl cursor-pointer transition-colors duration-300',
+                            (card.isFlipped || card.isMatched) ? 'bg-primary/20 text-foreground' : 'bg-primary/80',
+                            card.isMatched && 'bg-green-500/50 text-foreground cursor-default',
+                            !card.isFlipped && !card.isMatched && 'hover:bg-primary'
+                        )}
                     >
-                        <div className={cn("transition-opacity duration-300", card.isFlipped ? 'opacity-100' : 'opacity-0')}>
+                        <div className={cn("transition-opacity duration-300", (card.isFlipped || card.isMatched) ? 'opacity-100' : 'opacity-0')}>
                             {card.value}
                         </div>
-                    </div>
+                    </button>
                 ))}
                 </div>
             )}
