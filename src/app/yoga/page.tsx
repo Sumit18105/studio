@@ -187,7 +187,7 @@ const poses = [
     description: "Individual pose breakdowns with alignment and mod suggestions.",
     videoSrc: "https://www.youtube.com/embed/videoseries?list=PLX1N87NsjNr6nZ94cHWd2Nt06AOdpPI-X"
   }
-];
+].filter(pose => pose.videoSrc);
 
 export default function YogaPage() {
   return (
