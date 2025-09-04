@@ -50,6 +50,76 @@ const meditationSounds = [
         title: "Indian Classical Tabla and Sitar Music",
         description: "Positive Energy Beats for Relaxation",
         videoId: "v4WgU-LAp-0"
+    },
+    {
+        title: "Beautiful Indian Music for Meditation and Yoga",
+        description: "Calming music for meditation and yoga practices.",
+        videoId: "e0X5-_rnA0g"
+    },
+    {
+        title: "Indian Meditation Music: Yoga Music, Calm Indian Flute Music",
+        description: "A blend of yoga and flute music for a serene experience.",
+        videoId: "HHtVyGhrPm0"
+    },
+    {
+        title: "Indian Flute Meditation Music ‖ Pure Positive Vibes",
+        description: "Uplifting and positive vibes through Indian flute music.",
+        videoId: "mr8GBzTsWqM"
+    },
+    {
+        title: "Beautiful Indian Music for Meditation and Yoga 2",
+        description: "Another beautiful track for your meditation and yoga sessions.",
+        videoId: "6TAD19AmQqM"
+    },
+    {
+        title: "Harmony and Abundance: 432 Hz Deep Indian Meditative",
+        description: "Meditative music at 432 Hz to promote harmony and abundance.",
+        videoId: "noLG1As7Zyg"
+    },
+    {
+        title: "Relax Music – Indian Sounds – ONE HOUR of indian relaxing",
+        description: "One hour of continuous relaxing Indian sounds.",
+        videoId: "xHtK2TLYcfI"
+    },
+    {
+        title: "VISHNU ‖ Deep Indian Meditation Music",
+        description: "Deep and powerful meditation music dedicated to Vishnu.",
+        videoId: "geNfhdtgXjk"
+    },
+    {
+        title: "Relaxing Indian Sitar Music for Meditation",
+        description: "The classic sounds of the sitar to guide your meditation.",
+        videoId: "FuZgOP5zOQM"
+    },
+    {
+        title: "Music For Meditation ‖ Healing Waves ‖ Ancient Indian Music",
+        description: "Ancient Indian music with healing waves for meditation.",
+        videoId: "Nf11NapfVo8"
+    },
+    {
+        title: "Indian Meditation Music for Positive Energy Flute Music",
+        description: "Flute music designed to bring positive energy to your meditation.",
+        videoId: "zZFqDWLsdkA"
+    },
+    {
+        title: "SHIVA ‖ Beautiful Indian Background Music",
+        description: "Beautiful Indian background music dedicated to Shiva.",
+        videoId: "Qo6eO50oxHc"
+    },
+    {
+        title: "Indian Background Flute Music: Instrumental Meditation Music",
+        description: "Instrumental flute music for a peaceful background.",
+        videoId: "J65GxJ2v9Wg"
+    },
+    {
+        title: "20 minutes Indian flute music, Yoga Music",
+        description: "A 20-minute session of Indian flute music for yoga.",
+        videoId: "pgnxK1FZDyQ"
+    },
+    {
+        title: "3 Hour Relaxing Evening Spa Music – Indian Meditation",
+        description: "Three hours of relaxing spa music with an Indian touch.",
+        videoId: "dUN-UKlJmQk"
     }
 ];
 
