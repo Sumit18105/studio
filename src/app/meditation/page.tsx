@@ -166,7 +166,9 @@ export default function MeditationPage() {
 
   const onReady = (event: { target: YouTubePlayer }) => {
     playerRef.current = event.target;
-    event.target.playVideo();
+     if (selectedSoundIndex !== null) {
+        event.target.playVideo();
+    }
   };
 
   const handleSelectSound = (sound: Sound, index: number) => {
@@ -198,7 +200,7 @@ export default function MeditationPage() {
   };
 
   const handleSliderChange = (value: number[]) => {
-    if (!playerRef.current || typeof playerRef.current.seekTo !== 'function') return;
+    if (!playerRef.current || typeof playerRef.current.seekTo !== 'function' || !playerRef.current.getDuration()) return;
     const newTime = value[0];
     playerRef.current.seekTo(newTime, true);
     setProgress(prev => ({...prev, currentTime: newTime}));
@@ -219,8 +221,8 @@ export default function MeditationPage() {
   };
 
   const opts = {
-    height: '150',
-    width: '250',
+    height: '0',
+    width: '0',
     playerVars: {
       autoplay: 1,
       controls: 0,
@@ -273,17 +275,23 @@ export default function MeditationPage() {
 
       {/* Custom Controls */}
       {selectedSound && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto sm:h-24 flex flex-col items-center justify-between py-2">
-              <div className="flex items-center justify-center gap-2 w-full">
-                 <div className="hidden sm:flex items-center gap-3 w-1/4">
-                    <ListMusic className="h-6 w-6 text-primary flex-shrink-0" />
-                    <div>
-                    <p className="font-bold text-sm truncate">{selectedSound.title}</p>
-                    <p className="text-xs text-muted-foreground">Playing now</p>
+         <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto py-2 flex flex-col">
+            <Slider
+                value={[progress.currentTime]}
+                max={progress.duration || 1}
+                onValueChange={handleSliderChange}
+                className="w-full h-1 [&>span:first-child]:h-1 [&>span>span]:h-3 [&>span>span]:w-3 [&>span>span]:-top-1"
+            />
+             <div className="flex flex-col sm:flex-row items-center justify-between mt-1">
+                 <div className="flex items-center gap-3 w-full sm:w-1/4">
+                    <ListMusic className="h-8 w-8 text-primary flex-shrink-0" />
+                    <div className="overflow-hidden">
+                      <p className="font-bold text-sm truncate">{selectedSound.title}</p>
+                      <p className="text-xs text-muted-foreground">Playing now</p>
                     </div>
                 </div>
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex items-center justify-center gap-2 my-2 sm:my-0">
                     <Button onClick={handlePrevious} size="icon" variant="ghost">
                         <SkipBack className="h-5 w-5" />
                     </Button>
@@ -300,23 +308,15 @@ export default function MeditationPage() {
                         <SkipForward className="h-5 w-5" />
                     </Button>
                 </div>
-                <div className="hidden sm:block w-1/4"></div>
-              </div>
-               <div className="w-full sm:w-1/2 flex items-center gap-2 mt-2">
-                    <span className="text-xs text-muted-foreground min-w-[40px] text-center">{formatTime(progress.currentTime)}</span>
-                    <Slider
-                        value={[progress.currentTime]}
-                        max={progress.duration}
-                        onValueChange={handleSliderChange}
-                        className="w-full"
-                    />
-                    <span className="text-xs text-muted-foreground min-w-[40px] text-center">{formatTime(progress.duration)}</span>
+                <div className="w-full sm:w-1/4 flex justify-end">
+                  <span className="text-xs text-muted-foreground min-w-[80px] text-right">
+                      {formatTime(progress.currentTime)} / {formatTime(progress.duration)}
+                  </span>
                 </div>
+              </div>
           </div>
         </div>
       )}
     </AppLayout>
   );
 }
-
-    
