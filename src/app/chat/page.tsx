@@ -90,7 +90,7 @@ export default function ChatPage() {
           />
         </div>
       <div className="flex justify-center">
-        <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden bg-background/50 backdrop-blur-sm">
+        <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden bg-background/80 backdrop-blur-sm">
           <CardHeader className="relative z-10 border-b bg-background/70 backdrop-blur-sm">
             <CardTitle className="text-2xl font-bold text-center">AI Wellness Chat</CardTitle>
           </CardHeader>
