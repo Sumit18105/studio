@@ -2,7 +2,7 @@ import Link from 'next/link';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList } from 'lucide-react';
+import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets } from 'lucide-react';
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
           <p className="mt-2 text-lg text-muted-foreground">We're here to support you. What would you like to do today?</p>
         </div>
         
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <Card className="flex flex-col hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -44,7 +44,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="lg:col-span-1 md:col-span-2 flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                  <ClipboardList className="h-6 w-6 text-primary" />
@@ -58,6 +58,82 @@ export default function HomePage() {
               </Button>
             </CardContent>
           </Card>
+
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Gamepad2 className="h-6 w-6 text-primary" />
+                Mindful Games
+              </CardTitle>
+              <CardDescription>Engage in a fun memory game to relax and sharpen your focus.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/games">Play Now <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BrainCircuit className="h-6 w-6 text-primary" />
+                Wellness Quiz
+              </CardTitle>
+              <CardDescription>Check in with yourself and learn more about your current state of well-being.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/quiz">Take the Quiz <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Waves className="h-6 w-6 text-primary" />
+                Binaural Beats
+              </CardTitle>
+              <CardDescription>Listen to specially designed audio to promote relaxation, focus, or sleep.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/binaural-beats">Start Listening <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+          
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Wind className="h-6 w-6 text-primary" />
+                Meditation
+              </CardTitle>
+              <CardDescription>Follow guided meditations to calm your mind and reduce stress.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/meditation">Find Your Calm <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Droplets className="h-6 w-6 text-primary" />
+                Yoga & Stretching
+              </CardTitle>
+              <CardDescription>Gentle yoga and stretching exercises to release tension from your body.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/yoga">Begin Practice <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+
         </div>
       </div>
     </AppLayout>

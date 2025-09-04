@@ -2,15 +2,20 @@
 
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu } from 'lucide-react';
+import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 const navItems = [
   { href: '/home', label: 'Home', icon: HeartPulse },
   { href: '/chat', label: 'Chat', icon: MessageSquare },
-  { href: '/book-appointment', label: 'Book Appointment', icon: CalendarDays },
-  { href: '/my-appointments', label: 'My Appointments', icon: ClipboardList },
+  { href: '/book-appointment', label: 'Book Session', icon: CalendarDays },
+  { href: '/my-appointments', label: 'Appointments', icon: ClipboardList },
+  { href: '/games', label: 'Games', icon: Gamepad2 },
+  { href: '/quiz', label: 'Quiz', icon: BrainCircuit },
+  { href: '/binaural-beats', label: 'Binaural', icon: Waves },
+  { href: '/meditation', label: 'Meditation', icon: Wind },
+  { href: '/yoga', label: 'Yoga', icon: Droplets },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -32,7 +37,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <HeartPulse className="h-7 w-7 text-primary" />
                 <span className="text-xl font-bold text-foreground font-headline">WellTrackU</span>
               </Link>
-              <nav className="hidden md:flex items-center gap-6 ml-6">
+              <nav className="hidden lg:flex items-center gap-4 ml-6">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
@@ -51,7 +56,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </Button>
-              <div className="md:hidden">
+              <div className="lg:hidden">
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
