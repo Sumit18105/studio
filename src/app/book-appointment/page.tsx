@@ -1,0 +1,106 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import AppLayout from '@/components/AppLayout';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { Clock } from 'lucide-react';
+import { addDays } from 'date-fns';
+
+const availableTimes = [
+  '09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'
+];
+
+export default function BookAppointmentPage() {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleBooking = () => {
+    if (!date || !selectedTime) {
+      toast({
+        title: "Incomplete Selection",
+        description: "Please select a date and time for your appointment.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Simulate booking
+    console.log(`Booking appointment for ${date.toDateString()} at ${selectedTime}`);
+    
+    toast({
+      title: "Appointment Booked!",
+      description: `Your confidential session is confirmed for ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${selectedTime}.`,
+    });
+
+    // In a real app, this data would be stored and fetched on the my-appointments page.
+    // Here we'll use localStorage to pass the booked appointment for the prototype.
+    if (typeof window !== 'undefined') {
+      const existingAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+      const newAppointment = {
+        id: Date.now(),
+        date: date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+        time: selectedTime,
+        counselor: 'Dr. Emily Carter' // Mock counselor
+      };
+      localStorage.setItem('appointments', JSON.stringify([...existingAppointments, newAppointment]));
+    }
+
+    router.push('/my-appointments');
+  };
+
+  return (
+    <AppLayout>
+      <div className="max-w-4xl mx-auto">
+        <Card className="overflow-hidden">
+          <CardHeader className="text-center bg-muted/50">
+            <CardTitle className="text-3xl font-bold font-headline">Book a Confidential Session</CardTitle>
+            <CardDescription className="text-lg">Select a date and time that works for you. All sessions are with a professional counselor.</CardDescription>
+          </CardHeader>
+          <CardContent className="p-6 grid md:grid-cols-2 gap-8 items-start">
+            <div className="flex justify-center pt-2">
+              <Calendar
+                mode="single"
+                selected={date}
+                onSelect={(day) => {
+                  setDate(day);
+                  setSelectedTime(null);
+                }}
+                className="rounded-md border"
+                disabled={(day) => day < new Date(new Date().setHours(0,0,0,0)) || day > addDays(new Date(), 30)}
+              />
+            </div>
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg">Available Times for <span className="text-primary">{date ? date.toLocaleDateString() : '...'}</span></h3>
+              {date ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {availableTimes.map(time => (
+                    <Button
+                      key={time}
+                      variant={selectedTime === time ? 'default' : 'outline'}
+                      onClick={() => setSelectedTime(time)}
+                      className="w-full"
+                    >
+                      {time}
+                    </Button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-muted-foreground">Please select a date to see available times.</p>
+              )}
+              
+              <Button onClick={handleBooking} disabled={!date || !selectedTime} className="w-full mt-4" size="lg">
+                <Clock className="mr-2 h-4 w-4" /> Confirm & Book Appointment
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </AppLayout>
+  );
+}
