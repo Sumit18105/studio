@@ -13,7 +13,7 @@ export default function HomePage() {
           <p className="mt-2 text-lg text-muted-foreground">We're here to support you. What would you like to do today?</p>
         </div>
         
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <Card className="flex flex-col hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
