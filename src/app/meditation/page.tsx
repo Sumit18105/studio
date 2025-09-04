@@ -158,7 +158,7 @@ export default function MeditationPage() {
   };
 
   const handleSeek = (seconds: number) => {
-    if (!playerRef.current) return;
+    if (!playerRef.current || typeof playerRef.current.getCurrentTime !== 'function') return;
     const currentTime = playerRef.current.getCurrentTime();
     playerRef.current.seekTo(currentTime + seconds, true);
   };
@@ -231,15 +231,15 @@ export default function MeditationPage() {
       {/* Custom Controls */}
       {selectedSound && (
         <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-              <div className="flex items-center gap-3 w-1/3">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto sm:h-20 flex flex-col sm:flex-row items-center justify-between py-2 sm:py-0">
+              <div className="flex items-center gap-3 w-full sm:w-1/3">
                  <ListMusic className="h-6 w-6 text-primary flex-shrink-0" />
                 <div>
                   <p className="font-bold text-sm truncate">{selectedSound.title}</p>
                   <p className="text-xs text-muted-foreground">Playing now</p>
                 </div>
               </div>
-              <div className="flex items-center justify-center gap-2 w-1/3">
+              <div className="flex items-center justify-center gap-2 w-full sm:w-1/3 mt-2 sm:mt-0">
                 <Button onClick={handlePrevious} size="icon" variant="ghost">
                     <SkipBack className="h-5 w-5" />
                 </Button>
@@ -256,7 +256,7 @@ export default function MeditationPage() {
                     <SkipForward className="h-5 w-5" />
                 </Button>
               </div>
-              <div className="w-1/3"></div>
+              <div className="hidden sm:block w-1/3"></div>
           </div>
         </div>
       )}
