@@ -34,6 +34,11 @@ const meditationSounds = [
         title: "Hang Drum + Tabla",
         description: "Pure positive energy meditation music for yoga and relaxation.",
         videoSrc: "https://www.youtube.com/embed/hXdmYhb8oFs"
+    },
+    {
+        title: "Meditative Flute Music",
+        description: "Relaxing and calming music from Krishna's flute (Madhyamavathi raga).",
+        videoSrc: "https://www.youtube.com/embed/ATpdRfzNHHs"
     }
 ]
 
