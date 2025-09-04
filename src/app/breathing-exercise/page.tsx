@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,9 +8,9 @@ import { cn } from '@/lib/utils';
 import { Wind } from 'lucide-react';
 
 const breathingCycle = [
-  { text: 'Breathe In', duration: 4000, scale: 'scale-125' },
-  { text: 'Hold', duration: 4000, scale: 'scale-125' },
-  { text: 'Breathe Out', duration: 6000, scale: 'scale-100' },
+  { text: 'Breathe In', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
+  { text: 'Hold', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
+  { text: 'Breathe Out', duration: 6000, scale: 'scale-100', textClass: 'text-2xl' },
 ];
 
 export default function BreathingExercisePage() {
@@ -48,7 +49,12 @@ export default function BreathingExercisePage() {
           />
           <div className="relative z-10 text-center">
              <Wind className="h-16 w-16 text-primary-foreground mx-auto mb-4" />
-            <p className="text-3xl font-bold text-primary-foreground tracking-wider">
+            <p className={cn(
+                "font-bold text-primary-foreground tracking-wider transition-all",
+                currentPhase.textClass
+              )}
+              style={{ transitionDuration: `500ms`}}
+            >
               {currentPhase.text}
             </p>
           </div>
