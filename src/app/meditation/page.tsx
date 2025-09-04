@@ -15,14 +15,14 @@ export default function MeditationPage() {
 
         <Card className="overflow-hidden shadow-md">
             <CardHeader>
-                <CardTitle>Guided Meditation for Positive Energy</CardTitle>
-                <CardDescription>A 10-minute guided meditation to help you feel calm and centered. While this is a video, you can listen for an audio-only experience.</CardDescription>
+                <CardTitle>Om Chanting</CardTitle>
+                <CardDescription>Chanting "Om" can help reduce stress, improve concentration, and create a sense of peace. While this is a video, you can listen for an audio-only experience.</CardDescription>
             </CardHeader>
             <CardContent>
                <div className="relative aspect-video w-full">
                 <iframe
                     src="https://www.youtube.com/embed/ijfLsKg8jFY"
-                    title="Guided Meditation for Positive Energy"
+                    title="Om Chanting"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
