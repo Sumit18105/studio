@@ -1,8 +1,7 @@
 'use client';
 
 import AppLayout from '@/components/AppLayout';
-import { Card, CardContent } from '@/components/ui/card';
-import { Info } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function MeditationPage() {
   return (
@@ -13,13 +12,23 @@ export default function MeditationPage() {
             <p className="text-lg text-muted-foreground mt-2">Find a quiet space, get comfortable, and press play.</p>
         </div>
 
-        <Card className="text-center py-16 border-2 border-dashed">
-          <CardContent className="flex flex-col items-center">
-            <Info className="h-12 w-12 text-muted-foreground mb-4" />
-            <h2 className="text-xl font-semibold">No Meditations Available</h2>
-            <p className="text-muted-foreground mt-2 max-w-sm">There are currently no meditation sounds on this page.</p>
-          </CardContent>
+        <Card className="overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+          <div className="relative aspect-video w-full">
+            <iframe
+                src="https://www.youtube.com/embed/ijfLsKg8jFY"
+                title="Solfeggio Frequency"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute top-0 left-0 w-full h-full"
+            ></iframe>
+          </div>
+          <CardHeader>
+            <CardTitle>Healing Solfeggio Frequency</CardTitle>
+            <CardDescription>Listen to this calming frequency for relaxation and meditation. You can listen with your screen off.</CardDescription>
+          </CardHeader>
         </Card>
+
       </div>
     </AppLayout>
   );
