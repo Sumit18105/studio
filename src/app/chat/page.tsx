@@ -88,7 +88,7 @@ export default function ChatPage() {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-background/50" />
+        <div className="absolute inset-0 bg-background/50 backdrop-blur-sm" />
       </div>
       <div className="flex justify-center">
         <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden bg-background/80 backdrop-blur-sm">
