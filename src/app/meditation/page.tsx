@@ -275,7 +275,7 @@ export default function MeditationPage() {
 
       {/* Custom Controls */}
       {selectedSound && (
-         <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
+         <div className="fixed bottom-0 left-0 right-0 z-40 bg-blue-900/90 backdrop-blur-sm border-t text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto py-2 flex flex-col">
             <div className='w-full'>
               <Slider
@@ -284,33 +284,33 @@ export default function MeditationPage() {
                   onValueChange={handleSliderChange}
                   className="w-full h-1 [&>span:first-child]:h-1 [&>span>span]:h-3 [&>span>span]:w-3 [&>span>span]:-top-1"
               />
-              <div className="flex justify-between text-xs text-muted-foreground mt-1">
+              <div className="flex justify-between text-xs mt-1">
                 <span>{formatTime(progress.currentTime)}</span>
                 <span>{formatTime(progress.duration)}</span>
               </div>
             </div>
              <div className="flex flex-col sm:flex-row items-center justify-between mt-1">
                  <div className="flex items-center gap-3 w-full sm:w-1/4">
-                    <ListMusic className="h-8 w-8 text-primary flex-shrink-0" />
+                    <ListMusic className="h-8 w-8 text-white flex-shrink-0" />
                     <div className="overflow-hidden">
                       <p className="font-bold text-sm truncate">{selectedSound.title}</p>
-                      <p className="text-xs text-muted-foreground">Playing now</p>
+                      <p className="text-xs opacity-70">Playing now</p>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-2 my-2 sm:my-0">
-                    <Button onClick={handlePrevious} size="icon" variant="ghost">
+                    <Button onClick={handlePrevious} size="icon" variant="ghost" className="hover:bg-white/10">
                         <SkipBack className="h-5 w-5" />
                     </Button>
-                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost" className="hidden sm:inline-flex">
+                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-white/10">
                         <Rewind className="h-5 w-5" />
                     </Button>
-                    <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12">
+                    <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12 bg-white/20 hover:bg-white/30 text-white">
                         {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
                     </Button>
-                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost" className="hidden sm:inline-flex">
+                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-white/10">
                         <FastForward className="h-5 w-5" />
                     </Button>
-                    <Button onClick={handleNext} size="icon" variant="ghost">
+                    <Button onClick={handleNext} size="icon" variant="ghost" className="hover:bg-white/10">
                         <SkipForward className="h-5 w-5" />
                     </Button>
                 </div>
