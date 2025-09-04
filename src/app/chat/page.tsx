@@ -80,17 +80,17 @@ export default function ChatPage() {
 
   return (
     <AppLayout>
-      <div className="flex justify-center">
-        <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden">
-           <Image
-            src="https://picsum.photos/1024/768"
-            alt="A calming mountain landscape"
-            data-ai-hint="mountain nature"
+       <div className="fixed inset-0 -z-10">
+          <Image
+            src="https://picsum.photos/1920/1080"
+            alt="A calming nature background"
+            data-ai-hint="calm nature"
             fill
             className="object-cover blur-sm brightness-90"
           />
-          <div className="absolute inset-0 bg-background/50 backdrop-blur-sm" />
-
+        </div>
+      <div className="flex justify-center">
+        <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden bg-background/50 backdrop-blur-sm">
           <CardHeader className="relative z-10 border-b bg-background/70 backdrop-blur-sm">
             <CardTitle className="text-2xl font-bold text-center">AI Wellness Chat</CardTitle>
           </CardHeader>
