@@ -441,13 +441,13 @@ export default function BinauralBeatsPage() {
                     <Button onClick={handlePrevious} size="icon" variant="ghost">
                         <SkipBack className="h-5 w-5" />
                     </Button>
-                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost">
+                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost" className="hidden sm:inline-flex">
                         <Rewind className="h-5 w-5" />
                     </Button>
                     <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12">
                         {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
                     </Button>
-                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost">
+                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost" className="hidden sm:inline-flex">
                         <FastForward className="h-5 w-5" />
                     </Button>
                     <Button onClick={handleNext} size="icon" variant="ghost">
