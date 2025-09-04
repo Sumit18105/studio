@@ -2,72 +2,7 @@
 
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Headphones, Bird, Waves, Sprout, Music } from 'lucide-react';
-
-const binauralBeats = [
-  {
-    title: "Focus & Concentration",
-    description: "Beta waves (14-30 Hz) to enhance focus and alertness.",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-  },
-  {
-    title: "Relaxation & Calm",
-    description: "Alpha waves (8-13 Hz) for a calm, peaceful state of mind.",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-  },
-  {
-    title: "Deep Sleep & Meditation",
-    description: "Delta waves (1-4 Hz) to promote deep, restorative sleep.",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
-  },
-   {
-    title: "Creative Flow",
-    description: "Theta waves (4-8 Hz) to boost creativity and insight.",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
-  }
-];
-
-const natureSounds = [
-    {
-        title: "Gentle Ocean Waves",
-        description: "Let the rhythmic sound of the waves wash away your stress.",
-        icon: Waves,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"
-    },
-    {
-        title: "Birds Chirping in Forest",
-        description: "Connect with nature and lift your spirits with the sound of songbirds.",
-        icon: Bird,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"
-    },
-    {
-        title: "Calming Forest Rain",
-        description: "Find peace and tranquility in the gentle pitter-patter of rain.",
-        icon: Sprout,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3"
-    }
-];
-
-const classicalSounds = [
-    {
-        title: "Soothing Sitar",
-        description: "Let the resonant strings of the sitar bring you to a state of peace.",
-        icon: Music,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3"
-    },
-    {
-        title: "Calming Veena",
-        description: "The melodious tunes of the veena to calm your thoughts.",
-        icon: Music,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3"
-    },
-    {
-        title: "Harmonious Harmonium",
-        description: "Find harmony within with the gentle sounds of the harmonium.",
-        icon: Music,
-        audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3"
-    }
-];
+import { Info } from 'lucide-react';
 
 export default function BinauralBeatsPage() {
   return (
@@ -78,74 +13,13 @@ export default function BinauralBeatsPage() {
             <p className="text-lg text-muted-foreground mt-2">Use headphones for the best experience.</p>
         </div>
 
-        <section>
-            <h2 className="text-2xl font-bold font-headline mb-4">Binaural Beats</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-            {binauralBeats.map((beat, index) => (
-                <Card key={index} className="shadow-md">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                    <Headphones className="h-6 w-6 text-primary" />
-                    {beat.title}
-                    </CardTitle>
-                    <CardDescription>{beat.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <audio controls className="w-full">
-                    <source src={beat.audioSrc} type="audio/mpeg" />
-                    Your browser does not support the audio element.
-                    </audio>
-                </CardContent>
-                </Card>
-            ))}
-            </div>
-        </section>
-
-        <section className="mt-12">
-            <h2 className="text-2xl font-bold font-headline mb-4">Nature Sounds</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-            {natureSounds.map((sound, index) => (
-                <Card key={index} className="shadow-md">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                    <sound.icon className="h-6 w-6 text-primary" />
-                    {sound.title}
-                    </CardTitle>
-                    <CardDescription>{sound.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <audio controls className="w-full">
-                    <source src={sound.audioSrc} type="audio/mpeg" />
-                    Your browser does not support the audio element.
-                    </audio>
-                </CardContent>
-                </Card>
-            ))}
-            </div>
-        </section>
-
-        <section className="mt-12">
-            <h2 className="text-2xl font-bold font-headline mb-4">Classical Instruments</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-            {classicalSounds.map((sound, index) => (
-                <Card key={index} className="shadow-md">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                    <sound.icon className="h-6 w-6 text-primary" />
-                    {sound.title}
-                    </CardTitle>
-                    <CardDescription>{sound.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <audio controls className="w-full">
-                    <source src={sound.audioSrc} type="audio/mpeg" />
-                    Your browser does not support the audio element.
-                    </audio>
-                </CardContent>
-                </Card>
-            ))}
-            </div>
-        </section>
+        <Card className="text-center py-16 border-2 border-dashed">
+            <CardContent className="flex flex-col items-center">
+              <Info className="h-12 w-12 text-muted-foreground mb-4" />
+              <h2 className="text-xl font-semibold">No Sounds Available</h2>
+              <p className="text-muted-foreground mt-2 max-w-sm">There are currently no sounds on this page.</p>
+            </CardContent>
+          </Card>
 
          <Card className="mt-8 bg-muted/50">
             <CardHeader>
