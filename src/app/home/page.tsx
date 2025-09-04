@@ -34,14 +34,6 @@ export default function HomePage() {
                 <p className="text-lg text-muted-foreground">
                   We're here to support you. Your journey to a healthier mind starts here. Explore the tools and resources available to you.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                  <Button asChild size="lg">
-                    <Link href="/chat">Start a Chat</Link>
-                  </Button>
-                  <Button asChild variant="outline" size="lg">
-                    <Link href="/book-appointment">Book an Appointment</Link>
-                  </Button>
-                </div>
               </div>
               <div className="relative hidden md:flex justify-center items-center">
                 <Image
