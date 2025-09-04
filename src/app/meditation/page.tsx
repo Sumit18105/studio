@@ -124,9 +124,9 @@ export default function MeditationPage() {
         </div>
       </div>
 
-       {/* Floating Thumbnail Player */}
+       {/* Floating Thumbnail Player - Hidden */}
       {selectedSound && (
-        <div className="fixed bottom-4 left-4 z-50 pointer-events-none opacity-50 hover:opacity-100 transition-opacity">
+        <div className="fixed -top-full -left-full pointer-events-none opacity-0">
             <YouTube
                 videoId={selectedSound.videoId}
                 opts={opts}
@@ -137,7 +137,6 @@ export default function MeditationPage() {
                     setIsPlaying(false);
                     setSelectedSound(null);
                 }}
-                className="rounded-lg overflow-hidden shadow-2xl"
              />
         </div>
       )}
