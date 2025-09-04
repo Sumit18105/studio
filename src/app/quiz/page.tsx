@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,66 +25,86 @@ type QuizResult = {
 
 const questions = [
   {
+    id: 'q1',
     question: "Over the last 2 weeks, how often have you been bothered by feeling down, depressed, or hopeless?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'depression'
   },
   {
+    id: 'q2',
     question: "Over the last 2 weeks, how often have you been bothered by little interest or pleasure in doing things?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'depression'
   },
   {
+    id: 'q3',
     question: "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious, or on edge?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'anxiety'
   },
   {
+    id: 'q4',
     question: "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'anxiety'
   },
   {
+    id: 'q5',
     question: "Over the last 2 weeks, how often have you been bothered by trouble falling or staying asleep, or sleeping too much?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'depression'
   },
   {
+    id: 'q6',
     question: "Over the last 2 weeks, how often have you been bothered by feeling tired or having little energy?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'depression'
   },
   {
+    id: 'q7',
     question: "Over the last 2 weeks, how often have you been bothered by feeling as though something awful might happen?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'anxiety'
   },
    {
+    id: 'q8',
     question: "Over the last 2 weeks, how often have you felt that you were unable to control the important things in your life?",
     options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
     score: [0, 1, 2, 3],
     category: 'stress'
   },
   {
+    id: 'q9',
     question: "Over the last 2 weeks, how often have you felt confident about your ability to handle your personal problems?",
     options: ["Nearly every day", "More than half the days", "Several days", "Not at all"],
     score: [0, 1, 2, 3],
     category: 'stress'
   },
   {
+    id: 'q10',
     question: "Over the last 2 weeks, how often have you felt that things were going your way?",
     options: ["Nearly every day", "More than half the days", "Several days", "Not at all"],
     score: [0, 1, 2, 3],
     category: 'stress'
   }
 ];
+
+const shuffleArray = (array: any[]) => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
 
 const chartConfig = {
   stressScore: {
@@ -94,13 +114,21 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function QuizPage() {
+  const [shuffledQuestions, setShuffledQuestions] = useState<typeof questions>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(new Array(questions.length).fill(null));
-  const [currentAnswer, setCurrentAnswer] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [quizHistory, setQuizHistory] = useState<QuizResult[]>([]);
   const [isMounted, setIsMounted] = useState(false);
   
+  const startQuiz = useCallback(() => {
+    const newShuffledQuestions = shuffleArray(questions);
+    setShuffledQuestions(newShuffledQuestions);
+    setAnswers(new Array(newShuffledQuestions.length).fill(null));
+    setCurrentQuestion(0);
+    setShowResult(false);
+  }, []);
+
   useEffect(() => {
     setIsMounted(true);
     if (typeof window !== 'undefined') {
@@ -109,29 +137,25 @@ export default function QuizPage() {
         setQuizHistory(JSON.parse(storedHistory));
       }
     }
-  }, []);
-
-  const handleNext = () => {
-    // Save the current answer
-    const newAnswers = [...answers];
-    if (currentAnswer !== null) {
-      newAnswers[currentQuestion] = parseInt(currentAnswer, 10);
-      setAnswers(newAnswers);
-    }
-    
-    // Move to the next question or show results
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    } else {
-      calculateAndSaveResult(newAnswers);
-      setShowResult(true);
-    }
-    // Reset radio button selection
-    setCurrentAnswer(null); 
-  };
+    startQuiz();
+  }, [startQuiz]);
 
   const handleAnswerChange = (value: string) => {
-    setCurrentAnswer(value);
+    const answerIndex = parseInt(value, 10);
+    const newAnswers = [...answers];
+    newAnswers[currentQuestion] = answerIndex;
+    setAnswers(newAnswers);
+
+    const timer = setTimeout(() => {
+      if (currentQuestion < shuffledQuestions.length - 1) {
+        setCurrentQuestion(currentQuestion + 1);
+      } else {
+        calculateAndSaveResult(newAnswers);
+        setShowResult(true);
+      }
+    }, 300); // Small delay for user to see their selection
+
+    return () => clearTimeout(timer);
   };
 
   const calculateAndSaveResult = (finalAnswers: (number | null)[]) => {
@@ -151,13 +175,13 @@ export default function QuizPage() {
   
   const getResult = (finalAnswers: (number | null)[]) => {
     const totalScore = finalAnswers.reduce((sum, answerIndex, questionIndex) => {
-        if (answerIndex !== null) {
-            return sum + questions[questionIndex].score[answerIndex];
+        if (answerIndex !== null && shuffledQuestions[questionIndex]) {
+            return sum + shuffledQuestions[questionIndex].score[answerIndex];
         }
         return sum;
     }, 0);
     
-    const maxScore = questions.length * 3;
+    const maxScore = shuffledQuestions.length * 3;
     const percentage = (totalScore / maxScore) * 100;
 
     let level = "Low";
@@ -191,16 +215,9 @@ export default function QuizPage() {
     };
   };
   
-  const resetQuiz = () => {
-    setCurrentQuestion(0);
-    setAnswers(new Array(questions.length).fill(null));
-    setCurrentAnswer(null);
-    setShowResult(false);
-  }
+  const progressValue = ((currentQuestion + 1) / shuffledQuestions.length) * 100;
   
-  const progressValue = ((currentQuestion + 1) / questions.length) * 100;
-  
-  if (!isMounted) {
+  if (!isMounted || shuffledQuestions.length === 0) {
     return <AppLayout><div>Loading...</div></AppLayout>;
   }
   
@@ -209,7 +226,9 @@ export default function QuizPage() {
     stressScore: item.score
   }));
 
-  const lastResult = getResult(answers);
+  const lastResult = useMemo(() => getResult(answers), [answers, shuffledQuestions]);
+  
+  const activeQuestion = shuffledQuestions[currentQuestion];
 
   return (
     <AppLayout>
@@ -226,21 +245,20 @@ export default function QuizPage() {
             {!showResult ? (
               <div className="space-y-6">
                 <Progress value={progressValue} className="w-full" />
-                <p className="font-semibold text-lg text-center">{currentQuestion + 1}. {questions[currentQuestion].question}</p>
-                <RadioGroup onValueChange={handleAnswerChange} value={currentAnswer ?? ''}>
-                  {questions[currentQuestion].options.map((option, index) => (
-                    <div key={index} className="flex items-center space-x-2 p-3 bg-muted/50 rounded-md hover:bg-muted transition-colors">
+                <p className="font-semibold text-lg text-center">{currentQuestion + 1}. {activeQuestion.question}</p>
+                <RadioGroup 
+                    key={currentQuestion} 
+                    onValueChange={handleAnswerChange} 
+                    value={answers[currentQuestion]?.toString() ?? ''}
+                >
+                  {activeQuestion.options.map((option, index) => (
+                    <div key={`${activeQuestion.id}-${index}`} className="flex items-center space-x-2 p-3 bg-muted/50 rounded-md hover:bg-muted transition-colors">
                       <RadioGroupItem value={index.toString()} id={`q${currentQuestion}-o${index}`} />
                       <Label htmlFor={`q${currentQuestion}-o${index}`} className="flex-1 cursor-pointer">{option}</Label>
                     </div>
                   ))}
                 </RadioGroup>
-                <div className="flex justify-end">
-                  <Button onClick={handleNext} disabled={currentAnswer === null}>
-                    {currentQuestion < questions.length - 1 ? 'Next' : 'See Results'}
-                  </Button>
-                </div>
-                <div className="text-center text-sm text-muted-foreground">Question {currentQuestion + 1} of {questions.length}</div>
+                <div className="text-center text-sm text-muted-foreground">Question {currentQuestion + 1} of {shuffledQuestions.length}</div>
               </div>
             ) : (
               <div className="text-center space-y-6">
@@ -290,7 +308,7 @@ export default function QuizPage() {
                     </div>
                 </div>
 
-                <Button onClick={resetQuiz} className="mt-4">
+                <Button onClick={startQuiz} className="mt-4">
                   Take Quiz Again
                 </Button>
               </div>
