@@ -28,6 +28,12 @@ const meditations = [
     description: "Resonate with the primordial sound of the universe.",
     duration: "15 min",
     audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"
+  },
+  {
+    title: "Relaxing Piano",
+    description: "Gentle piano melodies to calm your mind.",
+    duration: "3 min",
+    audioSrc: "https://www.chosic.com/download-audio/44168/"
   }
 ];
 
