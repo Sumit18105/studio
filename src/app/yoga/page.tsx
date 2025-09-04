@@ -1,43 +1,36 @@
 import AppLayout from '@/components/AppLayout';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import Image from 'next/image';
 
 const poses = [
   {
     name: "Downward-Facing Dog",
     description: "Energizes and rejuvenates the entire body.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga downward dog"
+    videoSrc: "https://www.youtube.com/embed/j9seBSo994M"
   },
   {
     name: "Warrior II",
     description: "Builds strength and confidence.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga warrior two"
+    videoSrc: "https://www.youtube.com/embed/424-r9tX-tM"
   },
   {
     name: "Tree Pose",
     description: "Improves balance and concentration.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga tree pose"
+    videoSrc: "https://www.youtube.com/embed/yVE4XXFFO7I"
   },
   {
     name: "Child's Pose",
     description: "A gentle resting pose to calm the mind.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga child pose"
+    videoSrc: "https://www.youtube.com/embed/2M-x1i4knaA"
   },
   {
     name: "Cat-Cow Stretch",
     description: "Warms up the spine and relieves back tension.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga cat cow"
+    videoSrc: "https://www.youtube.com/embed/qkJH5B_hK8I"
   },
    {
     name: "Bridge Pose",
     description: "Stretches the chest, neck, and spine.",
-    imgSrc: "https://picsum.photos/600/400",
-    aiHint: "yoga bridge pose"
+    videoSrc: "https://www.youtube.com/embed/NnbIu_d2M2E"
   }
 ];
 
@@ -53,14 +46,15 @@ export default function YogaPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {poses.map((pose, index) => (
             <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-shadow">
-              <div className="relative h-60 w-full">
-                <Image
-                    src={pose.imgSrc}
-                    alt={pose.name}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={pose.aiHint}
-                />
+              <div className="relative aspect-video w-full">
+                <iframe
+                    src={pose.videoSrc}
+                    title={pose.name}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute top-0 left-0 w-full h-full"
+                ></iframe>
               </div>
               <CardHeader>
                 <CardTitle>{pose.name}</CardTitle>
