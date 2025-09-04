@@ -29,6 +29,11 @@ const meditationSounds = [
         title: "Morning Meditation Ragas On Sitar",
         description: "Peaceful music for relaxation by B. Sivaramakrishna Rao to start your day.",
         videoSrc: "https://www.youtube.com/embed/pG9HcnkXIB0"
+    },
+    {
+        title: "Hang Drum + Tabla",
+        description: "Pure positive energy meditation music for yoga and relaxation.",
+        videoSrc: "https://www.youtube.com/embed/hXdmYhb8oFs"
     }
 ]
 
