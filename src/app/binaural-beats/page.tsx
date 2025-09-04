@@ -415,7 +415,7 @@ export default function BinauralBeatsPage() {
 
       {/* Custom Controls */}
       {selectedSound && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-blue-900/90 backdrop-blur-sm border-t text-white">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-primary/90 backdrop-blur-sm border-t text-primary-foreground">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto py-2 flex flex-col">
             <div className='w-full'>
               <Slider
@@ -431,26 +431,26 @@ export default function BinauralBeatsPage() {
             </div>
              <div className="flex flex-col sm:flex-row items-center justify-between mt-1">
                  <div className="flex items-center gap-3 w-full sm:w-1/4">
-                    <ListMusic className="h-8 w-8 text-white flex-shrink-0" />
+                    <ListMusic className="h-8 w-8 text-primary-foreground flex-shrink-0" />
                     <div className="overflow-hidden">
                       <p className="font-bold text-sm truncate">{selectedSound.title}</p>
                       <p className="text-xs opacity-70">Playing now</p>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-2 my-2 sm:my-0">
-                    <Button onClick={handlePrevious} size="icon" variant="ghost" className="hover:bg-white/10">
+                    <Button onClick={handlePrevious} size="icon" variant="ghost" className="hover:bg-primary-foreground/10">
                         <SkipBack className="h-5 w-5" />
                     </Button>
-                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-white/10">
+                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-primary-foreground/10">
                         <Rewind className="h-5 w-5" />
                     </Button>
-                    <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12 bg-white/20 hover:bg-white/30 text-white">
+                    <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12 bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground">
                         {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
                     </Button>
-                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-white/10">
+                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost" className="hidden sm:inline-flex hover:bg-primary-foreground/10">
                         <FastForward className="h-5 w-5" />
                     </Button>
-                    <Button onClick={handleNext} size="icon" variant="ghost" className="hover:bg-white/10">
+                    <Button onClick={handleNext} size="icon" variant="ghost" className="hover:bg-primary-foreground/10">
                         <SkipForward className="h-5 w-5" />
                     </Button>
                 </div>
