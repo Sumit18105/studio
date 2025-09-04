@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import YouTube from 'react-youtube';
 import type { YouTubePlayer } from 'react-youtube';
 import AppLayout from '@/components/AppLayout';
@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Play, Pause, ListMusic, Rewind, FastForward, SkipBack, SkipForward } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Slider } from '@/components/ui/slider';
 
 const sounds = [
     {
@@ -255,12 +256,43 @@ const sounds = [
 
 type Sound = typeof sounds[0];
 
+const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+};
+
 export default function BinauralBeatsPage() {
   const [selectedSoundIndex, setSelectedSoundIndex] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const playerRef = useRef<YouTubePlayer | null>(null);
+  const [progress, setProgress] = useState({ currentTime: 0, duration: 0 });
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const selectedSound = selectedSoundIndex !== null ? sounds[selectedSoundIndex] : null;
+
+  const updateProgress = () => {
+    if (playerRef.current && typeof playerRef.current.getCurrentTime === 'function') {
+      const currentTime = playerRef.current.getCurrentTime();
+      const duration = playerRef.current.getDuration();
+      setProgress({ currentTime, duration });
+    }
+  };
+
+  useEffect(() => {
+    if (isPlaying) {
+      intervalRef.current = setInterval(updateProgress, 1000);
+    } else {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    }
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isPlaying]);
 
   const onReady = (event: { target: YouTubePlayer }) => {
     playerRef.current = event.target;
@@ -273,6 +305,7 @@ export default function BinauralBeatsPage() {
     } else {
       setSelectedSoundIndex(index);
       setIsPlaying(true);
+      setProgress({ currentTime: 0, duration: 0 });
     }
   };
   
@@ -291,18 +324,28 @@ export default function BinauralBeatsPage() {
     if (!playerRef.current || typeof playerRef.current.getCurrentTime !== 'function') return;
     const currentTime = playerRef.current.getCurrentTime();
     playerRef.current.seekTo(currentTime + seconds, true);
+    updateProgress();
+  };
+  
+  const handleSliderChange = (value: number[]) => {
+    if (!playerRef.current || typeof playerRef.current.seekTo !== 'function') return;
+    const newTime = value[0];
+    playerRef.current.seekTo(newTime, true);
+    setProgress(prev => ({...prev, currentTime: newTime}));
   };
 
   const handleNext = () => {
     if (selectedSoundIndex === null) return;
     const nextIndex = (selectedSoundIndex + 1) % sounds.length;
     setSelectedSoundIndex(nextIndex);
+    setProgress({ currentTime: 0, duration: 0 });
   };
 
   const handlePrevious = () => {
     if (selectedSoundIndex === null) return;
     const prevIndex = (selectedSoundIndex - 1 + sounds.length) % sounds.length;
     setSelectedSoundIndex(prevIndex);
+    setProgress({ currentTime: 0, duration: 0 });
   };
 
   const opts = {
@@ -371,35 +414,49 @@ export default function BinauralBeatsPage() {
       {/* Custom Controls */}
       {selectedSound && (
         <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto sm:h-20 flex flex-col sm:flex-row items-center justify-between py-2 sm:py-0">
-              <div className="flex items-center gap-3 w-full sm:w-1/3">
-                 <ListMusic className="h-6 w-6 text-primary flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-sm truncate">{selectedSound.title}</p>
-                  <p className="text-xs text-muted-foreground">Playing now</p>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto sm:h-24 flex flex-col items-center justify-between py-2">
+              <div className="flex items-center justify-center gap-2 w-full">
+                 <div className="hidden sm:flex items-center gap-3 w-1/4">
+                    <ListMusic className="h-6 w-6 text-primary flex-shrink-0" />
+                    <div>
+                    <p className="font-bold text-sm truncate">{selectedSound.title}</p>
+                    <p className="text-xs text-muted-foreground">Playing now</p>
+                    </div>
                 </div>
+                <div className="flex items-center justify-center gap-2">
+                    <Button onClick={handlePrevious} size="icon" variant="ghost">
+                        <SkipBack className="h-5 w-5" />
+                    </Button>
+                    <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost">
+                        <Rewind className="h-5 w-5" />
+                    </Button>
+                    <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12">
+                        {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
+                    </Button>
+                    <Button onClick={() => handleSeek(10)} size="icon" variant="ghost">
+                        <FastForward className="h-5 w-5" />
+                    </Button>
+                    <Button onClick={handleNext} size="icon" variant="ghost">
+                        <SkipForward className="h-5 w-5" />
+                    </Button>
+                </div>
+                <div className="hidden sm:block w-1/4"></div>
               </div>
-              <div className="flex items-center justify-center gap-2 w-full sm:w-1/3 mt-2 sm:mt-0">
-                <Button onClick={handlePrevious} size="icon" variant="ghost">
-                    <SkipBack className="h-5 w-5" />
-                </Button>
-                <Button onClick={() => handleSeek(-10)} size="icon" variant="ghost">
-                    <Rewind className="h-5 w-5" />
-                </Button>
-                <Button onClick={togglePlay} size="icon" variant="secondary" className="w-12 h-12">
-                    {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
-                </Button>
-                <Button onClick={() => handleSeek(10)} size="icon" variant="ghost">
-                    <FastForward className="h-5 w-5" />
-                </Button>
-                 <Button onClick={handleNext} size="icon" variant="ghost">
-                    <SkipForward className="h-5 w-5" />
-                </Button>
-              </div>
-              <div className="hidden sm:block w-1/3"></div>
+               <div className="w-full sm:w-1/2 flex items-center gap-2 mt-2">
+                    <span className="text-xs text-muted-foreground min-w-[40px] text-center">{formatTime(progress.currentTime)}</span>
+                    <Slider
+                        value={[progress.currentTime]}
+                        max={progress.duration}
+                        onValueChange={handleSliderChange}
+                        className="w-full"
+                    />
+                    <span className="text-xs text-muted-foreground min-w-[40px] text-center">{formatTime(progress.duration)}</span>
+                </div>
           </div>
         </div>
       )}
     </AppLayout>
   );
 }
+
+    
