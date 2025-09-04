@@ -19,6 +19,16 @@ const meditationSounds = [
         title: "Healing Ragas - Sitar & Tabla",
         description: "A beautiful classical instrumental fusion featuring the Sitar and Tabla to aid in healing and relaxation.",
         videoSrc: "https://www.youtube.com/embed/TXSb_OIMNQg"
+    },
+    {
+        title: "Indian Traditional Sitar Music",
+        description: "Enjoy the calming sounds of the sitar for mind relaxation and mental freshness.",
+        videoSrc: "https://www.youtube.com/embed/IGOhME0xSUU"
+    },
+    {
+        title: "Morning Meditation Ragas On Sitar",
+        description: "Peaceful music for relaxation by B. Sivaramakrishna Rao to start your day.",
+        videoSrc: "https://www.youtube.com/embed/pG9HcnkXIB0"
     }
 ]
 
