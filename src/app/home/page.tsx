@@ -35,12 +35,12 @@ export default function HomePage() {
                   We're here to support you. Your journey to a healthier mind starts here. Explore the tools and resources available to you.
                 </p>
                 <div className="flex gap-4 justify-center md:justify-start">
-                  <Button asChild size="lg">
-                    <Link href="/chat">Start a Chat</Link>
-                  </Button>
-                   <Button asChild size="lg" variant="outline">
-                    <Link href="/book-appointment">Book a Session</Link>
-                  </Button>
+                  <Link href="/chat">
+                    <Button size="lg">Start a Chat</Button>
+                  </Link>
+                  <Link href="/book-appointment">
+                    <Button size="lg" variant="outline">Book a Session</Button>
+                  </Link>
                 </div>
               </div>
               <div className="relative hidden md:flex justify-center items-center">
