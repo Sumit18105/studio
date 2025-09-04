@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Brain, Check, Star, X, Wind } from 'lucide-react';
+import { Brain, Star, Wind } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 

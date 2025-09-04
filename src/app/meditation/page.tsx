@@ -2,7 +2,7 @@
 
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Wind, PlayCircle } from 'lucide-react';
+import { PlayCircle } from 'lucide-react';
 
 const meditations = [
   {

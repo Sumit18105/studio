@@ -2,7 +2,7 @@
 
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Waves, Play, Pause, Headphones } from 'lucide-react';
+import { Headphones } from 'lucide-react';
 
 const beats = [
   {
