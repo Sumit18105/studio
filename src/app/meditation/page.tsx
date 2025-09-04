@@ -39,6 +39,11 @@ const meditationSounds = [
         title: "Meditative Flute Music",
         description: "Relaxing and calming music from Krishna's flute (Madhyamavathi raga).",
         videoSrc: "https://www.youtube.com/embed/ATpdRfzNHHs"
+    },
+    {
+        title: "Indian Classical Tabla and Sitar Music",
+        description: "Positive Energy Beats for Relaxation",
+        videoSrc: "https://www.youtube.com/embed/v4WgU-LAp-0"
     }
 ]
 
