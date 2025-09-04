@@ -17,7 +17,7 @@ export default function HomePage() {
   return (
     <AppLayout>
       <div className="space-y-8">
-        <section className="relative py-16 md:py-20 bg-primary/10 rounded-lg">
+        <section className="relative py-12 md:py-16 bg-primary/10 rounded-lg">
            <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
