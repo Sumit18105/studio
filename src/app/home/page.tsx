@@ -2,7 +2,7 @@ import Link from 'next/link';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot } from 'lucide-react';
+import { ArrowRight, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot } from 'lucide-react';
 import Image from 'next/image';
 
 const AnimatedBotIcon = () => (
@@ -34,14 +34,6 @@ export default function HomePage() {
                 <p className="text-lg text-muted-foreground">
                   We're here to support you. Your journey to a healthier mind starts here. Explore the tools and resources available to you.
                 </p>
-                <div className="flex gap-4 justify-center md:justify-start">
-                  <Link href="/chat">
-                    <Button size="lg">Start a Chat</Button>
-                  </Link>
-                  <Link href="/book-appointment">
-                    <Button size="lg" variant="outline">Book a Session</Button>
-                  </Link>
-                </div>
               </div>
               <div className="relative hidden md:flex justify-center items-center">
                 <Image
@@ -119,8 +111,7 @@ export default function HomePage() {
             <CardContent className="flex-grow flex items-end">
               <Button asChild className="w-full" variant="outline">
                 <Link href="/games">Play Now <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-            </CardContent>
+              </Button></CardContent>
           </Card>
 
           <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">

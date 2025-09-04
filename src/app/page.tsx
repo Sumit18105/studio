@@ -38,11 +38,6 @@ export default function Home() {
                 <p className="text-lg text-muted-foreground">
                   WellTrackU is a confidential space for students to find support, guidance, and resources for their mental well-being. Your journey to a healthier mind starts here.
                 </p>
-                <div className="flex gap-4 justify-center md:justify-start">
-                  <Link href="/signup">
-                    <Button size="lg">Get Started Today</Button>
-                  </Link>
-                </div>
               </div>
               <div className="relative flex justify-center items-center">
                 <Image
