@@ -112,6 +112,144 @@ const sounds = [
         description: "A mix of multiple waves for healing and concentration.",
         videoId: "example-placeholder",
         category: "Binaural Beats"
+    },
+    {
+        title: "Relaxing Nature Sounds for Sleeping",
+        description: "Soothing nature sounds to help you fall asleep.",
+        videoId: "eKFTSSKCzWA",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Relaxing Zen Music with Water Sounds",
+        description: "Create a peaceful atmosphere with zen music and water.",
+        videoId: "V1RPi2MYptM",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Relaxing Music & Rain Sounds – Beautiful Piano Music",
+        description: "The calming combination of piano and rain.",
+        videoId: "5lN4iXuxONA",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Cozy Spring Morning with Healing Nature Sounds",
+        description: "Wake up gently with the sounds of a spring morning.",
+        videoId: "UZ9uyQI3pF0",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Calm Music & Nature Sounds for Relax & Mindfulness",
+        description: "Music and nature sounds for relaxation and mindfulness.",
+        videoId: "BEDTgGm1Dsg",
+        category: "Nature Sounds"
+    },
+    {
+        title: "4 Hours of Ambient Music for Focus and Concentration",
+        description: "Ambient music with nature scenes for focus.",
+        videoId: "nfDhOGy747A",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Peaceful Classical Music | Bach, Mozart, Vivaldi...",
+        description: "A collection of works from classical masters.",
+        videoId: "uk-DSogtQRo",
+        category: "Classical"
+    },
+    {
+        title: "Peaceful Classical Music | Bach, Mozart, Debussy...",
+        description: "More peaceful works from classical composers.",
+        videoId: "lA7TTnZhjdY",
+        category: "Classical"
+    },
+    {
+        title: "Chopin – Relaxing Classical Music",
+        description: "A selection of relaxing music from Chopin.",
+        videoId: "y1dbbrfekAM",
+        category: "Classical"
+    },
+    {
+        title: "The Best Relaxing Classical Music Ever by Mozart…",
+        description: "A compilation of Mozart's most relaxing pieces.",
+        videoId: "QHl6wYCwlcQ",
+        category: "Classical"
+    },
+    {
+        title: "Relaxing Music for Stress Relief ~ Calming Music",
+        description: "Calming music specifically for stress relief.",
+        videoId: "lFcSrYw-ARY",
+        category: "Classical"
+    },
+    {
+        title: "Relaxing Music to Calm the Mind – Music for Stress Relief, Relax...",
+        description: "Soothing music to calm a busy mind.",
+        videoId: "l6zpi90IT1g",
+        category: "Classical"
+    },
+    {
+        title: "The World's Best Classical Instrumental Music, Relaxing Guitar Music",
+        description: "Relaxing classical guitar instrumentals.",
+        videoId: "5GroWAOn8h8",
+        category: "Classical"
+    },
+    {
+        title: "Heavenly Music: Relaxing Violin, Cello & Piano Instrumental",
+        description: "A beautiful trio of violin, cello, and piano.",
+        videoId: "fQrTAn8fWwU",
+        category: "Classical"
+    },
+    {
+        title: "80 Minutes of Binaural Woodland Ambience (Nature Sounds)",
+        description: "Immerse yourself in the sounds of a woodland.",
+        videoId: "Y_hecZEA3D8",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Nature Sounds & Relaxing Classical Music – Sound of Birds, Waterfall, Forest",
+        description: "A blend of nature sounds and classical music.",
+        videoId: "9J4E63RUCMU",
+        category: "Nature Sounds"
+    },
+    {
+        title: "6 Hour Healing Music: Nature Sounds, Soothing Music...",
+        description: "Extended healing music with nature sounds.",
+        videoId: "nK2bVVHPtjc",
+        category: "Nature Sounds"
+    },
+    {
+        title: "3 Hours of Amazing Nature Scenery & Relaxing Music",
+        description: "Relaxing music set to beautiful nature scenery.",
+        videoId: "BHACKCNDMW8",
+        category: "Nature Sounds"
+    },
+    {
+        title: "6 Hour Relaxing Music: Nature Sounds, Guitar Instrumental",
+        description: "Relaxing guitar music combined with nature sounds.",
+        videoId: "vrEXmO5yJIc",
+        category: "Nature Sounds"
+    },
+    {
+        title: "6HRS 432 Hz RELAXING AMBIENT Music | Nature Sounds",
+        description: "Ambient music at 432 Hz with nature sounds.",
+        videoId: "rlXji9ekvyY",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Relaxing Music with Nature Sounds – Waterfall HD",
+        description: "The calming sound of a waterfall with music.",
+        videoId: "lE6RYpe9IT0",
+        category: "Nature Sounds"
+    },
+    {
+        title: "Beautiful Relaxing Piano Music with Nature Sounds: Sleep...",
+        description: "Piano music and nature sounds for sleep.",
+        videoId: "BnyLOcChdzk",
+        category: "Classical"
+    },
+    {
+        title: "Deep Relaxation | 2 hours of Classical Music | Relax with ...",
+        description: "Two hours of classical music for deep relaxation.",
+        videoId: "eFaXP6ezgpo",
+        category: "Classical"
     }
 ];
 
