@@ -19,6 +19,15 @@ type Message = {
   showHelpButton?: boolean;
 };
 
+const CuteBotAvatar = () => (
+  <Avatar className="w-10 h-10 border-2 border-primary/50 shadow-lg">
+    <AvatarFallback className="bg-primary/20 relative overflow-visible">
+       <div className="absolute top-1 w-8 h-8 bg-blue-300 rounded-full animate-pulse" />
+      <Bot className="w-6 h-6 text-blue-800 z-10" />
+    </AvatarFallback>
+  </Avatar>
+);
+
 export default function ChatPage() {
   const router = useRouter();
   const { toast } = useToast();
@@ -86,11 +95,7 @@ export default function ChatPage() {
                       message.isUser ? 'justify-end' : 'justify-start'
                     )}
                   >
-                    {!message.isUser && (
-                      <Avatar className="w-8 h-8 border-2 border-primary/50">
-                        <AvatarFallback className="bg-primary/20"><Bot className="w-5 h-5 text-primary" /></AvatarFallback>
-                      </Avatar>
-                    )}
+                    {!message.isUser && <CuteBotAvatar />}
                     <div className="space-y-2">
                       <div
                         className={cn(
@@ -123,9 +128,7 @@ export default function ChatPage() {
                 ))}
                 {isLoading && (
                   <div className="flex items-start gap-3 justify-start">
-                    <Avatar className="w-8 h-8 border-2 border-primary/50">
-                      <AvatarFallback className="bg-primary/20"><Bot className="w-5 h-5 text-primary" /></AvatarFallback>
-                    </Avatar>
+                    <CuteBotAvatar />
                     <div className="max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl bg-muted text-foreground rounded-bl-none">
                       <div className="flex items-center space-x-2">
                         <span className="h-2 w-2 bg-foreground rounded-full animate-pulse [animation-delay:-0.3s]"></span>

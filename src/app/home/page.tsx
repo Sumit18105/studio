@@ -2,7 +2,15 @@ import Link from 'next/link';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets } from 'lucide-react';
+import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot } from 'lucide-react';
+
+const AnimatedBotIcon = () => (
+  <div className="relative w-6 h-6">
+    <div className="absolute top-0 w-6 h-6 bg-blue-300 rounded-full animate-pulse" />
+    <Bot className="w-6 h-6 text-blue-800 z-10 absolute" />
+  </div>
+);
+
 
 export default function HomePage() {
   return (
@@ -24,7 +32,7 @@ export default function HomePage() {
           <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <MessageSquare className="h-6 w-6 text-primary" />
+                <AnimatedBotIcon />
                 AI-Guided Chat
               </CardTitle>
               <CardDescription>Talk through your thoughts and feelings with our supportive AI chatbot. It's confidential and available 24/7.</CardDescription>
