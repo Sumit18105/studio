@@ -12,52 +12,106 @@ import { cn } from '@/lib/utils';
 
 const sounds = [
     {
-        title: "Focus & Concentration (Beta Waves)",
-        description: "Enhance your focus for work or study with these powerful beta waves.",
-        videoId: "WPXy8b22f6s",
+        title: "Focus Music, Binaural Beats Concentration Music for Studying, Super Intelligence",
+        description: "Binaural beats for studying and super intelligence.",
+        videoId: "U0eLmyJkQBc",
         category: "Binaural Beats"
     },
     {
-        title: "Deep Sleep & Relaxation (Delta Waves)",
-        description: "Drift into a deep, restorative sleep with calming delta waves.",
-        videoId: "8mR2-hK53-E",
+        title: "Binaural Journey – Delta / Theta / Alpha / Beta / Gamma Wave",
+        description: "A journey through all the brainwave states.",
+        videoId: "8Yk_KgQrlbg",
         category: "Binaural Beats"
     },
     {
-        title: "Stress Relief & Meditation (Alpha Waves)",
-        description: "Reduce stress and enter a meditative state with peaceful alpha waves.",
-        videoId: "7MhI422t4xM",
+        title: "Deep Focus Music - Binaural Beats Concentration Music",
+        description: "Concentration music to help you focus.",
+        videoId: "g1LNTAdIi8k",
         category: "Binaural Beats"
     },
     {
-        title: "Creativity & Problem Solving (Theta Waves)",
-        description: "Unlock your creative potential and find solutions with theta waves.",
-        videoId: "L9G3_P7-K8E",
+        title: "8 Hour Ultimate Deep Sleep: Beta, Alpha, Theta, & Delta",
+        description: "An 8-hour track for a deep and restorative sleep.",
+        videoId: "mcjnDFtTqZc",
         category: "Binaural Beats"
     },
     {
-        title: "Calm Rainforest Sounds",
-        description: "Immerse yourself in the soothing sounds of a gentle rainforest shower.",
-        videoId: "q76bMs-mupk",
-        category: "Nature"
+        title: "Quantum Focus - Increase Focus / Concentration / Memory - Binaural Beats",
+        description: "For increasing focus, concentration, and memory.",
+        videoId: "F5Tt3LoygCQ",
+        category: "Binaural Beats"
     },
     {
-        title: "Relaxing Ocean Waves",
-        description: "Let the sound of ocean waves wash away your stress and worries.",
-        videoId: "VpJQpS_s5BA",
-        category: "Nature"
+        title: "Power Focus - 14 Hz Beta Waves that Improve Concentration",
+        description: "14 Hz Beta waves to improve concentration.",
+        videoId: "YWIhyOWxKPw",
+        category: "Binaural Beats"
     },
     {
-        title: "Mozart for Studying & Concentration",
-        description: "Classical music by Mozart to help improve focus and brain power.",
-        videoId: "b2-i8C2dwgo",
-        category: "Classical"
+        title: "INSTANT Fall Asleep Music 'Deep Sleep Delight' Binaural",
+        description: "Fall asleep instantly with this deep sleep music.",
+        videoId: "nx82HCQFstM",
+        category: "Binaural Beats"
     },
     {
-        title: "Beethoven's Moonlight Sonata",
-        description: "A timeless classical piece for emotional release and deep thought.",
-        videoId: "4Tr0otuiQuU",
-        category: "Classical"
+        title: "Super Focus: Flow State Music - Alpha Binaural Beats, Study",
+        description: "Achieve a flow state with Alpha binaural beats.",
+        videoId: "p2_zDvtPQ-g",
+        category: "Binaural Beats"
+    },
+    {
+        title: "The DEEPEST Healing Sleep | 3.2 Hz Delta Brain Waves",
+        description: "3.2 Hz Delta brain waves for the deepest healing sleep.",
+        videoId: "xsfyb1pStdw",
+        category: "Binaural Beats"
+    },
+    {
+        title: "[v2] 90 Minutes of Focused Studying: The Best Binaural Beats",
+        description: "90 minutes of the best binaural beats for focused studying.",
+        videoId: "Dq-h8LIe6II",
+        category: "Binaural Beats"
+    },
+    {
+        title: "Binaural Beats: Theta Binaural Beats Music for Sleep and",
+        description: "Theta binaural beats for sleep.",
+        videoId: "gEdMDupfW0g",
+        category: "Binaural Beats"
+    },
+    {
+        title: "Deep SLEEPING Music (Ultra Relaxing) ALPHA THETA",
+        description: "Ultra relaxing Alpha and Theta waves for deep sleep.",
+        videoId: "p9_TcCa9xnM",
+        category: "Binaural Beats"
+    },
+    {
+        title: "[40 Hz] GAMMA Binaural Beats, Ambient Study Music for",
+        description: "40 Hz Gamma waves and ambient music for studying.",
+        videoId: "Z8ANihFXlgU",
+        category: "Binaural Beats"
+    },
+    {
+        title: "All: Theta, Gamma, Alpha, Delta, and Beta Waves - Blended",
+        description: "A blend of all brainwave frequencies.",
+        videoId: "7TectlS3B54",
+        category: "Binaural Beats"
+    },
+    {
+        title: "Fall Asleep Fast - Sleeping Music For Deep Sleeping",
+        description: "Fall asleep fast with this deep sleeping music.",
+        videoId: "7pfeoskiltY",
+        category: "Binaural Beats"
+    },
+    {
+        title: "30 Minute Focus - Dreamlight Brain.fm Music for Maximum",
+        description: "30 minutes of focus music for maximum productivity.",
+        videoId: "UpPmnnJcy6A",
+        category: "Binaural Beats"
+    },
+    {
+        title: "Binaural Beats: Multi-Wave Healing & Concentration Mix",
+        description: "A mix of multiple waves for healing and concentration.",
+        videoId: "example-placeholder",
+        category: "Binaural Beats"
     }
 ];
 
