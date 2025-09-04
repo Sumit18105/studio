@@ -277,12 +277,18 @@ export default function MeditationPage() {
       {selectedSound && (
          <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/80 backdrop-blur-sm border-t">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-auto py-2 flex flex-col">
-            <Slider
-                value={[progress.currentTime]}
-                max={progress.duration || 1}
-                onValueChange={handleSliderChange}
-                className="w-full h-1 [&>span:first-child]:h-1 [&>span>span]:h-3 [&>span>span]:w-3 [&>span>span]:-top-1"
-            />
+            <div className='w-full'>
+              <Slider
+                  value={[progress.currentTime]}
+                  max={progress.duration || 1}
+                  onValueChange={handleSliderChange}
+                  className="w-full h-1 [&>span:first-child]:h-1 [&>span>span]:h-3 [&>span>span]:w-3 [&>span>span]:-top-1"
+              />
+              <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                <span>{formatTime(progress.currentTime)}</span>
+                <span>{formatTime(progress.duration)}</span>
+              </div>
+            </div>
              <div className="flex flex-col sm:flex-row items-center justify-between mt-1">
                  <div className="flex items-center gap-3 w-full sm:w-1/4">
                     <ListMusic className="h-8 w-8 text-primary flex-shrink-0" />
@@ -309,9 +315,6 @@ export default function MeditationPage() {
                     </Button>
                 </div>
                 <div className="w-full sm:w-1/4 flex justify-end">
-                  <span className="text-xs text-muted-foreground min-w-[80px] text-right">
-                      {formatTime(progress.currentTime)} / {formatTime(progress.duration)}
-                  </span>
                 </div>
               </div>
           </div>
@@ -320,3 +323,5 @@ export default function MeditationPage() {
     </AppLayout>
   );
 }
+
+    
