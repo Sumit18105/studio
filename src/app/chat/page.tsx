@@ -80,15 +80,16 @@ export default function ChatPage() {
 
   return (
     <AppLayout>
-       <div className="fixed inset-0 -z-10">
-          <Image
-            src="https://picsum.photos/1920/1080"
-            alt="A calming nature background of mountains"
-            data-ai-hint="calm nature"
-            fill
-            className="object-cover blur-sm brightness-90"
-          />
-        </div>
+      <div className="fixed inset-0 -z-10">
+        <Image
+          src="https://picsum.photos/1920/1080"
+          alt="A calming nature background"
+          data-ai-hint="calm nature"
+          fill
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-background/50" />
+      </div>
       <div className="flex justify-center">
         <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden bg-background/80 backdrop-blur-sm">
           <CardHeader className="relative z-10 border-b bg-background/70 backdrop-blur-sm">
