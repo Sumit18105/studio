@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,18 +32,18 @@ export default function GamesPage() {
   const [moves, setMoves] = useState(0);
   const [gameOver, setGameOver] = useState(false);
 
-  useEffect(() => {
-    startNewGame();
-  }, []);
-
-  const startNewGame = () => {
+  const startNewGame = useCallback(() => {
     const shuffledCards = shuffleArray(cardValues)
       .map((value) => ({ value, isFlipped: false, isMatched: false }));
     setCards(shuffledCards);
     setFlippedIndices([]);
     setMoves(0);
     setGameOver(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    startNewGame();
+  }, [startNewGame]);
 
   useEffect(() => {
     if (cards.length > 0 && cards.every(c => c.isMatched)) {
@@ -54,31 +54,33 @@ export default function GamesPage() {
 
   useEffect(() => {
     if (flippedIndices.length === 2) {
-      setMoves(moves + 1);
+      setMoves(prevMoves => prevMoves + 1);
       const [firstIndex, secondIndex] = flippedIndices;
-      const firstCard = cards[firstIndex];
-      const secondCard = cards[secondIndex];
-
-      if (firstCard.value === secondCard.value) {
+      
+      if (cards[firstIndex].value === cards[secondIndex].value) {
         // Match
-        const newCards = [...cards];
-        newCards[firstIndex].isMatched = true;
-        newCards[secondIndex].isMatched = true;
-        setCards(newCards);
+        setCards(prevCards => {
+            const newCards = [...prevCards];
+            newCards[firstIndex].isMatched = true;
+            newCards[secondIndex].isMatched = true;
+            return newCards;
+        });
         setFlippedIndices([]);
       } else {
         // No match
         const timer = setTimeout(() => {
-          const newCards = [...cards];
-          newCards[firstIndex].isFlipped = false;
-          newCards[secondIndex].isFlipped = false;
-          setCards(newCards);
+          setCards(prevCards => {
+              const newCards = [...prevCards];
+              newCards[firstIndex].isFlipped = false;
+              newCards[secondIndex].isFlipped = false;
+              return newCards;
+          });
           setFlippedIndices([]);
         }, 1000);
         return () => clearTimeout(timer);
       }
     }
-  }, [flippedIndices, cards, moves]);
+  }, [flippedIndices, cards]);
 
   const handleCardClick = (index: number) => {
     if (gameOver || flippedIndices.length === 2 || cards[index].isFlipped || cards[index].isMatched) {
