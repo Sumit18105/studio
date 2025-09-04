@@ -3,6 +3,11 @@ import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/ca
 
 const poses = [
   {
+    name: "Yoga Poses",
+    description: "A collection of yoga poses to improve flexibility and strength.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PL_OwULbDhSew26HJTe8uCpBIzSUl9_XgX"
+  },
+  {
     name: "Downward-Facing Dog",
     description: "Energizes and rejuvenates the entire body.",
     videoSrc: "https://www.youtube.com/embed/ayQoxw8sRTk"
