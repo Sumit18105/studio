@@ -83,7 +83,7 @@ export default function ChatPage() {
        <div className="fixed inset-0 -z-10">
           <Image
             src="https://picsum.photos/1920/1080"
-            alt="A calming nature background"
+            alt="A calming nature background of mountains"
             data-ai-hint="calm nature"
             fill
             className="object-cover blur-sm brightness-90"
