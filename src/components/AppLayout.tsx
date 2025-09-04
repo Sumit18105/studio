@@ -12,6 +12,7 @@ const navItems = [
   { href: '/book-appointment', label: 'Book Session', icon: CalendarDays },
   { href: '/my-appointments', label: 'Appointments', icon: ClipboardList },
   { href: '/games', label: 'Games', icon: Gamepad2 },
+  { href: '/breathing-exercise', label: 'Breathe', icon: Wind },
   { href: '/quiz', label: 'Quiz', icon: BrainCircuit },
   { href: '/binaural-beats', label: 'Binaural', icon: Waves },
   { href: '/meditation', label: 'Meditation', icon: Wind },
