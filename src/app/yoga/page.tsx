@@ -5,7 +5,7 @@ const poses = [
   {
     name: "Downward-Facing Dog",
     description: "Energizes and rejuvenates the entire body.",
-    videoSrc: "https://www.youtube.com/embed/j9seBSo994M"
+    videoSrc: "https://www.youtube.com/embed/ayQoxw8sRTk"
   },
   {
     name: "Warrior II",
