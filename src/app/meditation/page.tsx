@@ -2,32 +2,32 @@
 
 import AppLayout from '@/components/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlayCircle } from 'lucide-react';
+import { Music } from 'lucide-react';
 
 const meditations = [
   {
-    title: "5-Minute Breathing Meditation",
-    description: "A short session to center yourself and find calm.",
-    duration: "5 min",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
-  },
-  {
-    title: "10-Minute Body Scan",
-    description: "Release tension throughout your body, from head to toe.",
-    duration: "10 min",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
-  },
-  {
-    title: "15-Minute Gratitude Meditation",
-    description: "Cultivate a sense of appreciation and positivity.",
+    title: "Soothing Sitar",
+    description: "Let the resonant strings of the sitar bring you to a state of peace.",
     duration: "15 min",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3"
   },
   {
-    title: "20-Minute Mindful Awareness",
-    description: "Observe your thoughts without judgment and find inner peace.",
-    duration: "20 min",
-    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+    title: "Calming Veena",
+    description: "The melodious tunes of the veena to calm your thoughts.",
+    duration: "15 min",
+    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3"
+  },
+  {
+    title: "Harmonious Harmonium",
+    description: "Find harmony within with the gentle sounds of the harmonium.",
+    duration: "15 min",
+    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3"
+  },
+  {
+    title: "OM Chanting Meditation",
+    description: "Resonate with the primordial sound of the universe.",
+    duration: "15 min",
+    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"
   }
 ];
 
@@ -36,7 +36,7 @@ export default function MeditationPage() {
     <AppLayout>
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold font-headline">Guided Meditations</h1>
+            <h1 className="text-3xl font-bold font-headline">Meditative Sounds</h1>
             <p className="text-lg text-muted-foreground mt-2">Find a quiet space, get comfortable, and press play.</p>
         </div>
 
@@ -47,7 +47,7 @@ export default function MeditationPage() {
                     <div className="flex justify-between items-start">
                         <div>
                             <CardTitle className="flex items-center gap-2">
-                                <PlayCircle className="h-6 w-6 text-primary" />
+                                <Music className="h-6 w-6 text-primary" />
                                 {meditation.title}
                             </CardTitle>
                             <CardDescription className="mt-1">{meditation.description}</CardDescription>
