@@ -143,21 +143,6 @@ export default function HomePage() {
               </Button>
             </CardContent>
           </Card>
-          
-          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Wind className="h-6 w-6 text-primary" />
-                Meditation
-              </CardTitle>
-              <CardDescription>Follow guided meditations to calm your mind and reduce stress.</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow flex items-end">
-              <Button asChild className="w-full" variant="outline">
-                <Link href="/meditation">Find Your Calm <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-            </CardContent>
-          </Card>
 
           <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>

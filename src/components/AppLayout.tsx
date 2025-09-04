@@ -15,7 +15,6 @@ const navItems = [
   { href: '/breathing-exercise', label: 'Breathe', icon: Wind },
   { href: '/quiz', label: 'Quiz', icon: BrainCircuit },
   { href: '/binaural-beats', label: 'Binaural', icon: Waves },
-  { href: '/meditation', label: 'Meditation', icon: Wind },
   { href: '/yoga', label: 'Yoga', icon: Droplets },
 ];
 
