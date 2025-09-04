@@ -91,6 +91,101 @@ const poses = [
     name: "Bridge Pose",
     description: "Stretches the chest, neck, and spine.",
     videoSrc: "https://www.youtube.com/embed/NnbIu_d2M2E"
+  },
+  {
+    name: "Plank Pose and its variations",
+    description: "Strengthen your core with various plank poses.",
+    videoSrc: "https://www.youtube.com/embed/0E95dDDV4yw"
+  },
+  {
+    name: "5 Yoga Asanas for Beginners – Part 02 (Morning Yoga)",
+    description: "Continue your yoga journey with these beginner-friendly asanas.",
+    videoSrc: "https://www.youtube.com/embed/MpGmzTSFAjQ"
+  },
+  {
+    name: "5 Yoga Poses for Spine Flexibility & Mobility",
+    description: "Improve your spine's flexibility and mobility with these targeted poses.",
+    videoSrc: "https://www.youtube.com/embed/XgJLm5YrnSk"
+  },
+  {
+    name: "Yoga for Anxiety – Calming Yoga Postures for Stress Relief",
+    description: "Find your calm with these yoga postures designed to relieve stress.",
+    videoSrc: "https://www.youtube.com/embed/2RXPl8_Sqzo"
+  },
+  {
+    name: "5 Yoga Poses for Flat Stomach",
+    description: "Engage your core with these five yoga poses.",
+    videoSrc: "https://www.youtube.com/embed/oAsr5w45y08"
+  },
+  {
+    name: "3 Standing Yoga Poses to Improve Your Balance",
+    description: "Enhance your stability and balance with these standing poses.",
+    videoSrc: "https://www.youtube.com/embed/fThytsCRyqA"
+  },
+  {
+    name: "7 Essential Yoga Poses for Desk Workers",
+    description: "Counteract the effects of sitting with these essential poses.",
+    videoSrc: "https://www.youtube.com/embed/yY8j9vKwErQ"
+  },
+  {
+    name: "Yin Yoga for Hips and Legs (15 Min Yin Yoga)",
+    description: "A 15-minute yin yoga session focused on hips and legs.",
+    videoSrc: "https://www.youtube.com/embed/mnctkAX0v4Y"
+  },
+  {
+    name: "50 Must-know BEGINNER YOGA POSES",
+    description: "A comprehensive guide to 50 essential yoga poses for beginners.",
+    videoSrc: "https://www.youtube.com/embed/JqyHToMWl3E"
+  },
+  {
+    name: "5 Advanced Yoga Asanas to Practice at Home",
+    description: "Challenge yourself with these advanced yoga asanas.",
+    videoSrc: "https://www.youtube.com/embed/higAEnYNl-k"
+  },
+  {
+    name: "Top 10 Hardest Yoga Poses with Names",
+    description: "A 5-minute look at some of the most challenging yoga poses.",
+    videoSrc: "https://www.youtube.com/embed/3BqmVNuciCo"
+  },
+  {
+    name: "Top 6 Advanced Yoga Poses",
+    description: "Explore six advanced yoga poses to deepen your practice.",
+    videoSrc: "https://www.youtube.com/embed/FjJjq8R2c88"
+  },
+  {
+    name: "How to Do Yoga Poses",
+    description: "A playlist of tutorials on how to do various yoga poses.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PLCt_FzY6JsJ5h1dcD064yG5Dt9aBNWgTm"
+  },
+  {
+    name: "Yoga Pose Tutorials",
+    description: "A collection of yoga pose tutorials.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PLW0v0k7UCVrmQClv_-a5jCDlun3vXLwjF"
+  },
+  {
+    name: "30 BASIC BEGINNER YOGA POSES",
+    description: "30 basic yoga poses perfect for those just starting out.",
+    videoSrc: "https://www.youtube.com/embed/rylnYQ5Eunc"
+  },
+  {
+    name: "English and Sanskrit Names of POPULAR Yoga Postures",
+    description: "Learn the English and Sanskrit names of popular yoga postures.",
+    videoSrc: "https://www.youtube.com/embed/tfFILsynI4Q"
+  },
+  {
+    name: "Yoga Pose Breakdowns",
+    description: "Alignment hacks, tips, tricks, and how-tos for various yoga poses.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PLPJTnhnYa-pNkS_VDaB5663v6zGB3E8Hz"
+  },
+  {
+    name: "Advanced and intermediate yoga poses",
+    description: "Challenging asanas like Crow Pose and transitions.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PL8y8cdkEPf0JUQ_QgJOzbClUi66jxAqPo"
+  },
+  {
+    name: "Yoga Tutorials",
+    description: "Individual pose breakdowns with alignment and mod suggestions.",
+    videoSrc: "https://www.youtube.com/embed/videoseries?list=PLX1N87NsjNr6nZ94cHWd2Nt06AOdpPI-X"
   }
 ];
 
