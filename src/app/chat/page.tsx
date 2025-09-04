@@ -12,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
+import Image from 'next/image';
 
 type Message = {
   text: string;
@@ -80,13 +81,22 @@ export default function ChatPage() {
   return (
     <AppLayout>
       <div className="flex justify-center">
-        <Card className="w-full max-w-3xl h-[75vh] flex flex-col">
-          <CardHeader>
+        <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden">
+           <Image
+            src="https://picsum.photos/1024/768"
+            alt="Abstract calming background"
+            data-ai-hint="calm abstract"
+            fill
+            className="object-cover blur-sm brightness-90"
+          />
+          <div className="absolute inset-0 bg-background/50 backdrop-blur-sm" />
+
+          <CardHeader className="relative z-10 border-b bg-background/70 backdrop-blur-sm">
             <CardTitle className="text-2xl font-bold text-center">AI Wellness Chat</CardTitle>
           </CardHeader>
-          <CardContent className="flex-grow overflow-hidden">
+          <CardContent className="relative z-10 flex-grow overflow-hidden">
             <ScrollArea className="h-full pr-4">
-              <div className="space-y-6">
+              <div className="space-y-6 pt-4">
                 {messages.map((message, index) => (
                   <div
                     key={index}
@@ -99,10 +109,10 @@ export default function ChatPage() {
                     <div className="space-y-2">
                       <div
                         className={cn(
-                          'max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl',
+                          'max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl shadow-md',
                           message.isUser
                             ? 'bg-primary text-primary-foreground rounded-br-none'
-                            : 'bg-muted text-foreground rounded-bl-none'
+                            : 'bg-card/80 backdrop-blur-lg text-foreground rounded-bl-none'
                         )}
                       >
                         <p className="text-sm whitespace-pre-wrap">{message.text}</p>
@@ -120,7 +130,7 @@ export default function ChatPage() {
                       )}
                     </div>
                     {message.isUser && (
-                       <Avatar className="w-8 h-8">
+                       <Avatar className="w-8 h-8 shadow-md">
                         <AvatarFallback><User className="w-5 h-5" /></AvatarFallback>
                       </Avatar>
                     )}
@@ -129,7 +139,7 @@ export default function ChatPage() {
                 {isLoading && (
                   <div className="flex items-start gap-3 justify-start">
                     <CuteBotAvatar />
-                    <div className="max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl bg-muted text-foreground rounded-bl-none">
+                    <div className="max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl bg-card/80 backdrop-blur-lg rounded-bl-none">
                       <div className="flex items-center space-x-2">
                         <span className="h-2 w-2 bg-foreground rounded-full animate-pulse [animation-delay:-0.3s]"></span>
                         <span className="h-2 w-2 bg-foreground rounded-full animate-pulse [animation-delay:-0.15s]"></span>
@@ -142,7 +152,7 @@ export default function ChatPage() {
               </div>
             </ScrollArea>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="relative z-10 border-t bg-background/70 backdrop-blur-sm">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
