@@ -50,28 +50,28 @@ const meditationSounds = [
 export default function MeditationPage() {
   return (
     <AppLayout>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
             <h1 className="text-3xl font-bold font-headline">Meditative Sounds</h1>
             <p className="text-lg text-muted-foreground mt-2">Find a quiet space, put on your headphones, and relax.</p>
         </div>
 
-        <div className="space-y-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {meditationSounds.map((sound, index) => (
-                 <Card key={index} className="overflow-hidden shadow-md">
+                 <Card key={index} className="overflow-hidden shadow-md flex flex-col">
                     <CardHeader>
-                        <CardTitle>{sound.title}</CardTitle>
-                        <CardDescription>{sound.description}</CardDescription>
+                        <CardTitle className="text-xl">{sound.title}</CardTitle>
+                        <CardDescription className="text-sm">{sound.description}</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                       <div className="relative aspect-video w-full">
+                    <CardContent className="flex-grow flex flex-col justify-end">
+                       <div className="w-full">
                         <iframe
                             src={sound.videoSrc}
                             title={sound.title}
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
-                            className="absolute top-0 left-0 w-full h-full rounded-lg"
+                            className="w-full h-24 rounded-lg"
                         ></iframe>
                       </div>
                     </CardContent>
