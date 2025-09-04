@@ -120,13 +120,15 @@ export default function QuizPage() {
   const [showResult, setShowResult] = useState(false);
   const [quizHistory, setQuizHistory] = useState<QuizResult[]>([]);
   const [isMounted, setIsMounted] = useState(false);
-  
+  const [lastResult, setLastResult] = useState<ReturnType<typeof getResult> | null>(null);
+
   const startQuiz = useCallback(() => {
     const newShuffledQuestions = shuffleArray(questions);
     setShuffledQuestions(newShuffledQuestions);
     setAnswers(new Array(newShuffledQuestions.length).fill(null));
     setCurrentQuestion(0);
     setShowResult(false);
+    setLastResult(null);
   }, []);
 
   useEffect(() => {
@@ -159,11 +161,12 @@ export default function QuizPage() {
   };
 
   const calculateAndSaveResult = (finalAnswers: (number | null)[]) => {
-     const { score, level } = getResult(finalAnswers);
+     const result = getResult(finalAnswers, shuffledQuestions);
+     setLastResult(result);
      const newResult: QuizResult = {
         date: new Date().getTime(),
-        score,
-        level,
+        score: result.score,
+        level: result.level,
      };
      
      const updatedHistory = [...quizHistory, newResult];
@@ -173,15 +176,15 @@ export default function QuizPage() {
      }
   }
   
-  const getResult = (finalAnswers: (number | null)[]) => {
+  const getResult = (finalAnswers: (number | null)[], questionsForCalc: typeof questions) => {
     const totalScore = finalAnswers.reduce((sum, answerIndex, questionIndex) => {
-        if (answerIndex !== null && shuffledQuestions[questionIndex]) {
-            return sum + shuffledQuestions[questionIndex].score[answerIndex];
+        if (answerIndex !== null && questionsForCalc[questionIndex]) {
+            return sum + questionsForCalc[questionIndex].score[answerIndex];
         }
         return sum;
     }, 0);
     
-    const maxScore = shuffledQuestions.length * 3;
+    const maxScore = questionsForCalc.length * 3;
     const percentage = (totalScore / maxScore) * 100;
 
     let level = "Low";
@@ -215,7 +218,7 @@ export default function QuizPage() {
     };
   };
   
-  const progressValue = ((currentQuestion + 1) / shuffledQuestions.length) * 100;
+  const progressValue = showResult ? 100 : ((currentQuestion) / shuffledQuestions.length) * 100;
   
   if (!isMounted || shuffledQuestions.length === 0) {
     return <AppLayout><div>Loading...</div></AppLayout>;
@@ -225,8 +228,6 @@ export default function QuizPage() {
     date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
     stressScore: item.score
   }));
-
-  const lastResult = useMemo(() => getResult(answers), [answers, shuffledQuestions]);
   
   const activeQuestion = shuffledQuestions[currentQuestion];
 
@@ -249,7 +250,6 @@ export default function QuizPage() {
                 <RadioGroup 
                     key={currentQuestion} 
                     onValueChange={handleAnswerChange} 
-                    value={answers[currentQuestion]?.toString() ?? ''}
                 >
                   {activeQuestion.options.map((option, index) => (
                     <div key={`${activeQuestion.id}-${index}`} className="flex items-center space-x-2 p-3 bg-muted/50 rounded-md hover:bg-muted transition-colors">
@@ -261,57 +261,59 @@ export default function QuizPage() {
                 <div className="text-center text-sm text-muted-foreground">Question {currentQuestion + 1} of {shuffledQuestions.length}</div>
               </div>
             ) : (
-              <div className="text-center space-y-6">
-                <h3 className="text-xl font-bold">Your Wellness Report</h3>
-                
-                <div className="p-6 bg-muted/50 rounded-lg">
-                    <p className="text-sm text-muted-foreground">Your Stress Level</p>
-                    <p className="text-4xl font-bold text-primary">{lastResult.level}</p>
-                </div>
+              lastResult && (
+                <div className="text-center space-y-6">
+                  <h3 className="text-xl font-bold">Your Wellness Report</h3>
+                  
+                  <div className="p-6 bg-muted/50 rounded-lg">
+                      <p className="text-sm text-muted-foreground">Your Stress Level</p>
+                      <p className="text-4xl font-bold text-primary">{lastResult.level}</p>
+                  </div>
 
-                <p className="text-muted-foreground">{lastResult.message}</p>
-                
-                {formattedHistory.length > 1 && (
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2 text-lg justify-center">
-                                <LineChart className="h-5 w-5"/>
-                                Your Progress
-                            </CardTitle>
-                            <CardDescription>Here is your stress score history.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <ChartContainer config={chartConfig} className="h-[200px] w-full">
-                                <RechartsLineChart data={formattedHistory} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
-                                    <YAxis />
-                                    <RechartsTooltip content={<ChartTooltipContent />} />
-                                    <Line type="monotone" dataKey="stressScore" stroke="var(--color-stressScore)" strokeWidth={2} />
-                                </RechartsLineChart>
-                            </ChartContainer>
-                        </CardContent>
-                    </Card>
-                )}
-                
-                <div className="space-y-4 pt-4 border-t">
-                    <h4 className="font-semibold">Recommended Resources</h4>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                        {lastResult.recommendations.map((rec) => (
-                            <Button key={rec.href} asChild variant="outline">
-                                <Link href={rec.href}>
-                                    <rec.icon className="mr-2 h-4 w-4" />
-                                    {rec.title}
-                                </Link>
-                            </Button>
-                        ))}
-                    </div>
-                </div>
+                  <p className="text-muted-foreground">{lastResult.message}</p>
+                  
+                  {formattedHistory.length > 1 && (
+                      <Card>
+                          <CardHeader>
+                              <CardTitle className="flex items-center gap-2 text-lg justify-center">
+                                  <LineChart className="h-5 w-5"/>
+                                  Your Progress
+                              </CardTitle>
+                              <CardDescription>Here is your stress score history.</CardDescription>
+                          </CardHeader>
+                          <CardContent>
+                              <ChartContainer config={chartConfig} className="h-[200px] w-full">
+                                  <RechartsLineChart data={formattedHistory} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                      <CartesianGrid strokeDasharray="3 3" />
+                                      <XAxis dataKey="date" />
+                                      <YAxis />
+                                      <RechartsTooltip content={<ChartTooltipContent />} />
+                                      <Line type="monotone" dataKey="stressScore" stroke="var(--color-stressScore)" strokeWidth={2} />
+                                  </RechartsLineChart>
+                              </ChartContainer>
+                          </CardContent>
+                      </Card>
+                  )}
+                  
+                  <div className="space-y-4 pt-4 border-t">
+                      <h4 className="font-semibold">Recommended Resources</h4>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                          {lastResult.recommendations.map((rec) => (
+                              <Button key={rec.href} asChild variant="outline">
+                                  <Link href={rec.href}>
+                                      <rec.icon className="mr-2 h-4 w-4" />
+                                      {rec.title}
+                                  </Link>
+                              </Button>
+                          ))}
+                      </div>
+                  </div>
 
-                <Button onClick={startQuiz} className="mt-4">
-                  Take Quiz Again
-                </Button>
-              </div>
+                  <Button onClick={startQuiz} className="mt-4">
+                    Take Quiz Again
+                  </Button>
+                </div>
+              )
             )}
           </CardContent>
         </Card>
