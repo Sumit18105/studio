@@ -11,7 +11,7 @@ const breathingCycle = [
   { text: 'Get Ready...', duration: 2000, scale: 'scale-100', textClass: 'text-xl' },
   { text: 'Breathe In', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
   { text: 'Hold', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
-  { text: 'Breathe Out', duration: 6000, scale: 'scale-100', textClass: 'text-2xl' },
+  { text: 'Breathe Out', duration: 6000, scale: 'scale-100', textClass: 'text-xl' },
 ];
 
 export default function BreathingExercisePage() {
@@ -69,10 +69,10 @@ export default function BreathingExercisePage() {
           <div className="relative z-10 text-center">
              <Wind className="h-16 w-16 text-primary-foreground mx-auto mb-4" />
             <p className={cn(
-                "font-bold text-primary-foreground tracking-wider transition-all",
+                "font-bold text-primary-foreground tracking-wider transition-all ease-in-out",
                 currentPhase.textClass
               )}
-              style={{ transitionDuration: `500ms`}}
+              style={{ transitionDuration: `${currentPhase.duration}ms`}}
             >
               {currentPhase.text}
             </p>
