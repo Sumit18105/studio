@@ -8,6 +8,61 @@ const poses = [
     videoSrc: "https://www.youtube.com/embed/videoseries?list=PL_OwULbDhSew26HJTe8uCpBIzSUl9_XgX"
   },
   {
+    name: "Yoga For Fatigue",
+    description: "A gentle morning routine to help relieve fatigue and energize your day.",
+    videoSrc: "https://www.youtube.com/embed/cx48mIg6yZY"
+  },
+  {
+    name: "Full Body Stretch",
+    description: "A full body stretch, perfect for mornings or after traveling to release tension.",
+    videoSrc: "https://www.youtube.com/embed/MYubAmstX_w"
+  },
+  {
+    name: "Full Body Flow",
+    description: "A flowing routine to stretch your entire body and increase flexibility.",
+    videoSrc: "https://www.youtube.com/embed/eDM6a17rWtI"
+  },
+  {
+    name: "Yoga For Clarity And Focus",
+    description: "Improve your concentration and find mental clarity with this focused yoga session.",
+    videoSrc: "https://www.youtube.com/embed/ogWz7wg_-Z8"
+  },
+  {
+    name: "20 Min Morning Yoga",
+    description: "A 20-minute morning yoga session to start your day with energy and peace.",
+    videoSrc: "https://www.youtube.com/embed/vbB_qIGzJh4"
+  },
+  {
+    name: "Daily Routine Yoga For Good Health",
+    description: "A daily yoga routine designed to promote good health and overall well-being.",
+    videoSrc: "https://www.youtube.com/embed/60KiiBQKQRA"
+  },
+  {
+    name: "Morning Stretches In Bed",
+    description: "Wake up your body with gentle stretches you can do right in your bed.",
+    videoSrc: "https://www.youtube.com/embed/4TNdIFvlxCs"
+  },
+  {
+    name: "4 Yoga Poses to Beat Fatigue",
+    description: "Four powerful yoga poses specifically chosen to help you beat fatigue.",
+    videoSrc: "https://www.youtube.com/embed/DMdrNBwAONs"
+  },
+  {
+    name: "Morning Yoga Warm Up",
+    description: "A perfect warm-up routine with morning yoga asanas to get your body moving.",
+    videoSrc: "https://www.youtube.com/embed/a82wGqjKnWU"
+  },
+  {
+    name: "Top 5 Yoga Poses to Boost Energy",
+    description: "Instantly boost your energy and circulation with these top 5 yoga poses.",
+    videoSrc: "https://www.youtube.com/embed/NujMov9aaXQ"
+  },
+  {
+    name: "The Plank Pose and its variations",
+    description: "Learn the plank pose and its variations to build core strength and stability.",
+    videoSrc: "https://www.youtube.com/embed/0E95dDDV4yw"
+  },
+  {
     name: "Downward-Facing Dog",
     description: "Energizes and rejuvenates the entire body.",
     videoSrc: "https://www.youtube.com/embed/ayQoxw8sRTk"
