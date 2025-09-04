@@ -117,30 +117,32 @@ export default function GamesPage() {
                              <Button onClick={startNewGame} className="mt-4">Play Again</Button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-4 gap-4 h-[300px]">
-                        {cards.map((card, index) => (
-                            <button
-                                key={index}
-                                onClick={() => handleCardClick(index)}
-                                disabled={card.isFlipped || card.isMatched}
-                                className={cn(
-                                    'aspect-square rounded-lg flex items-center justify-center text-4xl cursor-pointer transition-colors duration-300',
-                                    (card.isFlipped || card.isMatched) ? 'bg-primary/20 text-foreground' : 'bg-primary/80',
-                                    card.isMatched && 'bg-green-500/50 text-foreground cursor-default',
-                                    !card.isFlipped && !card.isMatched && 'hover:bg-primary'
-                                )}
-                            >
-                                <div className={cn("transition-opacity duration-300", (card.isFlipped || card.isMatched) ? 'opacity-100' : 'opacity-0')}>
-                                    {card.value}
-                                </div>
-                            </button>
-                        ))}
+                        <div>
+                            <div className="grid grid-cols-4 gap-4 h-[300px]">
+                            {cards.map((card, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => handleCardClick(index)}
+                                    disabled={card.isFlipped || card.isMatched}
+                                    className={cn(
+                                        'aspect-square rounded-lg flex items-center justify-center text-4xl cursor-pointer transition-colors duration-300',
+                                        (card.isFlipped || card.isMatched) ? 'bg-primary/20 text-foreground' : 'bg-primary/80',
+                                        card.isMatched && 'bg-green-500/50 text-foreground cursor-default',
+                                        !card.isFlipped && !card.isMatched && 'hover:bg-primary'
+                                    )}
+                                >
+                                    <div className={cn("transition-opacity duration-300", (card.isFlipped || card.isMatched) ? 'opacity-100' : 'opacity-0')}>
+                                        {card.value}
+                                    </div>
+                                </button>
+                            ))}
+                            </div>
+                            <div className="flex justify-between items-center mt-4">
+                                <p className="font-semibold">Moves: {moves}</p>
+                                <Button onClick={startNewGame} variant="outline">New Game</Button>
+                            </div>
                         </div>
                     )}
-                     <div className="flex justify-between items-center mt-4">
-                        <p className="font-semibold">Moves: {moves}</p>
-                        <Button onClick={startNewGame} variant="outline">New Game</Button>
-                    </div>
                 </CardContent>
             </Card>
             <Card className="flex flex-col">
