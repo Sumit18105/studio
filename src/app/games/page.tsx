@@ -110,7 +110,7 @@ export default function GamesPage() {
                 </CardHeader>
                 <CardContent>
                     {gameOver ? (
-                        <div className="flex flex-col items-center justify-center p-8 bg-green-100 dark:bg-green-900/50 rounded-lg h-[300px]">
+                        <div className="flex flex-col items-center justify-center p-8 bg-green-100 dark:bg-green-900/50 rounded-lg">
                             <Star className="w-16 h-16 text-yellow-500 mb-4" />
                             <h2 className="text-2xl font-bold mb-2">You Won!</h2>
                             <p className="text-lg">You completed the game in {moves} moves.</p>
@@ -118,7 +118,7 @@ export default function GamesPage() {
                         </div>
                     ) : (
                         <div>
-                            <div className="grid grid-cols-4 gap-4 h-[300px]">
+                            <div className="grid grid-cols-4 gap-4">
                             {cards.map((card, index) => (
                                 <button
                                     key={index}
@@ -154,7 +154,7 @@ export default function GamesPage() {
                     <CardDescription>Follow the guide to calm your mind with a simple breathing exercise.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col items-center justify-center">
-                    <div className="h-[300px] flex items-center justify-center">
+                    <div className="flex items-center justify-center py-8">
                          <div className="relative w-48 h-48">
                             <div className="absolute inset-0 bg-primary/20 rounded-full animate-pulse [animation-duration:4s]"></div>
                             <div className="absolute inset-4 bg-primary/40 rounded-full animate-pulse [animation-duration:4s] [animation-delay:1s]"></div>
