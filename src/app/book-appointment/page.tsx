@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,7 +9,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Clock } from 'lucide-react';
-import { addDays } from 'date-fns';
+import { addDays, isToday, set } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 const availableTimes = [
   '09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'
@@ -19,6 +21,26 @@ export default function BookAppointmentPage() {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const router = useRouter();
   const { toast } = useToast();
+
+  const isTimeSlotPast = (time: string) => {
+    if (!date || !isToday(date)) {
+      return false;
+    }
+    const [hour, minutePart] = time.split(':');
+    const [minute, ampm] = minutePart.split(' ');
+    let hourNumber = parseInt(hour, 10);
+
+    if (ampm === 'PM' && hourNumber !== 12) {
+      hourNumber += 12;
+    }
+    if (ampm === 'AM' && hourNumber === 12) {
+      hourNumber = 0;
+    }
+
+    const timeSlotDate = set(date, { hours: hourNumber, minutes: parseInt(minute, 10), seconds: 0, milliseconds: 0 });
+    return timeSlotDate < new Date();
+  };
+
 
   const handleBooking = () => {
     if (!date || !selectedTime) {
@@ -79,16 +101,20 @@ export default function BookAppointmentPage() {
               <h3 className="font-semibold text-lg">Available Times for <span className="text-primary">{date ? date.toLocaleDateString() : '...'}</span></h3>
               {date ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {availableTimes.map(time => (
-                    <Button
-                      key={time}
-                      variant={selectedTime === time ? 'default' : 'outline'}
-                      onClick={() => setSelectedTime(time)}
-                      className="w-full"
-                    >
-                      {time}
-                    </Button>
-                  ))}
+                  {availableTimes.map(time => {
+                    const isPast = isTimeSlotPast(time);
+                    return (
+                      <Button
+                        key={time}
+                        variant={selectedTime === time ? 'default' : 'outline'}
+                        onClick={() => setSelectedTime(time)}
+                        className={cn("w-full", isPast && "line-through text-muted-foreground")}
+                        disabled={isPast}
+                      >
+                        {time}
+                      </Button>
+                    );
+                  })}
                 </div>
               ) : (
                 <p className="text-muted-foreground">Please select a date to see available times.</p>
