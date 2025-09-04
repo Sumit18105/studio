@@ -33,7 +33,7 @@ const meditations = [
     title: "Relaxing Piano",
     description: "Gentle piano melodies to calm your mind.",
     duration: "3 min",
-    audioSrc: "https://www.chosic.com/download-audio/44168/"
+    audioSrc: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
   }
 ];
 
