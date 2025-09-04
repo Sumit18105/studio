@@ -1,8 +1,9 @@
+
 'use client';
 
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets } from 'lucide-react';
+import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
@@ -15,6 +16,7 @@ const navItems = [
   { href: '/breathing-exercise', label: 'Breathe', icon: Wind },
   { href: '/quiz', label: 'Quiz', icon: BrainCircuit },
   { href: '/binaural-beats', label: 'Binaural', icon: Waves },
+  { href: '/meditation', label: 'Meditation', icon: Mic2 },
   { href: '/yoga', label: 'Yoga', icon: Droplets },
 ];
 

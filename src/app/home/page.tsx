@@ -1,8 +1,9 @@
+
 import Link from 'next/link';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot } from 'lucide-react';
+import { ArrowRight, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot, Mic2 } from 'lucide-react';
 import Image from 'next/image';
 
 const AnimatedBotIcon = () => (
@@ -140,6 +141,21 @@ export default function HomePage() {
             <CardContent className="flex-grow flex items-end">
               <Button asChild className="w-full" variant="outline">
                 <Link href="/binaural-beats">Start Listening <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Mic2 className="h-6 w-6 text-primary" />
+                Meditation
+              </CardTitle>
+              <CardDescription>Listen to guided meditations to calm your mind and find focus.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button asChild className="w-full" variant="outline">
+                <Link href="/meditation">Start Meditating <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </CardContent>
           </Card>
