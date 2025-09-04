@@ -118,14 +118,14 @@ export default function GamesPage() {
                         </div>
                     ) : (
                         <div>
-                            <div className="grid grid-cols-4 gap-4">
+                            <div className="grid grid-cols-4 gap-2 sm:gap-4">
                             {cards.map((card, index) => (
                                 <button
                                     key={index}
                                     onClick={() => handleCardClick(index)}
                                     disabled={card.isFlipped || card.isMatched}
                                     className={cn(
-                                        'aspect-square rounded-lg flex items-center justify-center text-4xl cursor-pointer transition-colors duration-300',
+                                        'aspect-square rounded-lg flex items-center justify-center text-3xl sm:text-4xl cursor-pointer transition-colors duration-300',
                                         (card.isFlipped || card.isMatched) ? 'bg-primary/20 text-foreground' : 'bg-primary/80',
                                         card.isMatched && 'bg-green-500/50 text-foreground cursor-default',
                                         !card.isFlipped && !card.isMatched && 'hover:bg-primary'
@@ -155,10 +155,10 @@ export default function GamesPage() {
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col items-center justify-center">
                     <div className="flex items-center justify-center py-8">
-                         <div className="relative w-48 h-48">
+                         <div className="relative w-40 h-40 sm:w-48 sm:h-48">
                             <div className="absolute inset-0 bg-primary/20 rounded-full animate-pulse [animation-duration:4s]"></div>
                             <div className="absolute inset-4 bg-primary/40 rounded-full animate-pulse [animation-duration:4s] [animation-delay:1s]"></div>
-                             <Wind className="absolute inset-0 m-auto h-16 w-16 text-primary-foreground"/>
+                             <Wind className="absolute inset-0 m-auto h-12 w-12 sm:h-16 sm:w-16 text-primary-foreground"/>
                         </div>
                     </div>
                      <Button asChild className="w-full mt-4">

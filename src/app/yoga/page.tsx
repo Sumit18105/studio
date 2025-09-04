@@ -135,7 +135,7 @@ const poses = [
   {
     name: "50 Must-know BEGINNER YOGA POSES",
     description: "A comprehensive guide to 50 essential yoga poses for beginners.",
-    videoSrc: "https://www.youtube.com/embed/JqyHToMWl3E"
+    videoSrc: "https://www.youtube.com/embed/J65GxJ2v9Wg"
   },
   {
     name: "5 Advanced Yoga Asanas to Practice at Home",
@@ -212,8 +212,8 @@ export default function YogaPage() {
                 ></iframe>
               </div>
               <CardHeader>
-                <CardTitle>{pose.name}</CardTitle>
-                <CardDescription>{pose.description}</CardDescription>
+                <CardTitle className="text-lg">{pose.name}</CardTitle>
+                <CardDescription className="text-sm">{pose.description}</CardDescription>
               </CardHeader>
             </Card>
           ))}

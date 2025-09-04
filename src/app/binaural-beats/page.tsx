@@ -364,7 +364,7 @@ export default function BinauralBeatsPage() {
 
   return (
     <AppLayout>
-      <div className="max-w-6xl mx-auto pb-20">
+      <div className="max-w-6xl mx-auto pb-28 md:pb-20">
         <div className="text-center mb-8">
             <h1 className="text-3xl font-bold font-headline">Binaural Beats, Nature & Classical Sounds</h1>
             <p className="text-lg text-muted-foreground mt-2">Use headphones for the best experience.</p>
@@ -463,5 +463,3 @@ export default function BinauralBeatsPage() {
     </AppLayout>
   );
 }
-
-    

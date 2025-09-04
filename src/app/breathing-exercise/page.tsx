@@ -47,11 +47,11 @@ export default function BreathingExercisePage() {
 
   return (
     <AppLayout>
-      <div className="flex flex-col items-center justify-center h-[70vh] text-center">
+      <div className="flex flex-col items-center justify-center h-[calc(100vh-12rem)] text-center">
         <h1 className="text-3xl font-bold font-headline mb-4">Guided Breathing</h1>
-        <p className="text-muted-foreground mb-12">Follow the animation and text to guide your breath.</p>
+        <p className="text-muted-foreground mb-12 max-w-md">Follow the animation and text to guide your breath.</p>
         
-        <div className="relative flex items-center justify-center w-64 h-64">
+        <div className="relative flex items-center justify-center w-52 h-52 sm:w-64 sm:h-64">
           <div
             className={cn(
               'absolute inset-0 bg-primary/20 rounded-full transition-transform ease-in-out',
@@ -61,13 +61,13 @@ export default function BreathingExercisePage() {
           />
            <div
             className={cn(
-              'absolute inset-8 bg-primary/40 rounded-full transition-transform ease-in-out',
+              'absolute inset-4 sm:inset-8 bg-primary/40 rounded-full transition-transform ease-in-out',
                scale
             )}
              style={{ transitionDuration: `${currentPhase.duration}ms`}}
           />
           <div className="relative z-10 text-center">
-             <Wind className="h-16 w-16 text-primary-foreground mx-auto mb-4" />
+             <Wind className="h-12 w-12 sm:h-16 sm:w-16 text-primary-foreground mx-auto mb-4" />
             <p className={cn(
                 "font-bold text-primary-foreground tracking-wider transition-all ease-in-out",
                 currentPhase.textClass

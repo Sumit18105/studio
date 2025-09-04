@@ -69,21 +69,30 @@ export default function MyAppointmentsPage() {
             {appointments.map(app => (
               <Card key={app.id} className="shadow-md">
                 <CardHeader>
-                  <CardTitle>Upcoming Session</CardTitle>
+                  <CardTitle className="text-xl md:text-2xl">Upcoming Session</CardTitle>
                   <CardDescription>Confidential session with a university counselor.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid sm:grid-cols-3 gap-4">
+                <CardContent className="grid sm:grid-cols-3 gap-4 text-sm">
                   <div className="flex items-center gap-3">
                     <UserCheck className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm text-muted-foreground">With: <strong className="text-foreground">{app.counselor}</strong></span>
+                    <div>
+                      <span className="text-muted-foreground">With: </span>
+                      <strong className="text-foreground block">{app.counselor}</strong>
+                    </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Calendar className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm text-muted-foreground">Date: <strong className="text-foreground">{app.date}</strong></span>
+                    <div>
+                      <span className="text-muted-foreground">Date: </span>
+                      <strong className="text-foreground block">{app.date}</strong>
+                    </div>
                   </div>
                    <div className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm text-muted-foreground">Time: <strong className="text-foreground">{app.time}</strong></span>
+                    <div>
+                      <span className="text-muted-foreground">Time: </span>
+                      <strong className="text-foreground block">{app.time}</strong>
+                    </div>
                   </div>
                 </CardContent>
                 <CardFooter className="bg-muted/50 p-4 flex justify-end">
@@ -111,7 +120,7 @@ export default function MyAppointmentsPage() {
             ))}
           </div>
         ) : (
-          <Card className="text-center py-16 border-2 border-dashed">
+          <Card className="text-center py-12 md:py-16 border-2 border-dashed">
             <CardContent className="flex flex-col items-center">
               <Info className="h-12 w-12 text-muted-foreground mb-4" />
               <h2 className="text-xl font-semibold">No Upcoming Appointments</h2>

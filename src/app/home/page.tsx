@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <AppLayout>
       <div className="space-y-8">
-        <section className="relative py-8 md:py-10 bg-primary/10 rounded-lg">
+        <section className="relative py-8 md:py-10 bg-primary/10 rounded-lg overflow-hidden">
            <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
@@ -26,10 +26,10 @@ export default function HomePage() {
             <div className="blur-[106px] h-56 bg-gradient-to-br from-primary to-purple-400 dark:from-blue-700"></div>
             <div className="blur-[106px] h-32 bg-gradient-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"></div>
           </div>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6 text-center md:text-left">
-                <h2 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-bold tracking-tight text-foreground">
                   Welcome Back!
                 </h2>
                 <p className="text-lg text-muted-foreground">
@@ -50,7 +50,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="text-center">
+        <div className="text-center px-4">
           <h1 className="text-3xl md:text-4xl font-bold font-headline">Explore Your Wellness Hub</h1>
           <p className="mt-2 text-lg text-muted-foreground">We're here to support you. What would you like to do today?</p>
         </div>

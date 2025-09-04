@@ -80,11 +80,11 @@ export default function BookAppointmentPage() {
     <AppLayout>
       <div className="max-w-4xl mx-auto">
         <Card className="overflow-hidden">
-          <CardHeader className="text-center bg-muted/50">
-            <CardTitle className="text-3xl font-bold font-headline">Book a Confidential Session</CardTitle>
-            <CardDescription className="text-lg">Select a date and time that works for you. All sessions are with a professional counselor.</CardDescription>
+          <CardHeader className="text-center bg-muted/50 p-4 md:p-6">
+            <CardTitle className="text-2xl md:text-3xl font-bold font-headline">Book a Confidential Session</CardTitle>
+            <CardDescription className="text-base md:text-lg">Select a date and time that works for you. All sessions are with a professional counselor.</CardDescription>
           </CardHeader>
-          <CardContent className="p-6 grid md:grid-cols-2 gap-8 items-start">
+          <CardContent className="p-4 md:p-6 grid md:grid-cols-2 gap-6 md:gap-8 items-start">
             <div className="flex justify-center pt-2">
               <Calendar
                 mode="single"

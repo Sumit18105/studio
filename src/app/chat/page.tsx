@@ -80,11 +80,11 @@ export default function ChatPage() {
   return (
     <AppLayout>
       <div className="flex justify-center">
-        <Card className="w-full max-w-3xl h-[75vh] flex flex-col">
+        <Card className="w-full max-w-3xl h-[calc(100vh-10rem)] flex flex-col">
           <CardHeader className="border-b">
-            <CardTitle className="text-2xl font-bold text-center">AI Wellness Chat</CardTitle>
+            <CardTitle className="text-xl md:text-2xl font-bold text-center">AI Wellness Chat</CardTitle>
           </CardHeader>
-          <CardContent className="flex-grow overflow-hidden">
+          <CardContent className="flex-grow overflow-hidden p-2 md:p-6">
             <ScrollArea className="h-full pr-4">
               <div className="space-y-6 pt-4">
                 {messages.map((message, index) => (
@@ -99,7 +99,7 @@ export default function ChatPage() {
                     <div className="space-y-2">
                       <div
                         className={cn(
-                          'max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl shadow-md',
+                          'max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg p-3 rounded-xl shadow-md',
                           message.isUser
                             ? 'bg-primary text-primary-foreground rounded-br-none'
                             : 'bg-card text-foreground rounded-bl-none'
@@ -142,7 +142,7 @@ export default function ChatPage() {
               </div>
             </ScrollArea>
           </CardContent>
-          <CardFooter className="border-t">
+          <CardFooter className="border-t p-2 md:p-4">
             <form
               onSubmit={(e) => {
                 e.preventDefault();

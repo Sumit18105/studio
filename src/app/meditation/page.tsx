@@ -234,7 +234,7 @@ export default function MeditationPage() {
 
   return (
     <AppLayout>
-      <div className="max-w-6xl mx-auto pb-20">
+      <div className="max-w-6xl mx-auto pb-28 md:pb-20">
         <div className="text-center mb-8">
             <h1 className="text-3xl font-bold font-headline">Meditative Sounds</h1>
             <p className="text-lg text-muted-foreground mt-2">Find a quiet space, put on your headphones, and relax.</p>
@@ -323,5 +323,3 @@ export default function MeditationPage() {
     </AppLayout>
   );
 }
-
-    

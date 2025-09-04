@@ -21,7 +21,7 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-grow">
-        <section className="relative py-20 md:py-32 bg-primary/10">
+        <section className="relative py-20 md:py-32 bg-primary/10 overflow-hidden">
            <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
@@ -29,7 +29,7 @@ export default function Home() {
             <div className="blur-[106px] h-56 bg-gradient-to-br from-primary to-purple-400 dark:from-blue-700"></div>
             <div className="blur-[106px] h-32 bg-gradient-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"></div>
           </div>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6 text-center md:text-left">
                 <h2 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground">
