@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { Wind } from 'lucide-react';
 
 const breathingCycle = [
+  { text: 'Get Ready...', duration: 2000, scale: 'scale-100', textClass: 'text-xl' },
   { text: 'Breathe In', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
   { text: 'Hold', duration: 4000, scale: 'scale-125', textClass: 'text-3xl' },
   { text: 'Breathe Out', duration: 6000, scale: 'scale-100', textClass: 'text-2xl' },
@@ -15,16 +16,34 @@ const breathingCycle = [
 
 export default function BreathingExercisePage() {
   const [phase, setPhase] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
+    // Start animation after a short delay to ensure initial state is rendered
+    const startTimer = setTimeout(() => setIsAnimating(true), 100);
+
+    return () => clearTimeout(startTimer);
+  }, []);
+  
+  useEffect(() => {
+    if (!isAnimating) return;
+
     const timer = setTimeout(() => {
-      setPhase((prevPhase) => (prevPhase + 1) % breathingCycle.length);
+      setPhase((prevPhase) => {
+        const nextPhase = (prevPhase + 1);
+        // Loop back to "Breathe In" after "Breathe Out"
+        if (nextPhase >= breathingCycle.length) {
+          return 1;
+        }
+        return nextPhase;
+      });
     }, breathingCycle[phase].duration);
 
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase, isAnimating]);
 
   const currentPhase = breathingCycle[phase];
+  const scale = isAnimating ? currentPhase.scale : 'scale-100';
 
   return (
     <AppLayout>
@@ -36,14 +55,14 @@ export default function BreathingExercisePage() {
           <div
             className={cn(
               'absolute inset-0 bg-primary/20 rounded-full transition-transform ease-in-out',
-              currentPhase.scale
+              scale
             )}
             style={{ transitionDuration: `${currentPhase.duration}ms`}}
           />
            <div
             className={cn(
               'absolute inset-8 bg-primary/40 rounded-full transition-transform ease-in-out',
-               currentPhase.scale
+               scale
             )}
              style={{ transitionDuration: `${currentPhase.duration}ms`}}
           />
