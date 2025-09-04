@@ -84,8 +84,8 @@ export default function ChatPage() {
         <Card className="w-full max-w-3xl h-[75vh] flex flex-col relative overflow-hidden">
            <Image
             src="https://picsum.photos/1024/768"
-            alt="Abstract calming background"
-            data-ai-hint="calm abstract"
+            alt="A calming mountain landscape"
+            data-ai-hint="mountain nature"
             fill
             className="object-cover blur-sm brightness-90"
           />
