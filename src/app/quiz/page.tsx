@@ -1,14 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { BrainCircuit, Activity, Annoyed } from 'lucide-react';
+import { BrainCircuit, Activity, Annoyed, LineChart } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import Link from 'next/link';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartConfig,
+} from "@/components/ui/chart"
+import { Line, LineChart as RechartsLineChart, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from "recharts"
+
+type QuizResult = {
+  date: number;
+  score: number;
+  level: string;
+};
 
 const questions = [
   {
@@ -73,27 +86,71 @@ const questions = [
   }
 ];
 
+const chartConfig = {
+  stressScore: {
+    label: "Stress Score",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig
+
 export default function QuizPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(new Array(questions.length).fill(null));
+  const [currentAnswer, setCurrentAnswer] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const [quizHistory, setQuizHistory] = useState<QuizResult[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
+  
+  useEffect(() => {
+    setIsMounted(true);
+    if (typeof window !== 'undefined') {
+      const storedHistory = localStorage.getItem('quizHistory');
+      if (storedHistory) {
+        setQuizHistory(JSON.parse(storedHistory));
+      }
+    }
+  }, []);
 
   const handleNext = () => {
+    // Save the current answer
+    const newAnswers = [...answers];
+    if (currentAnswer !== null) {
+      newAnswers[currentQuestion] = parseInt(currentAnswer, 10);
+      setAnswers(newAnswers);
+    }
+    
+    // Move to the next question or show results
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
+      calculateAndSaveResult(newAnswers);
       setShowResult(true);
     }
+    // Reset radio button selection
+    setCurrentAnswer(null); 
   };
 
   const handleAnswerChange = (value: string) => {
-    const newAnswers = [...answers];
-    newAnswers[currentQuestion] = parseInt(value, 10);
-    setAnswers(newAnswers);
+    setCurrentAnswer(value);
   };
+
+  const calculateAndSaveResult = (finalAnswers: (number | null)[]) => {
+     const { score, level } = getResult(finalAnswers);
+     const newResult: QuizResult = {
+        date: new Date().getTime(),
+        score,
+        level,
+     };
+     
+     const updatedHistory = [...quizHistory, newResult];
+     setQuizHistory(updatedHistory);
+     if (typeof window !== 'undefined') {
+        localStorage.setItem('quizHistory', JSON.stringify(updatedHistory));
+     }
+  }
   
-  const getResult = () => {
-    const totalScore = answers.reduce((sum, answerIndex, questionIndex) => {
+  const getResult = (finalAnswers: (number | null)[]) => {
+    const totalScore = finalAnswers.reduce((sum, answerIndex, questionIndex) => {
         if (answerIndex !== null) {
             return sum + questions[questionIndex].score[answerIndex];
         }
@@ -127,6 +184,7 @@ export default function QuizPage() {
     }
     
     return {
+        score: totalScore,
         level,
         message,
         recommendations
@@ -136,10 +194,22 @@ export default function QuizPage() {
   const resetQuiz = () => {
     setCurrentQuestion(0);
     setAnswers(new Array(questions.length).fill(null));
+    setCurrentAnswer(null);
     setShowResult(false);
   }
   
   const progressValue = ((currentQuestion + 1) / questions.length) * 100;
+  
+  if (!isMounted) {
+    return <AppLayout><div>Loading...</div></AppLayout>;
+  }
+  
+  const formattedHistory = quizHistory.map(item => ({
+    date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    stressScore: item.score
+  }));
+
+  const lastResult = getResult(answers);
 
   return (
     <AppLayout>
@@ -157,7 +227,7 @@ export default function QuizPage() {
               <div className="space-y-6">
                 <Progress value={progressValue} className="w-full" />
                 <p className="font-semibold text-lg text-center">{currentQuestion + 1}. {questions[currentQuestion].question}</p>
-                <RadioGroup onValueChange={handleAnswerChange} value={answers[currentQuestion]?.toString()}>
+                <RadioGroup onValueChange={handleAnswerChange} value={currentAnswer ?? ''}>
                   {questions[currentQuestion].options.map((option, index) => (
                     <div key={index} className="flex items-center space-x-2 p-3 bg-muted/50 rounded-md hover:bg-muted transition-colors">
                       <RadioGroupItem value={index.toString()} id={`q${currentQuestion}-o${index}`} />
@@ -166,7 +236,7 @@ export default function QuizPage() {
                   ))}
                 </RadioGroup>
                 <div className="flex justify-end">
-                  <Button onClick={handleNext} disabled={answers[currentQuestion] === null}>
+                  <Button onClick={handleNext} disabled={currentAnswer === null}>
                     {currentQuestion < questions.length - 1 ? 'Next' : 'See Results'}
                   </Button>
                 </div>
@@ -178,15 +248,38 @@ export default function QuizPage() {
                 
                 <div className="p-6 bg-muted/50 rounded-lg">
                     <p className="text-sm text-muted-foreground">Your Stress Level</p>
-                    <p className="text-4xl font-bold text-primary">{getResult().level}</p>
+                    <p className="text-4xl font-bold text-primary">{lastResult.level}</p>
                 </div>
 
-                <p className="text-muted-foreground">{getResult().message}</p>
+                <p className="text-muted-foreground">{lastResult.message}</p>
+                
+                {formattedHistory.length > 1 && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2 text-lg justify-center">
+                                <LineChart className="h-5 w-5"/>
+                                Your Progress
+                            </CardTitle>
+                            <CardDescription>Here is your stress score history.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ChartContainer config={chartConfig} className="h-[200px] w-full">
+                                <RechartsLineChart data={formattedHistory} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                    <CartesianGrid strokeDasharray="3 3" />
+                                    <XAxis dataKey="date" />
+                                    <YAxis />
+                                    <RechartsTooltip content={<ChartTooltipContent />} />
+                                    <Line type="monotone" dataKey="stressScore" stroke="var(--color-stressScore)" strokeWidth={2} />
+                                </RechartsLineChart>
+                            </ChartContainer>
+                        </CardContent>
+                    </Card>
+                )}
                 
                 <div className="space-y-4 pt-4 border-t">
                     <h4 className="font-semibold">Recommended Resources</h4>
                     <div className="grid sm:grid-cols-2 gap-4">
-                        {getResult().recommendations.map((rec) => (
+                        {lastResult.recommendations.map((rec) => (
                             <Button key={rec.href} asChild variant="outline">
                                 <Link href={rec.href}>
                                     <rec.icon className="mr-2 h-4 w-4" />
