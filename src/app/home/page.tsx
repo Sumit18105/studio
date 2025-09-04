@@ -8,13 +8,20 @@ export default function HomePage() {
   return (
     <AppLayout>
       <div className="space-y-8">
-        <div className="text-center">
+        <div className="relative text-center p-8 rounded-lg overflow-hidden">
+           <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 grid grid-cols-2 -space-x-52 opacity-20 dark:opacity-20"
+          >
+            <div className="blur-[106px] h-56 bg-gradient-to-br from-primary to-purple-400 dark:from-blue-700"></div>
+            <div className="blur-[106px] h-32 bg-gradient-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"></div>
+          </div>
           <h1 className="text-3xl md:text-4xl font-bold font-headline">Welcome to Your Wellness Hub</h1>
           <p className="mt-2 text-lg text-muted-foreground">We're here to support you. What would you like to do today?</p>
         </div>
         
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MessageSquare className="h-6 w-6 text-primary" />
@@ -29,7 +36,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CalendarPlus className="h-6 w-6 text-primary" />
@@ -44,7 +51,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                  <ClipboardList className="h-6 w-6 text-primary" />
@@ -59,7 +66,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Gamepad2 className="h-6 w-6 text-primary" />
@@ -74,7 +81,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BrainCircuit className="h-6 w-6 text-primary" />
@@ -89,7 +96,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Waves className="h-6 w-6 text-primary" />
@@ -104,7 +111,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
           
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Wind className="h-6 w-6 text-primary" />
@@ -119,7 +126,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card className="flex flex-col hover:shadow-lg transition-shadow hover:border-primary/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Droplets className="h-6 w-6 text-primary" />
