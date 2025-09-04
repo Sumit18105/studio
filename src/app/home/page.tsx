@@ -3,6 +3,7 @@ import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, MessageSquare, CalendarPlus, ClipboardList, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Bot } from 'lucide-react';
+import Image from 'next/image';
 
 const AnimatedBotIcon = () => (
   <div className="relative w-6 h-6">
@@ -16,15 +17,48 @@ export default function HomePage() {
   return (
     <AppLayout>
       <div className="space-y-8">
-        <div className="relative text-center p-8 rounded-lg overflow-hidden">
+        <section className="relative py-16 md:py-20 bg-primary/10 rounded-lg">
            <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 grid grid-cols-2 -space-x-52 opacity-20 dark:opacity-20"
+            className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
           >
             <div className="blur-[106px] h-56 bg-gradient-to-br from-primary to-purple-400 dark:from-blue-700"></div>
             <div className="blur-[106px] h-32 bg-gradient-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"></div>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold font-headline">Welcome to Your Wellness Hub</h1>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <div className="space-y-6 text-center md:text-left">
+                <h2 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground">
+                  Welcome Back!
+                </h2>
+                <p className="text-lg text-muted-foreground">
+                  We're here to support you. Your journey to a healthier mind starts here. Explore the tools and resources available to you.
+                </p>
+                <div className="flex gap-4 justify-center md:justify-start">
+                  <Button asChild size="lg">
+                    <Link href="/chat">Start a Chat</Link>
+                  </Button>
+                   <Button asChild size="lg" variant="outline">
+                    <Link href="/book-appointment">Book a Session</Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="relative hidden md:flex justify-center items-center">
+                <Image
+                  src="https://picsum.photos/800/600"
+                  alt="A person in a calm, thoughtful setting, representing mental wellness."
+                  data-ai-hint="calm person"
+                  width={600}
+                  height={400}
+                  className="rounded-xl shadow-2xl object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="text-center">
+          <h1 className="text-3xl md:text-4xl font-bold font-headline">Explore Your Wellness Hub</h1>
           <p className="mt-2 text-lg text-muted-foreground">We're here to support you. What would you like to do today?</p>
         </div>
         
