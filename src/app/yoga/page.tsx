@@ -70,27 +70,27 @@ const poses = [
   {
     name: "Warrior II",
     description: "Builds strength and confidence.",
-    videoSrc: "https://www.youtube.com/embed/424-r9tX-tM"
+    videoSrc: "https://www.youtube.com/embed/4Ejz7IgODlU"
   },
   {
     name: "Tree Pose",
     description: "Improves balance and concentration.",
-    videoSrc: "https://www.youtube.com/embed/yVE4XXFFO7I"
+    videoSrc: "https://www.youtube.com/embed/yVE4XXFFO70"
   },
   {
     name: "Child's Pose",
     description: "A gentle resting pose to calm the mind.",
-    videoSrc: "https://www.youtube.com/embed/2M-x1i4knaA"
+    videoSrc: "https://www.youtube.com/embed/eqVMAPM00DM"
   },
   {
     name: "Cat-Cow Stretch",
     description: "Warms up the spine and relieves back tension.",
-    videoSrc: "https://www.youtube.com/embed/qkJH5B_hK8I"
+    videoSrc: "https://www.youtube.com/embed/y39PrKY_4JM"
   },
    {
     name: "Bridge Pose",
     description: "Stretches the chest, neck, and spine.",
-    videoSrc: "https://www.youtube.com/embed/NnbIu_d2M2E"
+    videoSrc: "https://www.youtube.com/embed/NnbvPeAIhmA"
   },
   {
     name: "Plank Pose and its variations",
