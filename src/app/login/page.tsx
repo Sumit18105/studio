@@ -19,15 +19,34 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
-  email: z.string().email({ message: 'Please enter a valid email.' }),
+  idOrEmail: z.string().min(1, { message: 'This field is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
   role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
+}).refine(data => {
+    if (data.role === 'student') {
+        return z.string().email({ message: 'Please enter a valid email.' }).safeParse(data.idOrEmail).success;
+    }
+    return true;
+}, {
+    message: 'Please enter a valid email for student role.',
+    path: ['idOrEmail'],
 });
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, role, loading } = useAuth();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      idOrEmail: '',
+      password: '',
+      role: 'student',
+    },
+  });
+  
+  const selectedRole = form.watch('role');
 
   useEffect(() => {
     if (!loading && user) {
@@ -39,18 +58,9 @@ export default function LoginPage() {
     }
   }, [user, role, loading, router]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-      role: 'student',
-    },
-  });
-
   async function onSubmit(values: z.infer<typeof formSchema>) {
     // --- Temporary Workaround for Counselor Login ---
-    if (values.role === 'counselor' && values.email === 'UNI-COUNSELOR-24' && values.password === 'UNI@123') {
+    if (values.role === 'counselor' && values.idOrEmail === 'UNI-COUNSELOR-24' && values.password === 'UNI@123') {
         if (typeof window !== 'undefined') {
             localStorage.setItem('userRole', 'counselor');
             localStorage.setItem('isDemoUser', 'true'); // Flag for demo session
@@ -61,37 +71,38 @@ export default function LoginPage() {
         });
         // This will trigger the useEffect in AuthContext to update the state
         // and the useEffect in this component to redirect.
-        // A page reload might be necessary if context doesn't update immediately.
         window.location.href = '/counselor/dashboard';
         return; 
     }
     // --- End of Temporary Workaround ---
 
-    try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
-      
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('userRole', values.role);
-      }
-      
-      toast({
-        title: "Login Successful",
-        description: "Welcome back!",
-      });
-      // The useEffect hook will handle redirection.
-    } catch (error: any) {
-      console.error("Login Error:", error);
-      let description = "An unexpected error occurred. Please try again.";
-      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
-          description = "Invalid email or password. Please check your credentials and try again.";
-      } else if (error.code === 'auth/configuration-not-found') {
-          description = "Authentication is not enabled for this project. Please enable Email/Password sign-in in the Firebase console.";
-      }
-      toast({
-        title: "Login Failed",
-        description: description,
-        variant: "destructive",
-      });
+    if (values.role === 'student') {
+        try {
+          await signInWithEmailAndPassword(auth, values.idOrEmail, values.password);
+          
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('userRole', values.role);
+          }
+          
+          toast({
+            title: "Login Successful",
+            description: "Welcome back!",
+          });
+          // The useEffect hook will handle redirection.
+        } catch (error: any) {
+          console.error("Login Error:", error);
+          let description = "An unexpected error occurred. Please try again.";
+          if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+              description = "Invalid email or password. Please check your credentials and try again.";
+          } else if (error.code === 'auth/configuration-not-found') {
+              description = "Authentication is not enabled for this project. Please enable Email/Password sign-in in the Firebase console.";
+          }
+          toast({
+            title: "Login Failed",
+            description: description,
+            variant: "destructive",
+          });
+        }
     }
   }
   
@@ -162,12 +173,12 @@ export default function LoginPage() {
               />
               <FormField
                 control={form.control}
-                name="email"
+                name="idOrEmail"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{selectedRole === 'counselor' ? 'Counselor ID' : 'Email'}</FormLabel>
                     <FormControl>
-                      <Input placeholder="student@university.edu" {...field} />
+                      <Input placeholder={selectedRole === 'counselor' ? 'UNI-COUNSELOR-24' : 'student@university.edu'} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -192,7 +203,7 @@ export default function LoginPage() {
             </form>
           </Form>
           <div className="mt-4 text-center text-sm">
-            Don't have an account?{' '}
+            Don't have a student account?{' '}
             <Link href="/signup" className="underline text-primary hover:text-primary/80">
               Sign up
             </Link>
