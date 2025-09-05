@@ -6,7 +6,7 @@ import React, { useEffect } from 'react';
 import { HeartPulse } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
-const unauthenticatedRoutes = ['/', '/login', '/signup'];
+const unauthenticatedRoutes = ['/', '/login'];
 const counselorRoutes = ['/counselor/dashboard', '/counselor/profile'];
 const adminRoutes = ['/admin/dashboard'];
 const studentRoutes = [
@@ -19,7 +19,8 @@ const studentRoutes = [
     '/quiz', 
     '/binaural-beats', 
     '/meditation', 
-    '/yoga'
+    '/yoga',
+    '/profile'
 ];
 
 function FullScreenLoader() {

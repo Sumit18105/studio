@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { HeartPulse, ShieldCheck } from 'lucide-react';
+import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -20,7 +20,7 @@ import { defaultAdmins, defaultCounselors, defaultStudents } from '@/lib/users';
 const formSchema = z.object({
   idOrEmail: z.string().min(1, { message: 'This field is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
-  role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
+  role: z.enum(['student', 'counselor', 'admin'], { required_error: 'Please select a role.' }),
 });
 
 export default function LoginPage() {
@@ -55,55 +55,52 @@ export default function LoginPage() {
 
     const { idOrEmail, password, role } = values;
 
-    if (role === 'counselor') {
-        const foundAdmin = defaultAdmins.find(a => a.id === idOrEmail && a.password === password);
-        if (foundAdmin) {
-            localStorage.setItem('userRole', 'admin');
-            localStorage.setItem('isDemoUser', 'true');
-            localStorage.setItem('demoUserEmail', idOrEmail);
-            toast({
-                title: "Admin Login Successful",
-                description: "Redirecting to the admin dashboard.",
-            });
-            window.location.href = '/admin/dashboard';
-            return;
-        }
+    let foundUser = false;
+    let redirectPath = '';
+    let userRole = '';
+    let successMessage = '';
 
-        const foundCounselor = defaultCounselors.find(c => c.id === idOrEmail && c.password === password);
-        if (foundCounselor) {
-            localStorage.setItem('userRole', 'counselor');
-            localStorage.setItem('isDemoUser', 'true');
-            localStorage.setItem('demoUserEmail', idOrEmail);
-            toast({
-              title: "Counselor Login Successful",
-              description: "Welcome back!",
-            });
-            window.location.href = '/counselor/dashboard';
-        } else {
-            toast({
-              title: "Login Failed",
-              description: "Invalid Counselor/Admin ID or password.",
-              variant: "destructive",
-          });
-        }
+    if (role === 'admin') {
+      const isAdmin = defaultAdmins.some(a => a.id === idOrEmail && a.password === password);
+      if (isAdmin) {
+        foundUser = true;
+        redirectPath = '/admin/dashboard';
+        userRole = 'admin';
+        successMessage = 'Admin Login Successful';
+      }
+    } else if (role === 'counselor') {
+      const isCounselor = defaultCounselors.some(c => c.id === idOrEmail && c.password === password);
+       if (isCounselor) {
+        foundUser = true;
+        redirectPath = '/counselor/dashboard';
+        userRole = 'counselor';
+        successMessage = 'Counselor Login Successful';
+      }
     } else { // Student login
-        const foundStudent = defaultStudents.find(s => s.email === idOrEmail && s.password === password);
-        if (foundStudent) {
-            localStorage.setItem('userRole', 'student');
-            localStorage.setItem('isDemoUser', 'true');
-            localStorage.setItem('demoUserEmail', idOrEmail);
-            toast({
-                title: "Student Login Successful",
-                description: "Welcome back!",
-            });
-            window.location.href = '/home';
-        } else {
-            toast({
-                title: "Login Failed",
-                description: "Invalid email or password.",
-                variant: "destructive",
-            });
-        }
+      const isStudent = defaultStudents.some(s => s.email === idOrEmail && s.password === password);
+      if (isStudent) {
+        foundUser = true;
+        redirectPath = '/home';
+        userRole = 'student';
+        successMessage = 'Student Login Successful';
+      }
+    }
+
+    if(foundUser) {
+        localStorage.setItem('userRole', userRole);
+        localStorage.setItem('isDemoUser', 'true');
+        localStorage.setItem('demoUserEmail', idOrEmail);
+        toast({
+          title: successMessage,
+          description: "Welcome back!",
+        });
+        window.location.href = redirectPath;
+    } else {
+        toast({
+            title: "Login Failed",
+            description: "Invalid credentials. Please check your ID/Email and password.",
+            variant: "destructive",
+        });
     }
   }
   
@@ -146,23 +143,31 @@ export default function LoginPage() {
                         <RadioGroup
                           onValueChange={field.onChange}
                           defaultValue={field.value}
-                          className="flex space-x-4"
+                          className="grid grid-cols-3 gap-4"
                         >
                           <FormItem className="flex items-center space-x-2 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="student" />
+                              <RadioGroupItem value="student" id="student" />
                             </FormControl>
-                            <FormLabel className="font-normal">
+                            <Label htmlFor="student" className="font-normal">
                               Student
-                            </FormLabel>
+                            </Label>
                           </FormItem>
                           <FormItem className="flex items-center space-x-2 space-y-0">
                             <FormControl>
-                              <RadioGroupItem value="counselor" />
+                              <RadioGroupItem value="counselor" id="counselor" />
                             </FormControl>
-                            <FormLabel className="font-normal">
-                              Counselor / Admin
-                            </FormLabel>
+                            <Label htmlFor="counselor" className="font-normal">
+                              Counselor
+                            </Label>
+                          </FormItem>
+                           <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="admin" id="admin" />
+                            </FormControl>
+                            <Label htmlFor="admin" className="font-normal">
+                              Admin
+                            </Label>
                           </FormItem>
                         </RadioGroup>
                       </FormControl>
@@ -175,9 +180,9 @@ export default function LoginPage() {
                   name="idOrEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{selectedRole === 'counselor' ? 'Counselor / Admin ID' : 'Email'}</FormLabel>
+                      <FormLabel>{selectedRole === 'student' ? 'Email' : 'ID'}</FormLabel>
                       <FormControl>
-                        <Input placeholder={selectedRole === 'counselor' ? 'e.g., Admin or DrCarter' : 'student@example.com'} {...field} />
+                        <Input placeholder={selectedRole === 'student' ? 'student@example.com' : 'Your ID'} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
