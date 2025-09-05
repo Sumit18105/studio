@@ -21,3 +21,5 @@ export const studentSchema = z.object({
 export const defaultAdmins: z.infer<typeof adminSchema>[] = [{ id: 'Admin', password: 'admin' }];
 export const defaultCounselors: z.infer<typeof counselorSchema>[] = [{ id: 'DrCarter', password: 'password123' }];
 export const defaultStudents: z.infer<typeof studentSchema>[] = [{ email: 'student@example.com', password: 'password123' }];
+
+    
