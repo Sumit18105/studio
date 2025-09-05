@@ -1,0 +1,223 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useToast } from "@/hooks/use-toast";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
+const counselorSchema = z.object({
+  id: z.string().min(1, "ID is required."),
+  password: z.string().min(6, "Password must be at least 6 characters."),
+});
+
+const studentSchema = z.object({
+  email: z.string().email("Invalid email address."),
+  password: z.string().min(6, "Password must be at least 6 characters."),
+});
+
+export default function AdminDashboardPage() {
+  const { toast } = useToast();
+  const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>([]);
+  const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
+
+  const counselorForm = useForm<z.infer<typeof counselorSchema>>({
+    resolver: zodResolver(counselorSchema),
+    defaultValues: { id: "", password: "" },
+  });
+
+  const studentForm = useForm<z.infer<typeof studentSchema>>({
+    resolver: zodResolver(studentSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (typeof window !== 'undefined') {
+      setCounselors(JSON.parse(localStorage.getItem('counselors') || '[]'));
+      setStudents(JSON.parse(localStorage.getItem('students') || '[]'));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isMounted) {
+      localStorage.setItem('counselors', JSON.stringify(counselors));
+    }
+  }, [counselors, isMounted]);
+
+  useEffect(() => {
+    if (isMounted) {
+      localStorage.setItem('students', JSON.stringify(students));
+    }
+  }, [students, isMounted]);
+
+  const onAddCounselor = (data: z.infer<typeof counselorSchema>) => {
+    if (counselors.some(c => c.id === data.id)) {
+      toast({ title: "Error", description: "A counselor with this ID already exists.", variant: "destructive" });
+      return;
+    }
+    setCounselors(prev => [...prev, data]);
+    toast({ title: "Success", description: "Counselor added successfully." });
+    counselorForm.reset();
+  };
+
+  const onAddStudent = (data: z.infer<typeof studentSchema>) => {
+    if (students.some(s => s.email === data.email)) {
+      toast({ title: "Error", description: "A student with this email already exists.", variant: "destructive" });
+      return;
+    }
+    setStudents(prev => [...prev, data]);
+    toast({ title: "Success", description: "Student added successfully." });
+    studentForm.reset();
+  };
+
+  const removeCounselor = (id: string) => {
+    setCounselors(prev => prev.filter(c => c.id !== id));
+    toast({ title: "Success", description: "Counselor removed." });
+  };
+  
+  const removeStudent = (email: string) => {
+    setStudents(prev => prev.filter(s => s.email !== email));
+    toast({ title: "Success", description: "Student removed." });
+  };
+
+  const removeAllCounselors = () => setCounselors([]);
+  const removeAllStudents = () => setStudents([]);
+
+  if (!isMounted) {
+      return <div>Loading...</div>
+  }
+
+  return (
+    <div className="space-y-8">
+      <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
+
+      <div className="grid md:grid-cols-2 gap-8">
+        {/* Counselor Management */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Manage Counselors</CardTitle>
+            <CardDescription>Add or remove counselor accounts.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...counselorForm}>
+              <form onSubmit={counselorForm.handleSubmit(onAddCounselor)} className="space-y-4">
+                <FormField control={counselorForm.control} name="id" render={({ field }) => (
+                  <FormItem><FormLabel>Counselor ID</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={counselorForm.control} name="password" render={({ field }) => (
+                  <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <Button type="submit">Add Counselor</Button>
+              </form>
+            </Form>
+          </CardContent>
+          <CardFooter className="flex-col items-start">
+             <h3 className="font-semibold mb-2">Provisioned Counselors ({counselors.length})</h3>
+             {counselors.length > 0 && (
+                <div className="w-full mb-4">
+                    <Table>
+                        <TableHeader><TableRow><TableHead>ID</TableHead><TableHead className="text-right">Action</TableHead></TableRow></TableHeader>
+                        <TableBody>
+                            {counselors.map(c => (
+                                <TableRow key={c.id}><TableCell>{c.id}</TableCell><TableCell className="text-right">
+                                    <Button variant="ghost" size="icon" onClick={() => removeCounselor(c.id)}><Trash2 className="h-4 w-4" /></Button>
+                                </TableCell></TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+             )}
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" disabled={counselors.length === 0}>Remove All Counselors</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>This will remove all counselor accounts.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={removeAllCounselors}>Confirm</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </CardFooter>
+        </Card>
+
+        {/* Student Management */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Manage Students</CardTitle>
+            <CardDescription>Add or remove student accounts.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...studentForm}>
+              <form onSubmit={studentForm.handleSubmit(onAddStudent)} className="space-y-4">
+                <FormField control={studentForm.control} name="email" render={({ field }) => (
+                  <FormItem><FormLabel>Student Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={studentForm.control} name="password" render={({ field }) => (
+                  <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <Button type="submit">Add Student</Button>
+              </form>
+            </Form>
+          </CardContent>
+           <CardFooter className="flex-col items-start">
+             <h3 className="font-semibold mb-2">Provisioned Students ({students.length})</h3>
+             {students.length > 0 && (
+                <div className="w-full mb-4">
+                    <Table>
+                        <TableHeader><TableRow><TableHead>Email</TableHead><TableHead className="text-right">Action</TableHead></TableRow></TableHeader>
+                        <TableBody>
+                            {students.map(s => (
+                                <TableRow key={s.email}><TableCell>{s.email}</TableCell><TableCell className="text-right">
+                                    <Button variant="ghost" size="icon" onClick={() => removeStudent(s.email)}><Trash2 className="h-4 w-4" /></Button>
+                                </TableCell></TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+             )}
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" disabled={students.length === 0}>Remove All Students</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>This will remove all student accounts.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={removeAllStudents}>Confirm</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+           </CardFooter>
+        </Card>
+      </div>
+    </div>
+  );
+}

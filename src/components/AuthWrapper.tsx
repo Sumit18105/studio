@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 
 const unauthenticatedRoutes = ['/', '/login', '/signup'];
 const counselorRoutes = ['/counselor/dashboard', '/counselor/profile'];
+const adminRoutes = ['/admin/dashboard'];
 const studentRoutes = [
     '/home', 
     '/chat', 
@@ -41,6 +42,7 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
     if (loading) return;
 
     const isCounselorRoute = counselorRoutes.some(route => pathname.startsWith(route));
+    const isAdminRoute = adminRoutes.some(route => pathname.startsWith(route));
     const isStudentRoute = studentRoutes.some(route => pathname.startsWith(route));
     const isUnauthenticatedRoute = unauthenticatedRoutes.includes(pathname);
 
@@ -48,13 +50,18 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
       // User is logged in
       if (isUnauthenticatedRoute) {
         // If logged in user is on a public page, redirect them to their dashboard
-        router.push(role === 'counselor' ? '/counselor/dashboard' : '/home');
-      } else if (role === 'student' && isCounselorRoute) {
-        // If a student tries to access a counselor route, redirect to student home
+        if (role === 'admin') router.push('/admin/dashboard');
+        else if (role === 'counselor') router.push('/counselor/dashboard');
+        else router.push('/home');
+      } else if (role === 'student' && (isCounselorRoute || isAdminRoute)) {
+        // If a student tries to access a protected route, redirect to student home
         router.push('/home');
-      } else if (role === 'counselor' && isStudentRoute) {
-        // If a counselor tries to access a student route, redirect to counselor dashboard
+      } else if (role === 'counselor' && (isStudentRoute || isAdminRoute)) {
+        // If a counselor tries to access a wrong route, redirect to counselor dashboard
         router.push('/counselor/dashboard');
+      } else if (role === 'admin' && (isStudentRoute || isCounselorRoute)) {
+        // If an admin tries to access a wrong route, redirect to admin dashboard
+        router.push('/admin/dashboard');
       }
     } else {
       // User is not logged in

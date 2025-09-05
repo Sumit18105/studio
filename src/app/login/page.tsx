@@ -8,11 +8,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { HeartPulse, ShieldCheck } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useAuth } from '@/context/AuthContext';
 
@@ -22,18 +22,11 @@ const formSchema = z.object({
   role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
 });
 
-const adminFormSchema = z.object({
-    studentEmail: z.string().email(),
-    studentPassword: z.string().min(1, "Required"),
-    counselorId: z.string().min(1, "Required"),
-    counselorPassword: z.string().min(1, "Required"),
-})
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, loading } = useAuth();
-  const [isAdminMode, setIsAdminMode] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -44,32 +37,11 @@ export default function LoginPage() {
     },
   });
 
-  const adminForm = useForm<z.infer<typeof adminFormSchema>>({
-      resolver: zodResolver(adminFormSchema),
-      defaultValues: {
-        studentEmail: '',
-        studentPassword: '',
-        counselorId: '',
-        counselorPassword: '',
-      }
-  })
-  
-  const selectedRole = form.watch('role');
-  const idOrEmailValue = form.watch('idOrEmail');
-  const passwordValue = form.watch('password');
-
-  useEffect(() => {
-    if (selectedRole === 'counselor' && idOrEmailValue === 'Admin' && passwordValue === 'admin') {
-      setIsAdminMode(true);
-    } else {
-      setIsAdminMode(false);
-    }
-  }, [selectedRole, idOrEmailValue, passwordValue]);
-
-
   useEffect(() => {
     if (!loading && user) {
-      if (localStorage.getItem('userRole') === 'counselor') {
+       if (localStorage.getItem('userRole') === 'admin') {
+         router.push('/admin/dashboard');
+       } else if (localStorage.getItem('userRole') === 'counselor') {
         router.push('/counselor/dashboard');
       } else {
         router.push('/home');
@@ -77,38 +49,35 @@ export default function LoginPage() {
     }
   }, [user, loading, router]);
 
-  function onAdminSubmit(values: z.infer<typeof adminFormSchema>) {
-    if (typeof window !== 'undefined') {
-        localStorage.setItem('provisioned_student_email', values.studentEmail);
-        localStorage.setItem('provisioned_student_password', values.studentPassword);
-        localStorage.setItem('provisioned_counselor_id', values.counselorId);
-        localStorage.setItem('provisioned_counselor_password', values.counselorPassword);
-        toast({
-            title: "Admin Panel",
-            description: "User credentials have been provisioned.",
-        });
-        adminForm.reset();
-        setIsAdminMode(false);
-        form.reset();
-    }
-  }
-
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (typeof window === 'undefined') return;
 
     const { idOrEmail, password, role } = values;
 
-    if (role === 'counselor') {
-        const provisionedId = localStorage.getItem('provisioned_counselor_id');
-        const provisionedPassword = localStorage.getItem('provisioned_counselor_password');
+    // Admin Login
+    if (role === 'counselor' && idOrEmail === 'Admin' && password === 'admin') {
+      localStorage.setItem('userRole', 'admin');
+      localStorage.setItem('isDemoUser', 'true');
+      toast({
+        title: "Admin Login Successful",
+        description: "Redirecting to the admin dashboard.",
+      });
+      window.location.href = '/admin/dashboard';
+      return;
+    }
 
-        if (idOrEmail === provisionedId && password === provisionedPassword) {
+
+    if (role === 'counselor') {
+        const counselors = JSON.parse(localStorage.getItem('counselors') || '[]');
+        const foundCounselor = counselors.find((c: any) => c.id === idOrEmail && c.password === password);
+
+        if (foundCounselor) {
             localStorage.setItem('userRole', 'counselor');
             localStorage.setItem('isDemoUser', 'true');
             toast({
               title: "Counselor Login Successful",
-              description: "You are logged in with a provisioned account.",
+              description: "Welcome back!",
             });
             window.location.href = '/counselor/dashboard';
         } else {
@@ -119,10 +88,10 @@ export default function LoginPage() {
           });
         }
     } else { // Student login
-        const provisionedEmail = localStorage.getItem('provisioned_student_email');
-        const provisionedPassword = localStorage.getItem('provisioned_student_password');
+        const students = JSON.parse(localStorage.getItem('students') || '[]');
+        const foundStudent = students.find((s: any) => s.email === idOrEmail && s.password === password);
 
-        if (idOrEmail === provisionedEmail && password === provisionedPassword) {
+        if (foundStudent) {
             localStorage.setItem('userRole', 'student');
             localStorage.setItem('isDemoUser', 'true');
             localStorage.setItem('demoUserEmail', idOrEmail);
@@ -152,6 +121,8 @@ export default function LoginPage() {
     )
   }
 
+  const selectedRole = form.watch('role');
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md shadow-2xl">
@@ -161,35 +132,11 @@ export default function LoginPage() {
             <h1 className="text-3xl font-bold font-headline">WellTrackU</h1>
           </Link>
           <div className="space-y-1">
-            <CardTitle className="text-2xl">{isAdminMode ? 'Admin Panel' : 'Welcome Back'}</CardTitle>
-            <CardDescription>{isAdminMode ? 'Provision user credentials' : 'Enter your credentials to access your account'}</CardDescription>
+            <CardTitle className="text-2xl">Welcome Back</CardTitle>
+            <CardDescription>Enter your credentials to access your account</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
-        {isAdminMode ? (
-            <Form {...adminForm}>
-                <form onSubmit={adminForm.handleSubmit(onAdminSubmit)} className="space-y-4">
-                    <h3 className="font-semibold text-center">Student Account</h3>
-                    <FormField control={adminForm.control} name="studentEmail" render={({field}) => (
-                        <FormItem><FormLabel>Student Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={adminForm.control} name="studentPassword" render={({field}) => (
-                        <FormItem><FormLabel>Student Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    
-                    <h3 className="font-semibold text-center pt-4">Counselor Account</h3>
-                     <FormField control={adminForm.control} name="counselorId" render={({field}) => (
-                        <FormItem><FormLabel>Counselor ID</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={adminForm.control} name="counselorPassword" render={({field}) => (
-                        <FormItem><FormLabel>Counselor Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-
-                    <Button type="submit" className="w-full"><ShieldCheck className="mr-2"/> Provision Accounts</Button>
-                </form>
-            </Form>
-        ) : (
-          <>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -266,8 +213,6 @@ export default function LoginPage() {
                 Sign up
               </Link>
             </div>
-          </>
-        )}
         </CardContent>
       </Card>
     </div>

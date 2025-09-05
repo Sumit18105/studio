@@ -48,22 +48,23 @@ export default function SignupPage() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (typeof window === 'undefined') return;
 
-    const provisionedEmail = localStorage.getItem('provisioned_student_email');
-    const provisionedPassword = localStorage.getItem('provisioned_student_password');
+    const provisionedStudents = JSON.parse(localStorage.getItem('students') || '[]');
+    const accountExists = provisionedStudents.some((s: any) => s.email === values.email);
 
-    if (!provisionedEmail || !provisionedPassword) {
+    if (!accountExists) {
         toast({
-            title: "Signup Unavailable",
-            description: "The admin has not provisioned any student accounts yet.",
+            title: "Signup Failed",
+            description: "This email address has not been provisioned by an administrator. Please contact your university admin.",
             variant: "destructive",
         });
         return;
     }
-    
-    if (values.email !== provisionedEmail || values.password !== provisionedPassword) {
-        toast({
+
+    const account = provisionedStudents.find((s: any) => s.email === values.email);
+    if (account.password !== values.password) {
+       toast({
             title: "Signup Failed",
-            description: "The details do not match the provisioned student account. Please check with the admin.",
+            description: "The password does not match the one provisioned by the administrator.",
             variant: "destructive",
         });
         return;
