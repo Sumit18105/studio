@@ -2,8 +2,6 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { onAuthStateChanged, signOut, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 
 type AuthContextType = {
   user: { email: string | null } | null;
@@ -20,25 +18,37 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isDemoUser = localStorage.getItem('isDemoUser') === 'true';
-      if (isDemoUser) {
-          const demoUserEmail = localStorage.getItem('demoUserEmail');
-          const mockUser = { email: demoUserEmail };
-          setUser(mockUser);
-          setRole(localStorage.getItem('userRole'));
+    // This effect runs once on mount to check the "logged in" state.
+    try {
+      if (typeof window !== 'undefined') {
+        const isDemoUser = localStorage.getItem('isDemoUser') === 'true';
+        if (isDemoUser) {
+            const demoUserEmail = localStorage.getItem('demoUserEmail');
+            const userRole = localStorage.getItem('userRole');
+            setUser({ email: demoUserEmail });
+            setRole(userRole);
+        }
       }
+    } catch (error) {
+      console.error("Error reading from localStorage", error);
+    } finally {
+        setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   const logout = async () => {
     if (typeof window !== 'undefined') {
-        localStorage.removeItem('userRole');
-        localStorage.removeItem('isDemoUser');
-        localStorage.removeItem('demoUserEmail');
-        setUser(null);
-        setRole(null);
+        try {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('isDemoUser');
+            localStorage.removeItem('demoUserEmail');
+            setUser(null);
+            setRole(null);
+            // Full page reload to ensure all state is cleared
+            window.location.href = '/login'; 
+        } catch (error) {
+            console.error("Error clearing localStorage", error);
+        }
     }
   };
 
@@ -56,3 +66,5 @@ export const useAuth = (): AuthContextType => {
   }
   return context;
 };
+
+    
