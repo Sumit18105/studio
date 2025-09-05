@@ -38,28 +38,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     // When the path changes, the new page has loaded, so we can stop loading.
     setIsLoading(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const checkAuth = () => {
-      if (typeof window !== 'undefined') {
-        const loggedIn = localStorage.getItem('isLoggedIn');
-        if (!loggedIn) {
-          router.push('/login');
-        } else {
-          setIsAuthenticated(true);
-        }
-      }
-    };
-    checkAuth();
-  }, [router]);
-
 
   const handleLogout = () => {
     // In a real app, call Firebase signOut
@@ -100,10 +88,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return isMobile ? <SheetClose asChild>{Component}</SheetClose> : Component;
   }
   
-  if (!isAuthenticated) {
+  if (!isMounted) {
     return <FullScreenLoader />;
   }
-
 
   return (
     <div className="min-h-screen bg-background">
