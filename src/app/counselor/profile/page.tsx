@@ -6,8 +6,38 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useState, useEffect } from 'react';
 
 export default function CounselorProfilePage() {
+    const { toast } = useToast();
+    const [name, setName] = useState('Dr. Emily Carter');
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+        if (typeof window !== 'undefined') {
+            const storedName = localStorage.getItem('counselorName');
+            if (storedName) {
+                setName(storedName);
+            }
+        }
+    }, []);
+
+    const handleSaveChanges = () => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('counselorName', name);
+        }
+        toast({
+            title: "Profile Updated",
+            description: "Your information has been saved successfully.",
+        });
+    };
+
+    if (!isMounted) {
+        return <div>Loading...</div>; // Or a proper skeleton loader
+    }
+
   return (
     <div>
         <h1 className="text-3xl font-bold font-headline mb-6">Profile</h1>
@@ -20,7 +50,7 @@ export default function CounselorProfilePage() {
                 <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
-                        <Input id="name" defaultValue="Dr. Emily Carter" />
+                        <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email Address</Label>
@@ -42,7 +72,7 @@ export default function CounselorProfilePage() {
                 </div>
             </CardContent>
             <CardFooter className="border-t pt-6">
-                 <Button>Save Changes</Button>
+                 <Button onClick={handleSaveChanges}>Save Changes</Button>
             </CardFooter>
         </Card>
     </div>

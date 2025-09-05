@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import AppLayout from '@/components/AppLayout';
 import { Button } from '@/components/ui/button';
@@ -19,8 +19,18 @@ const availableTimes = [
 export default function BookAppointmentPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [counselorName, setCounselorName] = useState('Dr. Emily Carter');
   const router = useRouter();
   const { toast } = useToast();
+  
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const storedName = localStorage.getItem('counselorName');
+      if (storedName) {
+        setCounselorName(storedName);
+      }
+    }
+  }, []);
 
   const isTimeSlotPast = (time: string) => {
     if (!date || !isToday(date)) {
@@ -57,7 +67,7 @@ export default function BookAppointmentPage() {
     
     toast({
       title: "Appointment Booked!",
-      description: `Your confidential session is confirmed for ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${selectedTime}.`,
+      description: `Your confidential session with ${counselorName} is confirmed for ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${selectedTime}.`,
     });
 
     // In a real app, this data would be stored and fetched on the my-appointments page.
@@ -68,7 +78,7 @@ export default function BookAppointmentPage() {
         id: Date.now(),
         date: date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         time: selectedTime,
-        counselor: 'Dr. Emily Carter' // Mock counselor
+        counselor: counselorName
       };
       localStorage.setItem('appointments', JSON.stringify([...existingAppointments, newAppointment]));
     }
