@@ -4,10 +4,12 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
-import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2, Infinity } from 'lucide-react';
+import { useTheme } from "next-themes";
+import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const navItems = [
   { href: '/home', label: 'Home', icon: HeartPulse },
@@ -39,6 +41,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { setTheme } = useTheme();
 
   useEffect(() => {
     setIsMounted(true);
@@ -110,6 +113,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </nav>
             </div>
             <div className="flex items-center gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => setTheme("light")}>
+                    Light
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setTheme("dark")}>
+                    Dark
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setTheme("system")}>
+                    System
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button variant="ghost" className="hidden md:inline-flex" onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
@@ -128,7 +151,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     </SheetHeader>
                     <nav className="flex flex-col gap-6 mt-8">
                        {navItems.map((item) => (
-                          <NavLink key={item.href} href={item.href} label={item.label} icon={item.icon} isMobile={true}/>
+                          <NavLink key={item.href} href={item.href} label={...item.label} icon={item.icon} isMobile={true}/>
                       ))}
                     </nav>
                     <div className="absolute bottom-6 left-6 right-6">
