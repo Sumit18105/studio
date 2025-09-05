@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from "next-themes";
-import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2, Moon, Sun } from 'lucide-react';
+import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2, Moon, Sun, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -23,6 +23,7 @@ const navItems = [
   { href: '/binaural-beats', label: 'Binaural', icon: Waves },
   { href: '/meditation', label: 'Meditation', icon: Mic2 },
   { href: '/yoga', label: 'Yoga', icon: Droplets },
+  { href: '/profile', label: 'Profile', icon: User },
 ];
 
 function FullScreenLoader() {
