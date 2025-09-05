@@ -36,33 +36,13 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/AuthContext';
-
-const adminSchema = z.object({
-  id: z.string().min(1, "ID is required."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
-});
-
-const counselorSchema = z.object({
-  id: z.string().min(1, "ID is required."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
-});
-
-const studentSchema = z.object({
-  email: z.string().email("Invalid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
-});
+import { adminSchema, counselorSchema, studentSchema, defaultAdmins, defaultCounselors, defaultStudents } from '@/lib/users';
 
 const bulkAddSchema = z.object({
   csvData: z.string().min(1, "CSV data is required."),
 });
 
 type User = z.infer<typeof adminSchema> | z.infer<typeof counselorSchema> | z.infer<typeof studentSchema>;
-
-// Default users that will exist for everyone.
-const defaultAdmins = [{ id: 'Admin', password: 'admin' }];
-const defaultCounselors = [{ id: 'DrCarter', password: 'password123' }];
-const defaultStudents = [{ email: 'student@example.com', password: 'password123' }];
-
 
 export default function AdminDashboardPage() {
   const { toast } = useToast();
@@ -453,5 +433,3 @@ export default function AdminDashboardPage() {
     </Dialog>
   );
 }
-
-    

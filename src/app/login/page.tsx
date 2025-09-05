@@ -15,18 +15,13 @@ import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useAuth } from '@/context/AuthContext';
+import { defaultAdmins, defaultCounselors, defaultStudents } from '@/lib/users';
 
 const formSchema = z.object({
   idOrEmail: z.string().min(1, { message: 'This field is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
   role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
 });
-
-// Hardcoded users for prototype demonstration
-const defaultAdmins = [{ id: 'Admin', password: 'admin' }];
-const defaultCounselors = [{ id: 'DrCarter', password: 'password123' }];
-const defaultStudents = [{ email: 'student@example.com', password: 'password123' }];
-
 
 export default function LoginPage() {
   const router = useRouter();
@@ -211,5 +206,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    
