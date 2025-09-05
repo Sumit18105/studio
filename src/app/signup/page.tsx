@@ -13,11 +13,13 @@ import { Input } from '@/components/ui/input';
 import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
   password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
   confirmPassword: z.string(),
+  role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
@@ -29,7 +31,12 @@ export default function SignupPage() {
 
    useEffect(() => {
     if (typeof window !== 'undefined' && localStorage.getItem('isLoggedIn')) {
-      router.push('/home');
+      const role = localStorage.getItem('userRole');
+      if (role === 'counselor') {
+        router.push('/counselor/dashboard');
+      } else {
+        router.push('/home');
+      }
     }
   }, [router]);
 
@@ -39,6 +46,7 @@ export default function SignupPage() {
       email: '',
       password: '',
       confirmPassword: '',
+      role: 'student',
     },
   });
 
@@ -48,15 +56,19 @@ export default function SignupPage() {
 
     if (typeof window !== 'undefined') {
       localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userRole', values.role);
     }
 
     toast({
       title: "Account Created!",
       description: "You have successfully signed up.",
     });
-
-    // On success, navigate to the home screen.
-    router.push('/home');
+    
+    if (values.role === 'counselor') {
+      router.push('/counselor/dashboard');
+    } else {
+      router.push('/home');
+    }
   }
 
   return (
@@ -75,6 +87,40 @@ export default function SignupPage() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+               <FormField
+                control={form.control}
+                name="role"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>I am a...</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="student" />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            Student
+                          </FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="counselor" />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            Counselor
+                          </FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="email"

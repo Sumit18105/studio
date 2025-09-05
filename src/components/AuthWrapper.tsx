@@ -22,46 +22,46 @@ function FullScreenLoader() {
 export default function AuthWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [isVerifying, setIsVerifying] = useState<boolean>(true);
 
   useEffect(() => {
-    const checkAuth = () => {
-      if (typeof window !== 'undefined') {
-        const loggedIn = localStorage.getItem('isLoggedIn');
-        if (loggedIn) {
-          setIsAuthenticated(true);
-          if (unauthenticatedRoutes.includes(pathname)) {
-            // For this prototype, we'll just assume one type of logged in user.
-            // In a real app, you'd check the user's role.
-            // If they are a counselor, redirect to counselor dash.
-            // For now, we go to student home.
+    if (typeof window !== 'undefined') {
+      const isLoggedIn = localStorage.getItem('isLoggedIn');
+      const userRole = localStorage.getItem('userRole');
+      const isCounselorRoute = counselorRoutes.some(route => pathname.startsWith(route));
+      const isUnauthenticatedRoute = unauthenticatedRoutes.includes(pathname);
+
+      if (isLoggedIn) {
+        if (isUnauthenticatedRoute) {
+          // If logged in and on a public page, redirect to the correct dashboard
+          if (userRole === 'counselor') {
+            router.push('/counselor/dashboard');
+          } else {
             router.push('/home');
           }
+        } else if (userRole === 'student' && isCounselorRoute) {
+           // If a student tries to access a counselor route, redirect to home
+          router.push('/home');
+        } else if (userRole === 'counselor' && !isCounselorRoute) {
+           // If a counselor tries to access a non-counselor student route, redirect to dashboard
+           router.push('/counselor/dashboard');
+        }
+        else {
+          setIsVerifying(false);
+        }
+      } else {
+        // Not logged in
+        if (!isUnauthenticatedRoute) {
+          // If not logged in and on a protected page, redirect to login
+          router.push('/login');
         } else {
-          setIsAuthenticated(false);
-          if (!unauthenticatedRoutes.includes(pathname)) {
-            router.push('/login');
-          }
+          setIsVerifying(false);
         }
       }
-    };
-    checkAuth();
+    }
   }, [pathname, router]);
 
-  if (isAuthenticated === null) {
-    return <FullScreenLoader />;
-  }
-
-  // Allow access to counselor routes if authenticated
-  if (isAuthenticated && counselorRoutes.some(route => pathname.startsWith(route))) {
-     return <>{children}</>;
-  }
-
-  if (!isAuthenticated && !unauthenticatedRoutes.includes(pathname)) {
-    return <FullScreenLoader />;
-  }
-
-  if (isAuthenticated && unauthenticatedRoutes.includes(pathname)) {
+  if (isVerifying) {
     return <FullScreenLoader />;
   }
   
