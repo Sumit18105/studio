@@ -27,7 +27,7 @@ const formSchema = z.object({
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { user, role, loading } = useAuth();
+  const { user, loading } = useAuth();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,35 +46,38 @@ export default function SignupPage() {
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    // --- Temporary Workaround for Student Signup ---
-    if (typeof window !== 'undefined') {
-        const existingUser = localStorage.getItem(`student_${values.email}`);
-        if (existingUser) {
-            toast({
-                title: "Signup Failed",
-                description: "An account with this email already exists.",
-                variant: "destructive",
-            });
-            return;
-        }
+    if (typeof window === 'undefined') return;
 
-        const newUser = {
-            email: values.email,
-            password: values.password, // In a real app, never store plain text passwords
-        };
-        localStorage.setItem(`student_${values.email}`, JSON.stringify(newUser));
-        
-        localStorage.setItem('userRole', 'student');
-        localStorage.setItem('isDemoUser', 'true');
-        localStorage.setItem('demoUserEmail', values.email);
-        
+    const provisionedEmail = localStorage.getItem('provisioned_student_email');
+    const provisionedPassword = localStorage.getItem('provisioned_student_password');
+
+    if (!provisionedEmail || !provisionedPassword) {
         toast({
-            title: "Account Created! (Demo)",
-            description: "You have successfully signed up as a student.",
+            title: "Signup Unavailable",
+            description: "The admin has not provisioned any student accounts yet.",
+            variant: "destructive",
         });
-        window.location.href = '/home';
+        return;
     }
-    // --- End of Temporary Workaround ---
+    
+    if (values.email !== provisionedEmail || values.password !== provisionedPassword) {
+        toast({
+            title: "Signup Failed",
+            description: "The details do not match the provisioned student account. Please check with the admin.",
+            variant: "destructive",
+        });
+        return;
+    }
+    
+    localStorage.setItem('userRole', 'student');
+    localStorage.setItem('isDemoUser', 'true');
+    localStorage.setItem('demoUserEmail', values.email);
+    
+    toast({
+        title: "Account Confirmed!",
+        description: "You have successfully signed up.",
+    });
+    window.location.href = '/home';
   }
   
   if (loading || user) {
@@ -98,7 +101,7 @@ export default function SignupPage() {
           </Link>
           <div className="space-y-1">
             <CardTitle className="text-2xl">Create a Student Account</CardTitle>
-            <CardDescription>Start your journey to mental wellness today</CardDescription>
+            <CardDescription>Enter the details provided by the admin to create your account.</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
