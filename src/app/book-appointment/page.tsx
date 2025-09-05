@@ -17,23 +17,17 @@ const availableTimes = [
   '09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'
 ];
 
+// In a real app, this would come from a database or API
+const defaultCounselorName = 'Dr. Emily Carter';
+
 export default function BookAppointmentPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const [counselorName, setCounselorName] = useState('Dr. Emily Carter');
+  const [counselorName] = useState(defaultCounselorName);
   const router = useRouter();
   const { toast } = useToast();
   const { user } = useAuth();
   
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedName = localStorage.getItem('counselorName');
-      if (storedName) {
-        setCounselorName(storedName);
-      }
-    }
-  }, []);
-
   const isTimeSlotPast = (time: string) => {
     if (!date || !isToday(date)) {
       return false;
@@ -69,9 +63,11 @@ export default function BookAppointmentPage() {
       description: `Your confidential session with ${counselorName} is confirmed for ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${selectedTime}.`,
     });
 
+    // Note: In a real app, this would be a database call.
+    // For this prototype, we'll continue using localStorage but acknowledge its limitations.
     if (typeof window !== 'undefined') {
       const existingAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
-      const studentEmail = localStorage.getItem('demoUserEmail') || 'student@example.com';
+      const studentEmail = user?.email || 'student@example.com';
       const studentName = studentEmail.split('@')[0].replace(/\./g, ' ').replace(/(?:^|\s)\S/g, a => a.toUpperCase());
 
       const newAppointment = {
@@ -142,3 +138,5 @@ export default function BookAppointmentPage() {
     </AppLayout>
   );
 }
+
+    

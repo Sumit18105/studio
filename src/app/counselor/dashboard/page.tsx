@@ -26,17 +26,14 @@ type Appointment = {
 
 export default function CounselorDashboardPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [students, setStudents] = useState<any[]>([]);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+    // Continue reading from localStorage for appointments as they are user-generated content
     if (typeof window !== 'undefined') {
         const storedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
         setAppointments(storedAppointments);
-
-        const storedStudents = JSON.parse(localStorage.getItem('students') || '[]');
-        setStudents(storedStudents);
     }
   }, []);
 
@@ -127,3 +124,5 @@ export default function CounselorDashboardPage() {
     </div>
   );
 }
+
+    

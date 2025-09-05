@@ -58,13 +58,19 @@ const bulkAddSchema = z.object({
 
 type User = z.infer<typeof adminSchema> | z.infer<typeof counselorSchema> | z.infer<typeof studentSchema>;
 
+// Default users that will exist for everyone.
+const defaultAdmins = [{ id: 'Admin', password: 'admin' }];
+const defaultCounselors = [{ id: 'DrCarter', password: 'password123' }];
+const defaultStudents = [{ email: 'student@example.com', password: 'password123' }];
+
+
 export default function AdminDashboardPage() {
   const { toast } = useToast();
   const { user } = useAuth();
-  const [admins, setAdmins] = useState<z.infer<typeof adminSchema>[]>([]);
-  const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>([]);
-  const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>([]);
-  const [isMounted, setIsMounted] = useState(false);
+  // State is now initialized with defaults and managed in-memory for the session.
+  const [admins, setAdmins] = useState<z.infer<typeof adminSchema>[]>(defaultAdmins);
+  const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>(defaultCounselors);
+  const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>(defaultStudents);
   
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
@@ -89,28 +95,6 @@ export default function AdminDashboardPage() {
     resolver: zodResolver(bulkAddSchema),
     defaultValues: { csvData: "" },
   });
-  
-  // Load data from localStorage on mount
-  useEffect(() => {
-    setIsMounted(true);
-    if (typeof window !== 'undefined') {
-      const storedAdmins = JSON.parse(localStorage.getItem('admins') || '[]');
-      if (storedAdmins.length === 0) {
-        const defaultAdmin = [{ id: 'Admin', password: 'admin' }];
-        localStorage.setItem('admins', JSON.stringify(defaultAdmin));
-        setAdmins(defaultAdmin);
-      } else {
-        setAdmins(storedAdmins);
-      }
-      setCounselors(JSON.parse(localStorage.getItem('counselors') || '[]'));
-      setStudents(JSON.parse(localStorage.getItem('students') || '[]'));
-    }
-  }, []);
-
-  // Persist data to localStorage when it changes
-  useEffect(() => { if (isMounted) localStorage.setItem('admins', JSON.stringify(admins)); }, [admins, isMounted]);
-  useEffect(() => { if (isMounted) localStorage.setItem('counselors', JSON.stringify(counselors));}, [counselors, isMounted]);
-  useEffect(() => { if (isMounted) localStorage.setItem('students', JSON.stringify(students)); }, [students, isMounted]);
 
   const onAddAdmin = (data: z.infer<typeof adminSchema>) => {
     if (admins.length >= 10) {
@@ -122,7 +106,7 @@ export default function AdminDashboardPage() {
       return;
     }
     setAdmins(prev => [...prev, data]);
-    toast({ title: "Success", description: "Admin added successfully." });
+    toast({ title: "Success", description: "Admin added for this session." });
     adminForm.reset();
   };
   
@@ -132,7 +116,7 @@ export default function AdminDashboardPage() {
       return;
     }
     setCounselors(prev => [...prev, data]);
-    toast({ title: "Success", description: "Counselor added successfully." });
+    toast({ title: "Success", description: "Counselor added for this session." });
     counselorForm.reset();
   };
 
@@ -142,7 +126,7 @@ export default function AdminDashboardPage() {
       return;
     }
     setStudents(prev => [...prev, data]);
-    toast({ title: "Success", description: "Student added successfully." });
+    toast({ title: "Success", description: "Student added for this session." });
     studentForm.reset();
   };
 
@@ -172,24 +156,24 @@ export default function AdminDashboardPage() {
     setStudents(prev => [...prev, ...newStudents]);
     toast({
       title: "Bulk Add Complete",
-      description: `${addedCount} students added. ${duplicateCount} duplicates or invalid entries were skipped.`,
+      description: `${addedCount} students added for this session. ${duplicateCount} duplicates or invalid entries were skipped.`,
     });
     bulkAddForm.reset();
   };
 
   const removeAdmin = (id: string) => {
     setAdmins(prev => prev.filter(a => a.id !== id));
-    toast({ title: "Success", description: "Admin removed." });
+    toast({ title: "Success", description: "Admin removed for this session." });
   };
   
   const removeCounselor = (id: string) => {
     setCounselors(prev => prev.filter(c => c.id !== id));
-    toast({ title: "Success", description: "Counselor removed." });
+    toast({ title: "Success", description: "Counselor removed for this session." });
   };
   
   const removeStudent = (email: string) => {
     setStudents(prev => prev.filter(s => s.email !== email));
-    toast({ title: "Success", description: "Student removed." });
+    toast({ title: "Success", description: "Student removed for this session." });
   };
 
   const removeAllCounselors = () => setCounselors([]);
@@ -213,7 +197,6 @@ export default function AdminDashboardPage() {
     
     const userId = 'id' in editingUser ? editingUser.id : editingUser.email;
     
-    // Check if we are editing an admin, counselor or student
     if (admins.some(a => a.id === userId)) {
         setAdmins(prev => prev.map(a => a.id === userId ? { ...a, password: newPassword } : a));
     } else if (counselors.some(c => c.id === userId)) {
@@ -224,16 +207,12 @@ export default function AdminDashboardPage() {
 
     toast({
       title: "Success",
-      description: "Password updated successfully."
+      description: "Password updated for this session."
     });
     
     setIsDialogOpen(false);
     setEditingUser(null);
     setNewPassword("");
-  }
-  
-  if (!isMounted) {
-      return <div>Loading...</div>
   }
 
   return (
@@ -244,7 +223,7 @@ export default function AdminDashboardPage() {
          <Card>
           <CardHeader>
             <CardTitle>Manage Admins</CardTitle>
-            <CardDescription>Add or remove administrator accounts. Maximum of 10 admins.</CardDescription>
+            <CardDescription>Add or remove administrator accounts. Maximum of 10 admins. Changes are for the current session only.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...adminForm}>
@@ -288,7 +267,7 @@ export default function AdminDashboardPage() {
             <Card>
               <CardHeader>
                 <CardTitle>Manage Counselors</CardTitle>
-                <CardDescription>Add or remove counselor accounts.</CardDescription>
+                <CardDescription>Add or remove counselor accounts for this session.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Form {...counselorForm}>
@@ -330,7 +309,7 @@ export default function AdminDashboardPage() {
                   <AlertDialogContent>
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>This will remove all counselor accounts.</AlertDialogDescription>
+                      <AlertDialogDescription>This will remove all counselor accounts for this session.</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -347,7 +326,7 @@ export default function AdminDashboardPage() {
               <Card>
               <CardHeader>
                   <CardTitle>Manage Students</CardTitle>
-                  <CardDescription>Add a single student account.</CardDescription>
+                  <CardDescription>Add a single student account for this session.</CardDescription>
               </CardHeader>
               <CardContent>
                   <Form {...studentForm}>
@@ -367,7 +346,7 @@ export default function AdminDashboardPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Bulk Add Students</CardTitle>
-                  <CardDescription>Paste CSV data to add multiple students. Each line should be: email,password</CardDescription>
+                  <CardDescription>Paste CSV data to add multiple students for this session. Each line should be: email,password</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Form {...bulkAddForm}>
@@ -415,7 +394,7 @@ export default function AdminDashboardPage() {
                   <AlertDialogContent>
                       <AlertDialogHeader>
                       <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>This will remove all student accounts.</AlertDialogDescription>
+                      <AlertDialogDescription>This will remove all student accounts for this session.</AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -474,3 +453,5 @@ export default function AdminDashboardPage() {
     </Dialog>
   );
 }
+
+    

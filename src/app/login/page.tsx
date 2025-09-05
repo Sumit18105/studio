@@ -22,6 +22,11 @@ const formSchema = z.object({
   role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
 });
 
+// Hardcoded users for prototype demonstration
+const defaultAdmins = [{ id: 'Admin', password: 'admin' }];
+const defaultCounselors = [{ id: 'DrCarter', password: 'password123' }];
+const defaultStudents = [{ email: 'student@example.com', password: 'password123' }];
+
 
 export default function LoginPage() {
   const router = useRouter();
@@ -56,13 +61,11 @@ export default function LoginPage() {
     const { idOrEmail, password, role } = values;
 
     if (role === 'counselor') {
-        // Admin Login
-        const admins = JSON.parse(localStorage.getItem('admins') || '[{"id":"Admin","password":"admin"}]');
-        const foundAdmin = admins.find((a: any) => a.id === idOrEmail && a.password === password);
+        const foundAdmin = defaultAdmins.find(a => a.id === idOrEmail && a.password === password);
         if (foundAdmin) {
             localStorage.setItem('userRole', 'admin');
             localStorage.setItem('isDemoUser', 'true');
-            localStorage.setItem('demoUserEmail', idOrEmail); // Store admin ID as email context
+            localStorage.setItem('demoUserEmail', idOrEmail);
             toast({
                 title: "Admin Login Successful",
                 description: "Redirecting to the admin dashboard.",
@@ -71,14 +74,11 @@ export default function LoginPage() {
             return;
         }
 
-        // Counselor Login
-        const counselors = JSON.parse(localStorage.getItem('counselors') || '[]');
-        const foundCounselor = counselors.find((c: any) => c.id === idOrEmail && c.password === password);
-
+        const foundCounselor = defaultCounselors.find(c => c.id === idOrEmail && c.password === password);
         if (foundCounselor) {
             localStorage.setItem('userRole', 'counselor');
             localStorage.setItem('isDemoUser', 'true');
-            localStorage.setItem('demoUserEmail', idOrEmail); // Store counselor ID as email context
+            localStorage.setItem('demoUserEmail', idOrEmail);
             toast({
               title: "Counselor Login Successful",
               description: "Welcome back!",
@@ -92,9 +92,7 @@ export default function LoginPage() {
           });
         }
     } else { // Student login
-        const students = JSON.parse(localStorage.getItem('students') || '[]');
-        const foundStudent = students.find((s: any) => s.email === idOrEmail && s.password === password);
-
+        const foundStudent = defaultStudents.find(s => s.email === idOrEmail && s.password === password);
         if (foundStudent) {
             localStorage.setItem('userRole', 'student');
             localStorage.setItem('isDemoUser', 'true');
@@ -107,7 +105,7 @@ export default function LoginPage() {
         } else {
             toast({
                 title: "Login Failed",
-                description: "Invalid email or password. Please check credentials provided by the admin.",
+                description: "Invalid email or password.",
                 variant: "destructive",
             });
         }
@@ -184,7 +182,7 @@ export default function LoginPage() {
                     <FormItem>
                       <FormLabel>{selectedRole === 'counselor' ? 'Counselor / Admin ID' : 'Email'}</FormLabel>
                       <FormControl>
-                        <Input placeholder={selectedRole === 'counselor' ? 'Enter ID' : 'student@university.edu'} {...field} />
+                        <Input placeholder={selectedRole === 'counselor' ? 'e.g., Admin or DrCarter' : 'student@example.com'} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -213,3 +211,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    
