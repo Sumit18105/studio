@@ -13,7 +13,6 @@ import { Input } from '@/components/ui/input';
 import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useAuth } from '@/context/AuthContext';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -22,19 +21,9 @@ const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
   password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
   confirmPassword: z.string(),
-  role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
-  registrationCode: z.string().optional(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
-}).refine((data) => {
-    if (data.role === 'counselor') {
-        return data.registrationCode === 'UNI-COUNSELOR-24';
-    }
-    return true;
-}, {
-    message: "Invalid registration code for counselor.",
-    path: ['registrationCode'],
 });
 
 export default function SignupPage() {
@@ -48,12 +37,8 @@ export default function SignupPage() {
       email: '',
       password: '',
       confirmPassword: '',
-      role: 'student',
-      registrationCode: '',
     },
   });
-
-  const selectedRole = form.watch('role');
 
   useEffect(() => {
     if (!loading && user) {
@@ -71,12 +56,13 @@ export default function SignupPage() {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
       
       if (typeof window !== 'undefined') {
-        localStorage.setItem('userRole', values.role);
+        // All signups from this page are students
+        localStorage.setItem('userRole', 'student');
       }
 
       toast({
         title: "Account Created!",
-        description: "You have successfully signed up.",
+        description: "You have successfully signed up as a student.",
       });
 
     } catch (error: any) {
@@ -117,62 +103,13 @@ export default function SignupPage() {
             <h1 className="text-3xl font-bold font-headline">WellTrackU</h1>
           </Link>
           <div className="space-y-1">
-            <CardTitle className="text-2xl">Create an Account</CardTitle>
+            <CardTitle className="text-2xl">Create a Student Account</CardTitle>
             <CardDescription>Start your journey to mental wellness today</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-               <FormField
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>I am a...</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex space-x-4"
-                      >
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="student" />
-                          </FormControl>
-                          <FormLabel className="font-normal">
-                            Student
-                          </FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="counselor" />
-                          </FormControl>
-                          <FormLabel className="font-normal">
-                            Counselor
-                          </FormLabel>
-                        </FormItem>
-                      </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {selectedRole === 'counselor' && (
-                 <FormField
-                    control={form.control}
-                    name="registrationCode"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Registration Code</FormLabel>
-                        <FormControl>
-                        <Input placeholder="Enter college-provided code" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-              )}
               <FormField
                 control={form.control}
                 name="email"
