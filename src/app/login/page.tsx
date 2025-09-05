@@ -56,7 +56,8 @@ export default function LoginPage() {
     const { idOrEmail, password, role } = values;
 
     // Admin Login
-    if (role === 'counselor' && idOrEmail === 'Admin' && password === 'admin') {
+    const adminPassword = localStorage.getItem('adminPassword') || 'admin';
+    if (role === 'counselor' && idOrEmail === 'Admin' && password === adminPassword) {
       localStorage.setItem('userRole', 'admin');
       localStorage.setItem('isDemoUser', 'true');
       toast({
@@ -209,3 +210,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    

@@ -61,6 +61,7 @@ export default function AdminDashboardPage() {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newAdminPassword, setNewAdminPassword] = useState("");
 
 
   const counselorForm = useForm<z.infer<typeof counselorSchema>>({
@@ -193,6 +194,25 @@ export default function AdminDashboardPage() {
     setEditingUser(null);
     setNewPassword("");
   }
+  
+  const handleAdminPasswordChange = () => {
+    if (newAdminPassword.length < 6) {
+       toast({
+        title: "Error",
+        description: "Admin password must be at least 6 characters long.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('adminPassword', newAdminPassword);
+    }
+    setNewAdminPassword("");
+    toast({
+        title: "Success",
+        description: "Admin password updated successfully."
+    });
+  }
 
 
   if (!isMounted) {
@@ -203,6 +223,26 @@ export default function AdminDashboardPage() {
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
       <div className="space-y-8">
         <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Admin Settings</CardTitle>
+                <CardDescription>Manage the main administrator password.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+                <Label htmlFor="adminPassword">New Admin Password</Label>
+                <div className="flex items-center gap-2">
+                    <Input 
+                        id="adminPassword"
+                        type="password"
+                        value={newAdminPassword}
+                        onChange={(e) => setNewAdminPassword(e.target.value)}
+                        placeholder="Enter new admin password"
+                    />
+                    <Button onClick={handleAdminPasswordChange}>Save Admin Password</Button>
+                </div>
+            </CardContent>
+        </Card>
 
         <div className="grid lg:grid-cols-2 gap-8 items-start">
           {/* Counselor Management */}
@@ -396,5 +436,7 @@ export default function AdminDashboardPage() {
     </Dialog>
   );
 }
+
+    
 
     
