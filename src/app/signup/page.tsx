@@ -14,6 +14,9 @@ import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useAuth } from '@/context/AuthContext';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -28,17 +31,17 @@ const formSchema = z.object({
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user, role, loading } = useAuth();
 
-   useEffect(() => {
-    if (typeof window !== 'undefined' && localStorage.getItem('isLoggedIn')) {
-      const role = localStorage.getItem('userRole');
+  useEffect(() => {
+    if (!loading && user) {
       if (role === 'counselor') {
         router.push('/counselor/dashboard');
       } else {
         router.push('/home');
       }
     }
-  }, [router]);
+  }, [user, role, loading, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,25 +53,41 @@ export default function SignupPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, you'd call Firebase Auth here.
-    console.log(values);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      
+      // Store the role in localStorage. This is a temporary solution until we have Firestore.
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('userRole', values.role);
+      }
 
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('isLoggedIn', 'true');
-      localStorage.setItem('userRole', values.role);
-    }
+      toast({
+        title: "Account Created!",
+        description: "You have successfully signed up.",
+      });
 
-    toast({
-      title: "Account Created!",
-      description: "You have successfully signed up.",
-    });
-    
-    if (values.role === 'counselor') {
-      router.push('/counselor/dashboard');
-    } else {
-      router.push('/home');
+      // The useEffect hook will handle redirection.
+
+    } catch (error: any) {
+      console.error("Signup Error:", error);
+       toast({
+        title: "Signup Failed",
+        description: error.message || "An unexpected error occurred.",
+        variant: "destructive",
+      });
     }
+  }
+  
+  if (loading || user) {
+    return (
+       <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <HeartPulse className="h-16 w-16 text-primary animate-pulse" />
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -160,8 +179,8 @@ export default function SignupPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">
-                Sign Up
+              <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                 {form.formState.isSubmitting ? 'Signing up...' : 'Sign Up'}
               </Button>
             </form>
           </Form>

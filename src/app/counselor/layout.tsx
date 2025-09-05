@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useAuth } from '@/context/AuthContext';
 
 const navItems = [
   { href: '/counselor/dashboard', label: 'Dashboard', icon: Calendar },
@@ -30,6 +31,7 @@ function FullScreenLoader() {
 export default function CounselorLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { logout } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -43,12 +45,15 @@ export default function CounselorLayout({ children }: { children: React.ReactNod
     setIsLoading(false);
   }, [pathname]);
 
-  const handleLogout = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('isLoggedIn');
-    }
+  const handleLogout = async () => {
     setIsLoading(true);
-    router.push('/');
+    try {
+      await logout();
+      router.push('/');
+    } catch (error) {
+      console.error("Logout failed", error);
+      setIsLoading(false);
+    }
   };
   
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {

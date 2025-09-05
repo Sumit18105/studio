@@ -14,6 +14,9 @@ import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useAuth } from '@/context/AuthContext';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -24,17 +27,17 @@ const formSchema = z.object({
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user, role, loading } = useAuth();
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && localStorage.getItem('isLoggedIn')) {
-      const role = localStorage.getItem('userRole');
+    if (!loading && user) {
       if (role === 'counselor') {
         router.push('/counselor/dashboard');
       } else {
         router.push('/home');
       }
     }
-  }, [router]);
+  }, [user, role, loading, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -45,26 +48,41 @@ export default function LoginPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, you'd call Firebase Auth here.
-    console.log(values);
-    
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('isLoggedIn', 'true');
-      localStorage.setItem('userRole', values.role);
-    }
-
-    toast({
-      title: "Login Successful",
-      description: "Welcome back!",
-    });
-
-    if (values.role === 'counselor') {
-      router.push('/counselor/dashboard');
-    } else {
-      router.push('/home');
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      await signInWithEmailAndPassword(auth, values.email, values.password);
+      // The role is set in localStorage during signup and read by AuthContext on login
+      // For existing users or testing, we might manually set it for now.
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('userRole', values.role);
+      }
+      
+      toast({
+        title: "Login Successful",
+        description: "Welcome back!",
+      });
+      // The useEffect hook will handle redirection.
+    } catch (error: any) {
+      console.error("Login Error:", error);
+      toast({
+        title: "Login Failed",
+        description: error.message || "An unexpected error occurred.",
+        variant: "destructive",
+      });
     }
   }
+  
+  if (loading || user) {
+    return (
+       <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <HeartPulse className="h-16 w-16 text-primary animate-pulse" />
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -142,8 +160,8 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">
-                Login
+              <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? 'Logging in...' : 'Login'}
               </Button>
             </form>
           </Form>

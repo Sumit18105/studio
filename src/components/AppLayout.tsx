@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useAuth } from '@/context/AuthContext';
 
 const navItems = [
   { href: '/home', label: 'Home', icon: HeartPulse },
@@ -26,7 +27,7 @@ const navItems = [
 
 function FullScreenLoader() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
       <div className="flex flex-col items-center gap-4">
         <HeartPulse className="h-16 w-16 text-primary animate-pulse" />
         <p className="text-muted-foreground">Loading...</p>
@@ -38,6 +39,7 @@ function FullScreenLoader() {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { logout } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -52,13 +54,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, [pathname]);
 
-  const handleLogout = () => {
-    // In a real app, call Firebase signOut
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('isLoggedIn');
-    }
+  const handleLogout = async () => {
     setIsLoading(true);
-    router.push('/');
+    try {
+      await logout();
+      router.push('/');
+    } catch (error) {
+      console.error("Logout failed", error);
+      setIsLoading(false);
+    }
   };
   
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -151,7 +155,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     </SheetHeader>
                     <nav className="flex flex-col gap-6 mt-8">
                        {navItems.map((item) => (
-                          <NavLink key={item.href} href={item.href} label={...item.label} icon={item.icon} isMobile={true}/>
+                          <NavLink key={item.href} {...item} isMobile={true}/>
                       ))}
                     </nav>
                     <div className="absolute bottom-6 left-6 right-6">
