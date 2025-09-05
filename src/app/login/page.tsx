@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { HeartPulse, ShieldCheck } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
@@ -103,7 +103,7 @@ export default function LoginPage() {
         } else {
             toast({
                 title: "Login Failed",
-                description: "Invalid email or password. Please sign up or check credentials provided by the admin.",
+                description: "Invalid email or password. Please check credentials provided by the admin.",
                 variant: "destructive",
             });
         }
@@ -169,9 +169,6 @@ export default function LoginPage() {
                           </FormItem>
                         </RadioGroup>
                       </FormControl>
-                      <FormDescription className="text-xs">
-                          Counselor accounts are provided by the university.
-                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -207,12 +204,6 @@ export default function LoginPage() {
                 </Button>
               </form>
             </Form>
-            <div className="mt-4 text-center text-sm">
-              Don't have a student account?{' '}
-              <Link href="/signup" className="underline text-primary hover:text-primary/80">
-                Sign up
-              </Link>
-            </div>
         </CardContent>
       </Card>
     </div>

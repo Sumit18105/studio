@@ -12,11 +12,8 @@ export default function Home() {
           <h1 className="text-2xl font-bold text-foreground font-headline">WellTrackU</h1>
         </div>
         <div className="flex gap-2">
-          <Button asChild variant="ghost">
-            <Link href="/login">Login</Link>
-          </Button>
           <Button asChild>
-            <Link href="/signup">Sign Up</Link>
+            <Link href="/login">Login</Link>
           </Button>
         </div>
       </header>
