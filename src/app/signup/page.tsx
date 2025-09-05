@@ -23,15 +23,37 @@ const formSchema = z.object({
   password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
   confirmPassword: z.string(),
   role: z.enum(['student', 'counselor'], { required_error: 'Please select a role.' }),
+  registrationCode: z.string().optional(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
+}).refine((data) => {
+    if (data.role === 'counselor') {
+        return data.registrationCode === 'UNI-COUNSELOR-24';
+    }
+    return true;
+}, {
+    message: "Invalid registration code for counselor.",
+    path: ['registrationCode'],
 });
 
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, role, loading } = useAuth();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+      confirmPassword: '',
+      role: 'student',
+      registrationCode: '',
+    },
+  });
+
+  const selectedRole = form.watch('role');
 
   useEffect(() => {
     if (!loading && user) {
@@ -43,21 +65,11 @@ export default function SignupPage() {
     }
   }, [user, role, loading, router]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-      confirmPassword: '',
-      role: 'student',
-    },
-  });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
       
-      // Store the role in localStorage. This is a temporary solution until we have Firestore.
       if (typeof window !== 'undefined') {
         localStorage.setItem('userRole', values.role);
       }
@@ -66,8 +78,6 @@ export default function SignupPage() {
         title: "Account Created!",
         description: "You have successfully signed up.",
       });
-
-      // The useEffect hook will handle redirection.
 
     } catch (error: any) {
       console.error("Signup Error:", error);
@@ -148,6 +158,21 @@ export default function SignupPage() {
                   </FormItem>
                 )}
               />
+              {selectedRole === 'counselor' && (
+                 <FormField
+                    control={form.control}
+                    name="registrationCode"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Registration Code</FormLabel>
+                        <FormControl>
+                        <Input placeholder="Enter college-provided code" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+              )}
               <FormField
                 control={form.control}
                 name="email"
