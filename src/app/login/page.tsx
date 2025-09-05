@@ -55,27 +55,30 @@ export default function LoginPage() {
 
     const { idOrEmail, password, role } = values;
 
-    // Admin Login
-    const adminPassword = localStorage.getItem('adminPassword') || 'admin';
-    if (role === 'counselor' && idOrEmail === 'Admin' && password === adminPassword) {
-      localStorage.setItem('userRole', 'admin');
-      localStorage.setItem('isDemoUser', 'true');
-      toast({
-        title: "Admin Login Successful",
-        description: "Redirecting to the admin dashboard.",
-      });
-      window.location.href = '/admin/dashboard';
-      return;
-    }
-
-
     if (role === 'counselor') {
+        // Admin Login
+        const admins = JSON.parse(localStorage.getItem('admins') || '[{"id":"Admin","password":"admin"}]');
+        const foundAdmin = admins.find((a: any) => a.id === idOrEmail && a.password === password);
+        if (foundAdmin) {
+            localStorage.setItem('userRole', 'admin');
+            localStorage.setItem('isDemoUser', 'true');
+            localStorage.setItem('demoUserEmail', idOrEmail); // Store admin ID as email context
+            toast({
+                title: "Admin Login Successful",
+                description: "Redirecting to the admin dashboard.",
+            });
+            window.location.href = '/admin/dashboard';
+            return;
+        }
+
+        // Counselor Login
         const counselors = JSON.parse(localStorage.getItem('counselors') || '[]');
         const foundCounselor = counselors.find((c: any) => c.id === idOrEmail && c.password === password);
 
         if (foundCounselor) {
             localStorage.setItem('userRole', 'counselor');
             localStorage.setItem('isDemoUser', 'true');
+            localStorage.setItem('demoUserEmail', idOrEmail); // Store counselor ID as email context
             toast({
               title: "Counselor Login Successful",
               description: "Welcome back!",
@@ -84,7 +87,7 @@ export default function LoginPage() {
         } else {
             toast({
               title: "Login Failed",
-              description: "Invalid Counselor ID or password.",
+              description: "Invalid Counselor/Admin ID or password.",
               variant: "destructive",
           });
         }
@@ -179,9 +182,9 @@ export default function LoginPage() {
                   name="idOrEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{selectedRole === 'counselor' ? 'Counselor ID / Admin' : 'Email'}</FormLabel>
+                      <FormLabel>{selectedRole === 'counselor' ? 'Counselor / Admin ID' : 'Email'}</FormLabel>
                       <FormControl>
-                        <Input placeholder={selectedRole === 'counselor' ? 'Enter ID or "Admin"' : 'student@university.edu'} {...field} />
+                        <Input placeholder={selectedRole === 'counselor' ? 'Enter ID' : 'student@university.edu'} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -210,5 +213,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    

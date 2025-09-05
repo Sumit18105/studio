@@ -35,6 +35,12 @@ import {
   DialogClose,
 } from "@/components/ui/dialog"
 import { Label } from '@/components/ui/label';
+import { useAuth } from '@/context/AuthContext';
+
+const adminSchema = z.object({
+  id: z.string().min(1, "ID is required."),
+  password: z.string().min(6, "Password must be at least 6 characters."),
+});
 
 const counselorSchema = z.object({
   id: z.string().min(1, "ID is required."),
@@ -50,10 +56,12 @@ const bulkAddSchema = z.object({
   csvData: z.string().min(1, "CSV data is required."),
 });
 
-type User = z.infer<typeof counselorSchema> | z.infer<typeof studentSchema>;
+type User = z.infer<typeof adminSchema> | z.infer<typeof counselorSchema> | z.infer<typeof studentSchema>;
 
 export default function AdminDashboardPage() {
   const { toast } = useToast();
+  const { user } = useAuth();
+  const [admins, setAdmins] = useState<z.infer<typeof adminSchema>[]>([]);
   const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>([]);
   const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>([]);
   const [isMounted, setIsMounted] = useState(false);
@@ -61,8 +69,11 @@ export default function AdminDashboardPage() {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [newAdminPassword, setNewAdminPassword] = useState("");
 
+  const adminForm = useForm<z.infer<typeof adminSchema>>({
+    resolver: zodResolver(adminSchema),
+    defaultValues: { id: "", password: "" },
+  });
 
   const counselorForm = useForm<z.infer<typeof counselorSchema>>({
     resolver: zodResolver(counselorSchema),
@@ -78,27 +89,43 @@ export default function AdminDashboardPage() {
     resolver: zodResolver(bulkAddSchema),
     defaultValues: { csvData: "" },
   });
-
+  
+  // Load data from localStorage on mount
   useEffect(() => {
     setIsMounted(true);
     if (typeof window !== 'undefined') {
+      const storedAdmins = JSON.parse(localStorage.getItem('admins') || '[]');
+      if (storedAdmins.length === 0) {
+        const defaultAdmin = [{ id: 'Admin', password: 'admin' }];
+        localStorage.setItem('admins', JSON.stringify(defaultAdmin));
+        setAdmins(defaultAdmin);
+      } else {
+        setAdmins(storedAdmins);
+      }
       setCounselors(JSON.parse(localStorage.getItem('counselors') || '[]'));
       setStudents(JSON.parse(localStorage.getItem('students') || '[]'));
     }
   }, []);
 
-  useEffect(() => {
-    if (isMounted) {
-      localStorage.setItem('counselors', JSON.stringify(counselors));
-    }
-  }, [counselors, isMounted]);
+  // Persist data to localStorage when it changes
+  useEffect(() => { if (isMounted) localStorage.setItem('admins', JSON.stringify(admins)); }, [admins, isMounted]);
+  useEffect(() => { if (isMounted) localStorage.setItem('counselors', JSON.stringify(counselors));}, [counselors, isMounted]);
+  useEffect(() => { if (isMounted) localStorage.setItem('students', JSON.stringify(students)); }, [students, isMounted]);
 
-  useEffect(() => {
-    if (isMounted) {
-      localStorage.setItem('students', JSON.stringify(students));
+  const onAddAdmin = (data: z.infer<typeof adminSchema>) => {
+    if (admins.length >= 10) {
+      toast({ title: "Error", description: "Maximum of 10 admins reached.", variant: "destructive" });
+      return;
     }
-  }, [students, isMounted]);
-
+    if (admins.some(a => a.id === data.id)) {
+      toast({ title: "Error", description: "An admin with this ID already exists.", variant: "destructive" });
+      return;
+    }
+    setAdmins(prev => [...prev, data]);
+    toast({ title: "Success", description: "Admin added successfully." });
+    adminForm.reset();
+  };
+  
   const onAddCounselor = (data: z.infer<typeof counselorSchema>) => {
     if (counselors.some(c => c.id === data.id)) {
       toast({ title: "Error", description: "A counselor with this ID already exists.", variant: "destructive" });
@@ -150,6 +177,11 @@ export default function AdminDashboardPage() {
     bulkAddForm.reset();
   };
 
+  const removeAdmin = (id: string) => {
+    setAdmins(prev => prev.filter(a => a.id !== id));
+    toast({ title: "Success", description: "Admin removed." });
+  };
+  
   const removeCounselor = (id: string) => {
     setCounselors(prev => prev.filter(c => c.id !== id));
     toast({ title: "Success", description: "Counselor removed." });
@@ -178,11 +210,16 @@ export default function AdminDashboardPage() {
       });
       return;
     }
-
-    if ('id' in editingUser) { // It's a counselor
-      setCounselors(prev => prev.map(c => c.id === editingUser.id ? { ...c, password: newPassword } : c));
-    } else { // It's a student
-      setStudents(prev => prev.map(s => s.email === editingUser.email ? { ...s, password: newPassword } : s));
+    
+    const userId = 'id' in editingUser ? editingUser.id : editingUser.email;
+    
+    // Check if we are editing an admin, counselor or student
+    if (admins.some(a => a.id === userId)) {
+        setAdmins(prev => prev.map(a => a.id === userId ? { ...a, password: newPassword } : a));
+    } else if (counselors.some(c => c.id === userId)) {
+      setCounselors(prev => prev.map(c => c.id === userId ? { ...c, password: newPassword } : c));
+    } else {
+      setStudents(prev => prev.map(s => s.email === userId ? { ...s, password: newPassword } : s));
     }
 
     toast({
@@ -195,26 +232,6 @@ export default function AdminDashboardPage() {
     setNewPassword("");
   }
   
-  const handleAdminPasswordChange = () => {
-    if (newAdminPassword.length < 6) {
-       toast({
-        title: "Error",
-        description: "Admin password must be at least 6 characters long.",
-        variant: "destructive",
-      });
-      return;
-    }
-    if (typeof window !== 'undefined') {
-        localStorage.setItem('adminPassword', newAdminPassword);
-    }
-    setNewAdminPassword("");
-    toast({
-        title: "Success",
-        description: "Admin password updated successfully."
-    });
-  }
-
-
   if (!isMounted) {
       return <div>Loading...</div>
   }
@@ -224,24 +241,45 @@ export default function AdminDashboardPage() {
       <div className="space-y-8">
         <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
 
-        <Card>
-            <CardHeader>
-                <CardTitle>Admin Settings</CardTitle>
-                <CardDescription>Manage the main administrator password.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-                <Label htmlFor="adminPassword">New Admin Password</Label>
-                <div className="flex items-center gap-2">
-                    <Input 
-                        id="adminPassword"
-                        type="password"
-                        value={newAdminPassword}
-                        onChange={(e) => setNewAdminPassword(e.target.value)}
-                        placeholder="Enter new admin password"
-                    />
-                    <Button onClick={handleAdminPasswordChange}>Save Admin Password</Button>
+         <Card>
+          <CardHeader>
+            <CardTitle>Manage Admins</CardTitle>
+            <CardDescription>Add or remove administrator accounts. Maximum of 10 admins.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...adminForm}>
+              <form onSubmit={adminForm.handleSubmit(onAddAdmin)} className="space-y-4">
+                <FormField control={adminForm.control} name="id" render={({ field }) => (
+                  <FormItem><FormLabel>Admin ID</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={adminForm.control} name="password" render={({ field }) => (
+                  <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <Button type="submit" disabled={admins.length >= 10}>Add Admin</Button>
+              </form>
+            </Form>
+          </CardContent>
+          <CardFooter className="flex-col items-start">
+             <h3 className="font-semibold mb-2">Provisioned Admins ({admins.length})</h3>
+             {admins.length > 0 && (
+                <div className="w-full mb-4">
+                    <Table>
+                        <TableHeader><TableRow><TableHead>ID</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
+                        <TableBody>
+                            {admins.map(a => (
+                                <TableRow key={a.id}>
+                                  <TableCell>{a.id}</TableCell>
+                                  <TableCell className="text-right space-x-1">
+                                      <Button variant="ghost" size="icon" onClick={() => openEditDialog(a)}><FilePen className="h-4 w-4" /></Button>
+                                      <Button variant="ghost" size="icon" onClick={() => removeAdmin(a.id)} disabled={a.id === user?.email}><Trash2 className="h-4 w-4" /></Button>
+                                  </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </div>
-            </CardContent>
+             )}
+          </CardFooter>
         </Card>
 
         <div className="grid lg:grid-cols-2 gap-8 items-start">
@@ -436,7 +474,3 @@ export default function AdminDashboardPage() {
     </Dialog>
   );
 }
-
-    
-
-    
