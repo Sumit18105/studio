@@ -164,7 +164,7 @@ export default function LoginPage() {
                               <RadioGroupItem value="counselor" />
                             </FormControl>
                             <FormLabel className="font-normal">
-                              Counselor
+                              Counselor / Admin
                             </FormLabel>
                           </FormItem>
                         </RadioGroup>
@@ -178,9 +178,9 @@ export default function LoginPage() {
                   name="idOrEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{selectedRole === 'counselor' ? 'Counselor ID' : 'Email'}</FormLabel>
+                      <FormLabel>{selectedRole === 'counselor' ? 'Counselor ID / Admin' : 'Email'}</FormLabel>
                       <FormControl>
-                        <Input placeholder={selectedRole === 'counselor' ? 'Enter Counselor ID' : 'student@university.edu'} {...field} />
+                        <Input placeholder={selectedRole === 'counselor' ? 'Enter ID or "Admin"' : 'student@university.edu'} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

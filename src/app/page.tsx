@@ -70,8 +70,8 @@ export default function Home() {
                  <div className="mb-4 inline-block p-4 bg-primary/10 rounded-full">
                   <Users className="h-8 w-8 text-primary"/>
                 </div>
-                <h4 className="text-xl font-bold mb-2">For Students & Counselors</h4>
-                <p className="text-muted-foreground">Students can sign up freely. Counselor accounts are provided by the university to ensure professional support.</p>
+                <h4 className="text-xl font-bold mb-2">Admin Controlled</h4>
+                <p className="text-muted-foreground">User accounts are managed by a university administrator, ensuring a controlled and safe environment for the prototype.</p>
               </div>
               <div className="text-center p-6 border rounded-lg bg-card shadow-sm">
                  <div className="mb-4 inline-block p-4 bg-primary/10 rounded-full">
