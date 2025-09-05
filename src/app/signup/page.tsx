@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -36,6 +37,10 @@ export default function SignupPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     // In a real app, you'd call Firebase Auth here.
     console.log(values);
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('isLoggedIn', 'true');
+    }
 
     toast({
       title: "Account Created!",

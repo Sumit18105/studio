@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
-import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2 } from 'lucide-react';
+import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2, Infinity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -26,7 +26,7 @@ function FullScreenLoader() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
       <div className="flex flex-col items-center gap-4">
-        <HeartPulse className="h-16 w-16 text-primary animate-pulse" />
+        <Infinity className="h-16 w-16 text-primary animate-pulse" />
         <p className="text-muted-foreground">Loading...</p>
       </div>
     </div>
@@ -38,6 +38,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
 
   useEffect(() => {
@@ -45,9 +46,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const checkAuth = () => {
+      if (typeof window !== 'undefined') {
+        const loggedIn = localStorage.getItem('isLoggedIn');
+        if (!loggedIn) {
+          router.push('/login');
+        } else {
+          setIsAuthenticated(true);
+        }
+      }
+    };
+    checkAuth();
+  }, [router]);
+
 
   const handleLogout = () => {
     // In a real app, call Firebase signOut
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('isLoggedIn');
+    }
     setIsLoading(true);
     router.push('/');
   };
@@ -81,6 +99,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
     return isMobile ? <SheetClose asChild>{Component}</SheetClose> : Component;
   }
+  
+  if (!isAuthenticated) {
+    return <FullScreenLoader />;
+  }
+
 
   return (
     <div className="min-h-screen bg-background">

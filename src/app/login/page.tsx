@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -32,6 +33,10 @@ export default function LoginPage() {
     // In a real app, you'd call Firebase Auth here.
     console.log(values);
     
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('isLoggedIn', 'true');
+    }
+
     toast({
       title: "Login Successful",
       description: "Welcome back!",
