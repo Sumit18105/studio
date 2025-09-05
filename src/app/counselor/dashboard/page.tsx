@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Calendar, Clock, User, Info } from 'lucide-react';
+import { Calendar, Clock, User, Info, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   Table,
