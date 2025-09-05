@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // Demo user handling
-    const isDemoUser = localStorage.getItem('isDemoUser') === 'true';
+    const isDemoUser = typeof window !== 'undefined' && localStorage.getItem('isDemoUser') === 'true';
     if (isDemoUser) {
         setUser({} as User); // Use a mock user object
         setRole(localStorage.getItem('userRole'));
