@@ -2,6 +2,8 @@
 import { HeartPulse } from 'lucide-react';
 
 export default function Loading() {
+  // This component is kept for Next.js conventions,
+  // but the primary loading indicator is now handled in AppLayout for instant feedback.
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
       <div className="flex flex-col items-center gap-4">

@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import { HeartPulse, LogOut, MessageSquare, CalendarDays, ClipboardList, Menu, Gamepad2, BrainCircuit, Waves, Wind, Droplets, Mic2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -21,36 +22,80 @@ const navItems = [
   { href: '/yoga', label: 'Yoga', icon: Droplets },
 ];
 
+function FullScreenLoader() {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+      <div className="flex flex-col items-center gap-4">
+        <HeartPulse className="h-16 w-16 text-primary animate-pulse" />
+        <p className="text-muted-foreground">Loading...</p>
+      </div>
+    </div>
+  );
+}
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
+
+  useEffect(() => {
+    // When the path changes, the new page has loaded, so we can stop loading.
+    setIsLoading(false);
+  }, [pathname]);
+
 
   const handleLogout = () => {
     // In a real app, call Firebase signOut
+    setIsLoading(true);
     router.push('/');
   };
+  
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    if (pathname !== href) {
+        setIsLoading(true);
+    }
+    if (isSheetOpen) {
+      setIsSheetOpen(false);
+    }
+    router.push(href);
+  };
+
+  const NavLink = ({ href, label, icon: Icon, isMobile = false }: { href: string, label: string, icon: React.ElementType, isMobile?: boolean }) => {
+     const Component = (
+       <Link
+          href={href}
+          onClick={(e) => handleLinkClick(e, href)}
+          className={cn(
+            isMobile 
+             ? `flex items-center gap-3 text-lg font-medium transition-colors hover:text-primary ${pathname === href ? 'text-primary' : 'text-muted-foreground'}`
+             : `text-sm font-medium transition-colors hover:text-primary ${pathname === href ? 'text-primary' : 'text-muted-foreground'}`
+          )}
+        >
+          {isMobile && <Icon className="h-5 w-5" />}
+          {label}
+        </Link>
+     );
+
+    return isMobile ? <SheetClose asChild>{Component}</SheetClose> : Component;
+  }
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-10 border-b bg-card/80 backdrop-blur-sm">
+      {isLoading && <FullScreenLoader />}
+      <header className="sticky top-0 z-30 border-b bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href="/home" className="flex items-center gap-2">
+              <Link href="/home" onClick={(e) => handleLinkClick(e, '/home')} className="flex items-center gap-2">
                 <HeartPulse className="h-7 w-7 text-primary" />
                 <span className="text-xl font-bold text-foreground font-headline">WellTrackU</span>
               </Link>
               <nav className="hidden lg:flex items-center gap-4 ml-6">
                 {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`text-sm font-medium transition-colors hover:text-primary ${
-                      pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                  <NavLink key={item.href} href={item.href} label={item.label} icon={item.icon} />
                 ))}
               </nav>
             </div>
@@ -60,7 +105,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 Logout
               </Button>
               <div className="lg:hidden">
-                <Sheet>
+                <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                   <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Menu className="h-5 w-5" />
@@ -69,21 +114,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   </SheetTrigger>
                   <SheetContent side="right">
                     <SheetHeader>
-                      <SheetTitle className={cn("sr-only")}>Mobile Navigation Menu</SheetTitle>
+                      <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                     </SheetHeader>
                     <nav className="flex flex-col gap-6 mt-8">
                        {navItems.map((item) => (
-                        <SheetClose asChild key={item.href}>
-                          <Link
-                            href={item.href}
-                            className={`flex items-center gap-3 text-lg font-medium transition-colors hover:text-primary ${
-                              pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-                            }`}
-                          >
-                            <item.icon className="h-5 w-5" />
-                            {item.label}
-                          </Link>
-                        </SheetClose>
+                          <NavLink key={item.href} href={item.href} label={item.label} icon={item.icon} isMobile={true}/>
                       ))}
                     </nav>
                     <div className="absolute bottom-6 left-6 right-6">
