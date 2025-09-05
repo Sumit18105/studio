@@ -60,50 +60,61 @@ export default function LoginPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     // --- Temporary Workaround for Counselor Login ---
-    if (values.role === 'counselor' && values.idOrEmail === 'UNI-COUNSELOR-24' && values.password === 'UNI@123') {
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('userRole', 'counselor');
-            localStorage.setItem('isDemoUser', 'true'); // Flag for demo session
-        }
-        toast({
-            title: "Counselor Login Successful (Demo)",
-            description: "You are logged in with a temporary account.",
-        });
-        // This will trigger the useEffect in AuthContext to update the state
-        // and the useEffect in this component to redirect.
-        window.location.href = '/counselor/dashboard';
-        return; 
+    if (values.role === 'counselor') {
+      if (values.idOrEmail === 'UNI-COUNSELOR-24' && values.password === 'UNI@123') {
+          if (typeof window !== 'undefined') {
+              localStorage.setItem('userRole', 'counselor');
+              localStorage.setItem('isDemoUser', 'true'); // Flag for demo session
+          }
+          toast({
+              title: "Counselor Login Successful (Demo)",
+              description: "You are logged in with a temporary account.",
+          });
+          window.location.href = '/counselor/dashboard';
+      } else {
+           toast({
+              title: "Login Failed",
+              description: "Invalid Counselor ID or password.",
+              variant: "destructive",
+          });
+      }
+      return; 
     }
     // --- End of Temporary Workaround ---
 
+    // --- Temporary Workaround for Student Login ---
     if (values.role === 'student') {
-        try {
-          await signInWithEmailAndPassword(auth, values.idOrEmail, values.password);
-          
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('userRole', values.role);
-          }
-          
-          toast({
-            title: "Login Successful",
-            description: "Welcome back!",
-          });
-          // The useEffect hook will handle redirection.
-        } catch (error: any) {
-          console.error("Login Error:", error);
-          let description = "An unexpected error occurred. Please try again.";
-          if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
-              description = "Invalid email or password. Please check your credentials and try again.";
-          } else if (error.code === 'auth/configuration-not-found') {
-              description = "Authentication is not enabled for this project. Please go to the Firebase console and enable Email/Password sign-in in the 'Authentication' section.";
-          }
-          toast({
-            title: "Login Failed",
-            description: description,
-            variant: "destructive",
-          });
+        const storedUser = typeof window !== 'undefined' ? localStorage.getItem(`student_${values.idOrEmail}`) : null;
+        if (storedUser) {
+            const userData = JSON.parse(storedUser);
+            if (userData.password === values.password) {
+                 if (typeof window !== 'undefined') {
+                    localStorage.setItem('userRole', 'student');
+                    localStorage.setItem('isDemoUser', 'true');
+                    localStorage.setItem('demoUserEmail', values.idOrEmail);
+                }
+                toast({
+                    title: "Student Login Successful (Demo)",
+                    description: "Welcome back!",
+                });
+                window.location.href = '/home';
+            } else {
+                 toast({
+                    title: "Login Failed",
+                    description: "Invalid email or password.",
+                    variant: "destructive",
+                });
+            }
+        } else {
+             toast({
+                title: "Login Failed",
+                description: "No student account found with that email. Please sign up.",
+                variant: "destructive",
+            });
         }
+        return;
     }
+    // --- End of Temporary Workaround for Student Login ---
   }
   
   if (loading || user) {

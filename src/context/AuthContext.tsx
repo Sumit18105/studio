@@ -23,7 +23,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // Demo user handling
     const isDemoUser = typeof window !== 'undefined' && localStorage.getItem('isDemoUser') === 'true';
     if (isDemoUser) {
-        setUser({} as User); // Use a mock user object
+        const demoUserEmail = localStorage.getItem('demoUserEmail');
+        const mockUser = {
+            email: demoUserEmail,
+        } as User;
+        setUser(mockUser);
         setRole(localStorage.getItem('userRole'));
         setLoading(false);
     } else {
@@ -40,6 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             if (typeof window !== 'undefined') {
               localStorage.removeItem('userRole');
               localStorage.removeItem('isDemoUser');
+              localStorage.removeItem('demoUserEmail');
             }
           }
           setLoading(false);
@@ -53,6 +58,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (typeof window !== 'undefined' && localStorage.getItem('isDemoUser') === 'true') {
         localStorage.removeItem('userRole');
         localStorage.removeItem('isDemoUser');
+        localStorage.removeItem('demoUserEmail');
+        const studentEmail = user?.email;
+        if (studentEmail) {
+            // Optional: remove the demo student account on logout if desired
+            // localStorage.removeItem(`student_${studentEmail}`);
+        }
         setUser(null);
         setRole(null);
     } else {

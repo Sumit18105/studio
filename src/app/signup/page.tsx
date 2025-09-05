@@ -14,8 +14,6 @@ import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -42,45 +40,41 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (!loading && user) {
-      if (role === 'counselor') {
-        router.push('/counselor/dashboard');
-      } else {
         router.push('/home');
-      }
     }
-  }, [user, role, loading, router]);
+  }, [user, loading, router]);
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-      
-      if (typeof window !== 'undefined') {
-        // All signups from this page are students
+    // --- Temporary Workaround for Student Signup ---
+    if (typeof window !== 'undefined') {
+        const existingUser = localStorage.getItem(`student_${values.email}`);
+        if (existingUser) {
+            toast({
+                title: "Signup Failed",
+                description: "An account with this email already exists.",
+                variant: "destructive",
+            });
+            return;
+        }
+
+        const newUser = {
+            email: values.email,
+            password: values.password, // In a real app, never store plain text passwords
+        };
+        localStorage.setItem(`student_${values.email}`, JSON.stringify(newUser));
+        
         localStorage.setItem('userRole', 'student');
-      }
-
-      toast({
-        title: "Account Created!",
-        description: "You have successfully signed up as a student.",
-      });
-
-    } catch (error: any) {
-      console.error("Signup Error:", error);
-      let description = "An unexpected error occurred. Please try again.";
-      if (error.code === 'auth/email-already-in-use') {
-        description = "This email is already in use. Please try logging in.";
-      } else if (error.code === 'auth/weak-password') {
-        description = "The password is too weak. Please choose a stronger password.";
-      } else if (error.code === 'auth/configuration-not-found') {
-          description = "Authentication is not enabled for this project. Please go to the Firebase console and enable Email/Password sign-in in the 'Authentication' section.";
-      }
-       toast({
-        title: "Signup Failed",
-        description: description,
-        variant: "destructive",
-      });
+        localStorage.setItem('isDemoUser', 'true');
+        localStorage.setItem('demoUserEmail', values.email);
+        
+        toast({
+            title: "Account Created! (Demo)",
+            description: "You have successfully signed up as a student.",
+        });
+        window.location.href = '/home';
     }
+    // --- End of Temporary Workaround ---
   }
   
   if (loading || user) {
