@@ -39,15 +39,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = async () => {
     if (typeof window !== 'undefined') {
         try {
+            // Clear all relevant keys for a full logout
             localStorage.removeItem('userRole');
             localStorage.removeItem('isDemoUser');
             localStorage.removeItem('demoUserEmail');
+            localStorage.removeItem('appointments'); // Also clear any user-specific data
+            localStorage.removeItem('quizHistory');
+            
             setUser(null);
             setRole(null);
-            // Full page reload to ensure all state is cleared
+            
+            // Full page reload to ensure all state is cleared and the app is reset
             window.location.href = '/login'; 
         } catch (error) {
-            console.error("Error clearing localStorage", error);
+            console.error("Error clearing localStorage during logout", error);
+             // Still attempt to redirect even if clearing fails
+            window.location.href = '/login';
         }
     }
   };

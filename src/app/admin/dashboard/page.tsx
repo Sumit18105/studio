@@ -48,9 +48,9 @@ export default function AdminDashboardPage() {
   const { toast } = useToast();
   const { user } = useAuth();
   // State is now initialized with defaults and managed in-memory for the session.
-  const [admins, setAdmins] = useState<z.infer<typeof adminSchema>[]>(defaultAdmins);
-  const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>(defaultCounselors);
-  const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>(defaultStudents);
+  const [admins, setAdmins] = useState<z.infer<typeof adminSchema>[]>(() => [...defaultAdmins]);
+  const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>(() => [...defaultCounselors]);
+  const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>(() => [...defaultStudents]);
   
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
