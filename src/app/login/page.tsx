@@ -64,9 +64,15 @@ export default function LoginPage() {
       // The useEffect hook will handle redirection.
     } catch (error: any) {
       console.error("Login Error:", error);
+      let description = "An unexpected error occurred. Please try again.";
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+          description = "Invalid email or password. Please check your credentials and try again.";
+      } else if (error.code === 'auth/configuration-not-found') {
+          description = "Authentication is not enabled for this project. Please enable Email/Password sign-in in the Firebase console.";
+      }
       toast({
         title: "Login Failed",
-        description: error.message || "An unexpected error occurred.",
+        description: description,
         variant: "destructive",
       });
     }
