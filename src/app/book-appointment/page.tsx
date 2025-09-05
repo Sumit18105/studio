@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Clock } from 'lucide-react';
 import { addDays, isToday, set } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext';
 
 const availableTimes = [
   '09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'
@@ -22,6 +23,7 @@ export default function BookAppointmentPage() {
   const [counselorName, setCounselorName] = useState('Dr. Emily Carter');
   const router = useRouter();
   const { toast } = useToast();
+  const { user } = useAuth();
   
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -62,23 +64,23 @@ export default function BookAppointmentPage() {
       return;
     }
     
-    // Simulate booking
-    console.log(`Booking appointment for ${date.toDateString()} at ${selectedTime}`);
-    
     toast({
       title: "Appointment Booked!",
       description: `Your confidential session with ${counselorName} is confirmed for ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${selectedTime}.`,
     });
 
-    // In a real app, this data would be stored and fetched on the my-appointments page.
-    // Here we'll use localStorage to pass the booked appointment for the prototype.
     if (typeof window !== 'undefined') {
       const existingAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+      const studentEmail = localStorage.getItem('demoUserEmail') || 'student@example.com';
+      const studentName = studentEmail.split('@')[0].replace(/\./g, ' ').replace(/(?:^|\s)\S/g, a => a.toUpperCase());
+
       const newAppointment = {
         id: Date.now(),
         date: date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         time: selectedTime,
-        counselor: counselorName
+        counselor: counselorName,
+        studentEmail: studentEmail,
+        studentName: studentName
       };
       localStorage.setItem('appointments', JSON.stringify([...existingAppointments, newAppointment]));
     }

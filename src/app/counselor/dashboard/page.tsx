@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Calendar, Clock, User, Info, Users } from 'lucide-react';
+import { Calendar, Info, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   Table,
@@ -20,24 +20,23 @@ type Appointment = {
   date: string;
   time: string;
   counselor: string;
-  // In a real app, this would be student info
   studentName: string; 
-  studentId: string;
+  studentEmail: string;
 };
 
 export default function CounselorDashboardPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [students, setStudents] = useState<any[]>([]);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
     if (typeof window !== 'undefined') {
-        const storedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]').map((app: any) => ({
-            ...app,
-            studentName: "John Doe", // Mock data
-            studentId: "U12345" // Mock data
-        }));
+        const storedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
         setAppointments(storedAppointments);
+
+        const storedStudents = JSON.parse(localStorage.getItem('students') || '[]');
+        setStudents(storedStudents);
     }
   }, []);
 
@@ -45,7 +44,10 @@ export default function CounselorDashboardPage() {
     return <div>Loading appointments...</div>;
   }
 
-  const upcomingAppointments = appointments.filter(app => new Date(app.date) >= new Date());
+  const upcomingAppointments = appointments.filter(app => new Date(app.date) >= new Date(new Date().setHours(0,0,0,0)));
+  
+  // Create a unique set of students from upcoming appointments
+  const upcomingStudents = new Set(upcomingAppointments.map(a => a.studentEmail));
 
   return (
     <div>
@@ -68,14 +70,14 @@ export default function CounselorDashboardPage() {
              <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">
-                        Total Students
+                        Active Students
                     </CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">1</div>
+                    <div className="text-2xl font-bold">{upcomingStudents.size}</div>
                     <p className="text-xs text-muted-foreground">
-                       (Mock data)
+                       Students with appointments
                     </p>
                 </CardContent>
             </Card>
@@ -98,11 +100,11 @@ export default function CounselorDashboardPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                        {upcomingAppointments.map(app => (
+                        {upcomingAppointments.sort((a,b) => new Date(a.date).getTime() - new Date(b.date).getTime()).map(app => (
                             <TableRow key={app.id}>
                                 <TableCell>
                                     <div className="font-medium">{app.studentName}</div>
-                                    <div className="text-sm text-muted-foreground">{app.studentId}</div>
+                                    <div className="text-sm text-muted-foreground">{app.studentEmail}</div>
                                 </TableCell>
                                 <TableCell>{app.date}</TableCell>
                                 <TableCell>{app.time}</TableCell>
