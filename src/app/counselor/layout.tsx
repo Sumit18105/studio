@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from "next-themes";
-import { HeartPulse, LogOut, Users, Calendar, Menu, Moon, Sun } from 'lucide-react';
+import { HeartPulse, LogOut, Users, Calendar, Menu, Moon, Sun, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -13,7 +13,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 const navItems = [
   { href: '/counselor/dashboard', label: 'Dashboard', icon: Calendar },
-  // { href: '/counselor/students', label: 'Students', icon: Users },
+  { href: '/counselor/profile', label: 'Profile', icon: User },
 ];
 
 function FullScreenLoader() {

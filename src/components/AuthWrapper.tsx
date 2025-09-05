@@ -6,7 +6,7 @@ import React, { useState, useEffect } from 'react';
 import { HeartPulse } from 'lucide-react';
 
 const unauthenticatedRoutes = ['/', '/login', '/signup'];
-const counselorRoutes = ['/counselor/dashboard'];
+const counselorRoutes = ['/counselor/dashboard', '/counselor/profile'];
 
 function FullScreenLoader() {
   return (
