@@ -20,30 +20,44 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUser(user);
-        // Temporarily get role from localStorage.
-        // This will be replaced with a call to Firestore later.
-        if (typeof window !== 'undefined') {
-          const storedRole = localStorage.getItem('userRole');
-          setRole(storedRole);
-        }
-      } else {
-        setUser(null);
-        setRole(null);
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('userRole');
-        }
-      }
-      setLoading(false);
-    });
+    // Demo user handling
+    const isDemoUser = localStorage.getItem('isDemoUser') === 'true';
+    if (isDemoUser) {
+        setUser({} as User); // Use a mock user object
+        setRole(localStorage.getItem('userRole'));
+        setLoading(false);
+    } else {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+          if (user) {
+            setUser(user);
+            if (typeof window !== 'undefined') {
+              const storedRole = localStorage.getItem('userRole');
+              setRole(storedRole);
+            }
+          } else {
+            setUser(null);
+            setRole(null);
+            if (typeof window !== 'undefined') {
+              localStorage.removeItem('userRole');
+              localStorage.removeItem('isDemoUser');
+            }
+          }
+          setLoading(false);
+        });
 
-    return () => unsubscribe();
+        return () => unsubscribe();
+    }
   }, []);
 
   const logout = async () => {
-    await signOut(auth);
+    if (typeof window !== 'undefined' && localStorage.getItem('isDemoUser') === 'true') {
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('isDemoUser');
+        setUser(null);
+        setRole(null);
+    } else {
+        await signOut(auth);
+    }
   };
 
   return (

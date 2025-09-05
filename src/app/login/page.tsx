@@ -49,10 +49,27 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    // --- Temporary Workaround for Counselor Login ---
+    if (values.role === 'counselor' && values.email === 'UNI-COUNSELOR-24' && values.password === 'UNI@123') {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('userRole', 'counselor');
+            localStorage.setItem('isDemoUser', 'true'); // Flag for demo session
+        }
+        toast({
+            title: "Counselor Login Successful (Demo)",
+            description: "You are logged in with a temporary account.",
+        });
+        // This will trigger the useEffect in AuthContext to update the state
+        // and the useEffect in this component to redirect.
+        // A page reload might be necessary if context doesn't update immediately.
+        window.location.href = '/counselor/dashboard';
+        return; 
+    }
+    // --- End of Temporary Workaround ---
+
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
-      // The role is set in localStorage during signup and read by AuthContext on login
-      // For existing users or testing, we might manually set it for now.
+      
       if (typeof window !== 'undefined') {
         localStorage.setItem('userRole', values.role);
       }
