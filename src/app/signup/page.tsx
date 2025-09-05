@@ -73,7 +73,7 @@ export default function SignupPage() {
       } else if (error.code === 'auth/weak-password') {
         description = "The password is too weak. Please choose a stronger password.";
       } else if (error.code === 'auth/configuration-not-found') {
-          description = "Authentication is not enabled for this project. Please enable Email/Password sign-in in the Firebase console.";
+          description = "Authentication is not enabled for this project. Please go to the Firebase console and enable Email/Password sign-in in the 'Authentication' section.";
       }
        toast({
         title: "Signup Failed",

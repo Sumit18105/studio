@@ -95,7 +95,7 @@ export default function LoginPage() {
           if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
               description = "Invalid email or password. Please check your credentials and try again.";
           } else if (error.code === 'auth/configuration-not-found') {
-              description = "Authentication is not enabled for this project. Please enable Email/Password sign-in in the Firebase console.";
+              description = "Authentication is not enabled for this project. Please go to the Firebase console and enable Email/Password sign-in in the 'Authentication' section.";
           }
           toast({
             title: "Login Failed",
