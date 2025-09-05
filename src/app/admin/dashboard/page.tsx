@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Trash2 } from 'lucide-react';
+import { Trash2, FilePen } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,6 +24,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from "@/components/ui/dialog"
+import { Label } from '@/components/ui/label';
 
 const counselorSchema = z.object({
   id: z.string().min(1, "ID is required."),
@@ -39,11 +50,18 @@ const bulkAddSchema = z.object({
   csvData: z.string().min(1, "CSV data is required."),
 });
 
+type User = z.infer<typeof counselorSchema> | z.infer<typeof studentSchema>;
+
 export default function AdminDashboardPage() {
   const { toast } = useToast();
   const [counselors, setCounselors] = useState<z.infer<typeof counselorSchema>[]>([]);
   const [students, setStudents] = useState<z.infer<typeof studentSchema>[]>([]);
   const [isMounted, setIsMounted] = useState(false);
+  
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
 
   const counselorForm = useForm<z.infer<typeof counselorSchema>>({
     resolver: zodResolver(counselorSchema),
@@ -144,151 +162,239 @@ export default function AdminDashboardPage() {
   const removeAllCounselors = () => setCounselors([]);
   const removeAllStudents = () => setStudents([]);
 
+  const openEditDialog = (user: User) => {
+    setEditingUser(user);
+    setNewPassword("");
+    setIsDialogOpen(true);
+  }
+
+  const handlePasswordChange = () => {
+    if (!editingUser || newPassword.length < 6) {
+      toast({
+        title: "Error",
+        description: "Password must be at least 6 characters long.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if ('id' in editingUser) { // It's a counselor
+      setCounselors(prev => prev.map(c => c.id === editingUser.id ? { ...c, password: newPassword } : c));
+    } else { // It's a student
+      setStudents(prev => prev.map(s => s.email === editingUser.email ? { ...s, password: newPassword } : s));
+    }
+
+    toast({
+      title: "Success",
+      description: "Password updated successfully."
+    });
+    
+    setIsDialogOpen(false);
+    setEditingUser(null);
+    setNewPassword("");
+  }
+
+
   if (!isMounted) {
       return <div>Loading...</div>
   }
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
+    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+      <div className="space-y-8">
+        <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
 
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
-        {/* Counselor Management */}
-        <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>Manage Counselors</CardTitle>
-              <CardDescription>Add or remove counselor accounts.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Form {...counselorForm}>
-                <form onSubmit={counselorForm.handleSubmit(onAddCounselor)} className="space-y-4">
-                  <FormField control={counselorForm.control} name="id" render={({ field }) => (
-                    <FormItem><FormLabel>Counselor ID</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                  )} />
-                  <FormField control={counselorForm.control} name="password" render={({ field }) => (
-                    <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
-                  )} />
-                  <Button type="submit">Add Counselor</Button>
-                </form>
-              </Form>
-            </CardContent>
-            <CardFooter className="flex-col items-start">
-              <h3 className="font-semibold mb-2">Provisioned Counselors ({counselors.length})</h3>
-              {counselors.length > 0 && (
-                  <div className="w-full mb-4">
-                      <Table>
-                          <TableHeader><TableRow><TableHead>ID</TableHead><TableHead className="text-right">Action</TableHead></TableRow></TableHeader>
-                          <TableBody>
-                              {counselors.map(c => (
-                                  <TableRow key={c.id}><TableCell>{c.id}</TableCell><TableCell className="text-right">
-                                      <Button variant="ghost" size="icon" onClick={() => removeCounselor(c.id)}><Trash2 className="h-4 w-4" /></Button>
-                                  </TableCell></TableRow>
-                              ))}
-                          </TableBody>
-                      </Table>
-                  </div>
-              )}
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="destructive" disabled={counselors.length === 0}>Remove All Counselors</Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>This will remove all counselor accounts.</AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={removeAllCounselors}>Confirm</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </CardFooter>
-          </Card>
-        </div>
-
-        {/* Student Management */}
-        <div className="space-y-8">
-            <Card>
-            <CardHeader>
-                <CardTitle>Manage Students</CardTitle>
-                <CardDescription>Add a single student account.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Form {...studentForm}>
-                <form onSubmit={studentForm.handleSubmit(onAddStudent)} className="space-y-4">
-                    <FormField control={studentForm.control} name="email" render={({ field }) => (
-                    <FormItem><FormLabel>Student Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={studentForm.control} name="password" render={({ field }) => (
-                    <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <Button type="submit">Add Student</Button>
-                </form>
-                </Form>
-            </CardContent>
-            </Card>
-
+        <div className="grid lg:grid-cols-2 gap-8 items-start">
+          {/* Counselor Management */}
+          <div className="space-y-8">
             <Card>
               <CardHeader>
-                <CardTitle>Bulk Add Students</CardTitle>
-                <CardDescription>Paste CSV data to add multiple students. Each line should be: email,password</CardDescription>
+                <CardTitle>Manage Counselors</CardTitle>
+                <CardDescription>Add or remove counselor accounts.</CardDescription>
               </CardHeader>
               <CardContent>
-                <Form {...bulkAddForm}>
-                  <form onSubmit={bulkAddForm.handleSubmit(onBulkAddStudents)} className="space-y-4">
-                    <FormField control={bulkAddForm.control} name="csvData" render={({ field }) => (
-                      <FormItem><FormLabel>Student Data</FormLabel><FormControl>
-                        <Textarea placeholder="student1@example.com,pass1&#10;student2@example.com,pass2" {...field} rows={5} />
-                      </FormControl><FormMessage /></FormItem>
+                <Form {...counselorForm}>
+                  <form onSubmit={counselorForm.handleSubmit(onAddCounselor)} className="space-y-4">
+                    <FormField control={counselorForm.control} name="id" render={({ field }) => (
+                      <FormItem><FormLabel>Counselor ID</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
-                    <Button type="submit">Add from CSV</Button>
+                    <FormField control={counselorForm.control} name="password" render={({ field }) => (
+                      <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <Button type="submit">Add Counselor</Button>
                   </form>
                 </Form>
               </CardContent>
-            </Card>
-
-            <Card>
-            <CardHeader>
-                <CardTitle>Provisioned Students ({students.length})</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {students.length > 0 && (
-                  <div className="w-full max-h-96 overflow-y-auto">
-                      <Table>
-                          <TableHeader><TableRow><TableHead>Email</TableHead><TableHead className="text-right">Action</TableHead></TableRow></TableHeader>
-                          <TableBody>
-                              {students.map(s => (
-                                  <TableRow key={s.email}><TableCell>{s.email}</TableCell><TableCell className="text-right">
-                                      <Button variant="ghost" size="icon" onClick={() => removeStudent(s.email)}><Trash2 className="h-4 w-4" /></Button>
-                                  </TableCell></TableRow>
-                              ))}
-                          </TableBody>
-                      </Table>
-                  </div>
-              )}
-            </CardContent>
-            <CardFooter>
+              <CardFooter className="flex-col items-start">
+                <h3 className="font-semibold mb-2">Provisioned Counselors ({counselors.length})</h3>
+                {counselors.length > 0 && (
+                    <div className="w-full mb-4">
+                        <Table>
+                            <TableHeader><TableRow><TableHead>ID</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
+                            <TableBody>
+                                {counselors.map(c => (
+                                    <TableRow key={c.id}>
+                                      <TableCell>{c.id}</TableCell>
+                                      <TableCell className="text-right space-x-1">
+                                          <Button variant="ghost" size="icon" onClick={() => openEditDialog(c)}><FilePen className="h-4 w-4" /></Button>
+                                          <Button variant="ghost" size="icon" onClick={() => removeCounselor(c.id)}><Trash2 className="h-4 w-4" /></Button>
+                                      </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                )}
                 <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button variant="destructive" disabled={students.length === 0}>Remove All Students</Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" disabled={counselors.length === 0}>Remove All Counselors</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
                     <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>This will remove all student accounts.</AlertDialogDescription>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>This will remove all counselor accounts.</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={removeAllStudents}>Confirm</AlertDialogAction>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={removeAllCounselors}>Confirm</AlertDialogAction>
                     </AlertDialogFooter>
-                </AlertDialogContent>
+                  </AlertDialogContent>
                 </AlertDialog>
-            </CardFooter>
+              </CardFooter>
             </Card>
+          </div>
+
+          {/* Student Management */}
+          <div className="space-y-8">
+              <Card>
+              <CardHeader>
+                  <CardTitle>Manage Students</CardTitle>
+                  <CardDescription>Add a single student account.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <Form {...studentForm}>
+                  <form onSubmit={studentForm.handleSubmit(onAddStudent)} className="space-y-4">
+                      <FormField control={studentForm.control} name="email" render={({ field }) => (
+                      <FormItem><FormLabel>Student Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                      <FormField control={studentForm.control} name="password" render={({ field }) => (
+                      <FormItem><FormLabel>Password</FormLabel><FormControl><Input type="password" {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                      <Button type="submit">Add Student</Button>
+                  </form>
+                  </Form>
+              </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Bulk Add Students</CardTitle>
+                  <CardDescription>Paste CSV data to add multiple students. Each line should be: email,password</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Form {...bulkAddForm}>
+                    <form onSubmit={bulkAddForm.handleSubmit(onBulkAddStudents)} className="space-y-4">
+                      <FormField control={bulkAddForm.control} name="csvData" render={({ field }) => (
+                        <FormItem><FormLabel>Student Data</FormLabel><FormControl>
+                          <Textarea placeholder="student1@example.com,pass1&#10;student2@example.com,pass2" {...field} rows={5} />
+                        </FormControl><FormMessage /></FormItem>
+                      )} />
+                      <Button type="submit">Add from CSV</Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+
+              <Card>
+              <CardHeader>
+                  <CardTitle>Provisioned Students ({students.length})</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {students.length > 0 && (
+                    <div className="w-full max-h-96 overflow-y-auto">
+                        <Table>
+                            <TableHeader><TableRow><TableHead>Email</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
+                            <TableBody>
+                                {students.map(s => (
+                                    <TableRow key={s.email}>
+                                      <TableCell>{s.email}</TableCell>
+                                      <TableCell className="text-right space-x-1">
+                                          <Button variant="ghost" size="icon" onClick={() => openEditDialog(s)}><FilePen className="h-4 w-4" /></Button>
+                                          <Button variant="ghost" size="icon" onClick={() => removeStudent(s.email)}><Trash2 className="h-4 w-4" /></Button>
+                                      </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                )}
+              </CardContent>
+              <CardFooter>
+                  <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                      <Button variant="destructive" disabled={students.length === 0}>Remove All Students</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                      <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>This will remove all student accounts.</AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={removeAllStudents}>Confirm</AlertDialogAction>
+                      </AlertDialogFooter>
+                  </AlertDialogContent>
+                  </AlertDialog>
+              </CardFooter>
+              </Card>
+          </div>
         </div>
       </div>
-    </div>
+      
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Edit User</DialogTitle>
+          <DialogDescription>
+            Change the password for the user below. Click save when you're done.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="idOrEmail" className="text-right">
+              ID/Email
+            </Label>
+            <Input
+              id="idOrEmail"
+              value={editingUser ? ('id' in editingUser ? editingUser.id : editingUser.email) : ''}
+              disabled
+              className="col-span-3"
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="password" className="text-right">
+              New Password
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              className="col-span-3"
+              placeholder="Min. 6 characters"
+            />
+          </div>
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="secondary">
+              Cancel
+            </Button>
+          </DialogClose>
+          <Button type="button" onClick={handlePasswordChange}>Save changes</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
+
+    
