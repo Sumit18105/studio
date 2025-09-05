@@ -6,6 +6,7 @@ import React, { useState, useEffect } from 'react';
 import { HeartPulse } from 'lucide-react';
 
 const unauthenticatedRoutes = ['/', '/login', '/signup'];
+const counselorRoutes = ['/counselor/dashboard'];
 
 function FullScreenLoader() {
   return (
@@ -30,6 +31,10 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
         if (loggedIn) {
           setIsAuthenticated(true);
           if (unauthenticatedRoutes.includes(pathname)) {
+            // For this prototype, we'll just assume one type of logged in user.
+            // In a real app, you'd check the user's role.
+            // If they are a counselor, redirect to counselor dash.
+            // For now, we go to student home.
             router.push('/home');
           }
         } else {
@@ -45,6 +50,11 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
 
   if (isAuthenticated === null) {
     return <FullScreenLoader />;
+  }
+
+  // Allow access to counselor routes if authenticated
+  if (isAuthenticated && counselorRoutes.some(route => pathname.startsWith(route))) {
+     return <>{children}</>;
   }
 
   if (!isAuthenticated && !unauthenticatedRoutes.includes(pathname)) {
