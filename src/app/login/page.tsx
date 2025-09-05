@@ -14,6 +14,7 @@ import { HeartPulse } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/AuthContext';
 import { defaultAdmins, defaultCounselors, defaultStudents } from '@/lib/users';
 
@@ -211,5 +212,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    
